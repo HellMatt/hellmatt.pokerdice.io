@@ -1,0 +1,15 @@
+{
+  "name": "MotionX Poker 3D — Tour du Monde",
+  "short_name": "MotionX Poker",
+  "start_url": "./motionx-poker-3d.html",
+  "display": "standalone",
+  "background_color": "#110a06",
+  "theme_color": "#140b07",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%2324130b'/%3E%3Crect x='14' y='14' width='100' height='100' rx='20' fill='%23f6efe2' stroke='%23d4af37' stroke-width='6'/%3E%3Ccircle cx='64' cy='64' r='12' fill='%23b51f2d'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
