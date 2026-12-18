@@ -39,10 +39,7 @@
       gap: 6px;
     }
 
-    /* En-tête STRICTEMENT sur 3 lignes dédiées */
     header { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
-
-    /* Ligne 1 : Titre + Jetons + Série */
     .hdr-row-1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-title {
       font-family: var(--font-serif); font-size: clamp(1.02rem, 3.8vw, 1.32rem); font-weight: 700;
@@ -59,7 +56,6 @@
       border-color: rgba(255,196,102,0.65);
     }
 
-    /* Ligne 2 : Barre dédiée pleine largeur des 5 modes */
     .hdr-row-2 {
       display: flex; align-items: center; gap: 6px; overflow-x: auto; flex-wrap: nowrap;
       scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -76,7 +72,6 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.45);
     }
 
-    /* Ligne 3 : Barre dédiée pleine largeur des icônes d'outils */
     .hdr-row-3 {
       display: flex; align-items: center; justify-content: space-between; gap: 4px;
       overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; width: 100%; padding: 1px 0;
@@ -95,7 +90,6 @@
     }
     .tool-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-    /* Bandeau contextuel */
     .context-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
       background: linear-gradient(180deg, rgba(39,22,14,0.92), rgba(22,12,8,0.95));
@@ -116,28 +110,41 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;
     }
 
-    /* Barre Mode Histoire */
+    /* Barre Mode Histoire colorée selon le monde actif */
     .story-bar {
+      position: relative; overflow: hidden;
       display: none; flex-direction: column; gap: 4px; flex-shrink: 0;
       background: linear-gradient(180deg, rgba(44,26,16,0.95), rgba(22,12,8,0.97));
-      border: 1px solid rgba(212,175,55,0.42); border-radius: 12px; padding: 6px 10px;
+      border: 1px solid rgba(212,175,55,0.45); border-left: 4px solid var(--brass-bright);
+      border-radius: 12px; padding: 6px 10px;
     }
     .story-bar.open { display: flex; }
+    .story-bar-bg {
+      position: absolute; inset: 0; opacity: 0.28; pointer-events: none; z-index: 0;
+    }
+    .story-bar-bg svg { width: 100%; height: 100%; display: block; }
+    .story-bar > *:not(.story-bar-bg) { position: relative; z-index: 1; }
     .story-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .story-world-lbl { display: flex; align-items: center; gap: 6px; font-family: var(--font-serif); font-size: 0.86rem; font-weight: 700; color: var(--brass-bright); min-width: 0; }
+    .story-world-lbl {
+      display: flex; align-items: center; gap: 6px; font-family: var(--font-serif);
+      font-size: 0.86rem; font-weight: 700; color: var(--brass-bright); min-width: 0;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    }
     .story-actions-mini { display: flex; align-items: center; gap: 5px; }
     .story-map-btn {
-      border: 1px solid rgba(212,175,55,0.55); background: rgba(212,175,55,0.16); color: var(--brass-bright);
+      border: 1px solid rgba(212,175,55,0.65); background: rgba(16,9,5,0.72); color: var(--brass-bright);
       border-radius: 999px; padding: 3px 8px; font-size: 0.64rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .story-map-btn.active { background: linear-gradient(180deg, #f3d673, #b58822); color: #1c1008; }
-    .story-obj { font-size: 0.69rem; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .story-obj {
+      font-size: 0.69rem; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.95);
+    }
     .story-dots { display: flex; gap: 4px; align-items: center; }
-    .s-dot { flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.14); }
+    .s-dot { flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.22); }
     .s-dot.done { background: linear-gradient(90deg, #b88a22, #f5db84); }
     .s-dot.cur { background: #ffffff; box-shadow: 0 0 6px #f5db84; }
 
-    /* Zone centrale Canvas 3D */
     .board-wrap {
       position: relative; flex: 1 1 auto; min-height: 195px; width: 100%; border-radius: 18px;
       overflow: hidden; box-shadow: 0 16px 34px rgba(0,0,0,0.68), 0 0 0 1px rgba(212,175,55,0.28);
@@ -173,7 +180,6 @@
     }
     .ia-die-chip.held { background: #f6dc84; border-color: #b8871c; }
 
-    /* Barre rapide de pastilles de couleur de dés */
     .quick-swatches {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
       background: rgba(24,13,8,0.88); border: 1px solid rgba(212,175,55,0.24);
@@ -189,7 +195,6 @@
     }
     .swatch-dot.active { transform: scale(1.18); border-color: var(--brass-bright); box-shadow: 0 0 0 2px rgba(245,219,132,0.55); }
 
-    /* Résultat de la main */
     .result-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
       background: linear-gradient(180deg, rgba(44,25,16,0.95), rgba(23,13,8,0.97));
@@ -212,7 +217,6 @@
       color: #fff6dc; border-radius: 999px; padding: 4px 8px; font-size: 0.66rem; font-weight: 800; cursor: pointer;
     }
 
-    /* Contrôles bas */
     .bottom-controls { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
     .utility-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .bet-group, .rail-tools { display: flex; align-items: center; gap: 4px; }
@@ -239,7 +243,6 @@
     .btn-secondary.highlight { background: linear-gradient(180deg, #326b49 0%, #1d442d 100%); border-color: #82e0a5; color: #f3fff7; }
     .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    /* Toast */
     .toast {
       position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translate(-50%, -150%);
       z-index: 130; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 14px;
@@ -255,7 +258,6 @@
       background: linear-gradient(180deg, #f4d97e, #be8f22); color: #1c1008; cursor: pointer;
     }
 
-    /* Modales */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 95; background: rgba(6,4,2,0.8); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; padding: 10px;
@@ -286,32 +288,73 @@
     }
     .subtab.active { background: linear-gradient(180deg, #f1d474, #bd8d21); color: #1c1008; border-color: #fff0a8; }
 
-    /* Carte du Monde */
-    .world-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 7px; }
+    /* Carte du Monde — Cartes colorées avec drapeaux SVG en arrière-plan */
+    .world-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; }
     .world-card {
-      padding: 8px; border-radius: 12px; border: 1px solid rgba(212,175,55,0.24);
-      background: rgba(0,0,0,0.34); cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+      position: relative; overflow: hidden;
+      padding: 10px 9px; border-radius: 13px; border: 1.5px solid rgba(255,255,255,0.22);
+      background: #1a110c; cursor: pointer; display: flex; flex-direction: column; gap: 5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
-    .world-card.selected { border-color: var(--brass-bright); background: rgba(212,175,55,0.16); box-shadow: 0 0 12px rgba(212,175,55,0.25); }
-    .world-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 700; }
-    .world-prog-bg { height: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
-    .world-prog-fill { height: 100%; background: linear-gradient(90deg, #b88a22, #f5db84); }
-    .world-meta { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); }
-    .world-detail { background: rgba(0,0,0,0.32); border: 1px solid rgba(212,175,55,0.28); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .world-card:active { transform: scale(0.98); }
+    .world-flag-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    }
+    .world-flag-bg svg { width: 100%; height: 100%; display: block; opacity: 0.58; }
+    .world-card::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(12,7,4,0.32) 0%, rgba(12,7,4,0.58) 55%, rgba(12,7,4,0.84) 100%);
+    }
+    .world-card > *:not(.world-flag-bg) { position: relative; z-index: 2; }
+    .world-card.selected {
+      border-color: var(--brass-bright);
+      box-shadow: 0 0 0 1px var(--brass-bright), 0 0 18px rgba(245,219,132,0.42);
+      transform: translateY(-1px);
+    }
+    .world-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.82rem; font-weight: 800; color: #fffaf0;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.95), 0 0 8px rgba(0,0,0,0.8);
+    }
+    .world-prog-bg { height: 5px; border-radius: 999px; background: rgba(0,0,0,0.5); overflow: hidden; border: 1px solid rgba(255,255,255,0.16); }
+    .world-prog-fill { height: 100%; background: linear-gradient(90deg, #d4af37, #ffe88a); }
+    .world-meta {
+      display: flex; justify-content: space-between; font-size: 0.65rem; font-weight: 700;
+      color: #f3e8d2; text-shadow: 0 1px 3px rgba(0,0,0,0.95);
+    }
+
+    .world-detail {
+      position: relative; overflow: hidden;
+      background: rgba(18,10,7,0.9); border: 1.5px solid rgba(212,175,55,0.42);
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .wd-flag-banner {
+      position: absolute; top: 0; left: 0; right: 0; height: 132px; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .wd-flag-banner svg { width: 100%; height: 100%; display: block; opacity: 0.48; }
+    .wd-flag-banner::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(16,9,5,0.3) 0%, rgba(16,9,5,0.72) 65%, rgba(16,9,5,1) 100%);
+    }
+    .world-detail > *:not(.wd-flag-banner) { position: relative; z-index: 1; }
     .world-detail-hdr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .world-preview-wrap { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.35); border: 1px solid rgba(212,175,55,0.25); border-radius: 12px; padding: 6px 10px; }
+    .world-preview-wrap {
+      display: flex; align-items: center; gap: 10px; background: rgba(12,7,4,0.74);
+      border: 1px solid rgba(212,175,55,0.38); border-radius: 12px; padding: 6px 10px;
+      backdrop-filter: blur(4px);
+    }
     .levels-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .lvl-btn {
-      padding: 7px 4px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.25);
-      background: rgba(255,255,255,0.05); color: var(--ivory); cursor: pointer;
+      padding: 7px 4px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.28);
+      background: rgba(255,255,255,0.06); color: var(--ivory); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.78rem; font-weight: 700;
     }
-    .lvl-btn.done { border-color: rgba(123,224,162,0.55); background: rgba(28,72,46,0.3); }
-    .lvl-btn.boss { border-color: #ff9d66; background: rgba(98,32,20,0.45); }
-    .lvl-btn.selected { border-color: var(--brass-bright); box-shadow: 0 0 0 2px rgba(245,219,132,0.4); }
+    .lvl-btn.done { border-color: rgba(123,224,162,0.58); background: rgba(28,72,46,0.36); }
+    .lvl-btn.boss { border-color: #ff9d66; background: rgba(98,32,20,0.48); }
+    .lvl-btn.selected { border-color: var(--brass-bright); box-shadow: 0 0 0 2px rgba(245,219,132,0.45); }
     .lvl-stars { font-size: 0.62rem; color: #f5db84; }
 
-    /* Grilles Collection */
     .felt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
     .felt-card {
       display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px;
@@ -382,7 +425,6 @@
 <body>
   <div class="app">
     <header>
-      <!-- Ligne 1 : Titre + Jetons + Série -->
       <div class="hdr-row-1">
         <div class="brand-title">MotionX Poker 3D</div>
         <div class="wallet-pills">
@@ -391,7 +433,6 @@
         </div>
       </div>
 
-      <!-- Ligne 2 : Barre dédiée pleine largeur des 5 modes -->
       <nav class="hdr-row-2" role="tablist" aria-label="Modes de jeu">
         <button class="mode-btn active" data-mode="10" type="button">10 Manches</button>
         <button class="mode-btn" data-mode="free" type="button">Libre</button>
@@ -400,7 +441,6 @@
         <button class="mode-btn" data-mode="story" type="button">Histoire</button>
       </nav>
 
-      <!-- Ligne 3 : Barre dédiée pleine largeur des icônes d'outils -->
       <div class="hdr-row-3" aria-label="Outils">
         <button class="tool-btn" id="collectionBtn" type="button" title="Collection / Dés">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"></circle><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"></circle></svg>
@@ -424,7 +464,6 @@
       </div>
     </header>
 
-    <!-- Bandeau contextuel modes classiques -->
     <div class="context-bar" id="contextBar">
       <div class="ctx-group">
         <div class="ctx-stat"><span class="ctx-lbl">Manche</span><span class="ctx-val" id="ctxRound">1/10</span></div>
@@ -437,8 +476,8 @@
       </div>
     </div>
 
-    <!-- Barre dédiée Mode Histoire -->
     <div class="story-bar" id="storyBar">
+      <div class="story-bar-bg" id="storyBarBg"></div>
       <div class="story-bar-top">
         <div class="story-world-lbl"><span id="storyWorldIcon">🌍</span><span id="storyWorldTitle">Égypte · Niv. 1/10</span></div>
         <div class="story-actions-mini">
@@ -451,7 +490,6 @@
       <div class="story-dots" id="storyDots"></div>
     </div>
 
-    <!-- Canvas 3D -->
     <div class="board-wrap">
       <canvas id="gameCanvas" aria-label="Plateau MotionX Poker 3D"></canvas>
       <div class="ia-turn-banner" id="iaTurnBanner">
@@ -464,13 +502,11 @@
       </div>
     </div>
 
-    <!-- Barre rapide de pastilles de couleur de dés -->
     <div class="quick-swatches" id="quickSwatchesWrap">
       <span class="qs-label" id="activeDiceLbl">Ivoire Royal</span>
       <div class="qs-list" id="quickSwatches"></div>
     </div>
 
-    <!-- Résultat -->
     <div class="result-bar" id="resultBar">
       <div class="result-info">
         <div class="result-hand" id="resultHand">Prêt à lancer</div>
@@ -483,7 +519,6 @@
       </div>
     </div>
 
-    <!-- Contrôles bas -->
     <div class="bottom-controls">
       <div class="utility-strip" id="utilityStrip">
         <div class="bet-group" id="betGroup">
@@ -506,23 +541,22 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast">
     <div><div class="toast-title" id="toastTitle">Info</div><div class="toast-msg" id="toastMsg">Message</div></div>
     <button class="toast-btn" id="toastAction" type="button" style="display:none;">OK</button>
   </div>
 
-  <!-- Modale Carte du Monde -->
   <div class="modal-backdrop" id="mapModal">
     <div class="modal-card">
       <div class="modal-header"><h2 class="modal-title">Tour du Monde — Mode Histoire</h2><button class="modal-close" data-close="mapModal" type="button">×</button></div>
       <div class="modal-body">
         <div class="world-strip" id="worldStrip"></div>
-        <div class="world-detail">
+        <div class="world-detail" id="worldDetailBox">
+          <div class="wd-flag-banner" id="wdFlagBanner"></div>
           <div class="world-detail-hdr">
             <div style="flex:1;min-width:180px;">
-              <h3 id="wdName" style="font-family:var(--font-serif);color:var(--brass-bright);margin:0 0 2px;font-size:1.15rem;">Égypte</h3>
-              <div id="wdSub" style="font-size:0.74rem;color:var(--muted);">Sables du Nil</div>
+              <h3 id="wdName" style="font-family:var(--font-serif);color:var(--brass-bright);margin:0 0 2px;font-size:1.15rem;text-shadow:0 2px 6px rgba(0,0,0,0.9);">Égypte</h3>
+              <div id="wdSub" style="font-size:0.74rem;color:#f3e8d2;text-shadow:0 1px 4px rgba(0,0,0,0.95);">Sables du Nil</div>
             </div>
             <div class="world-preview-wrap">
               <canvas id="wdDieCanvas" width="112" height="112" style="width:52px;height:52px;"></canvas>
@@ -543,7 +577,6 @@
     </div>
   </div>
 
-  <!-- Modale Célébration 10/10 Dé Exclusif -->
   <div class="modal-backdrop" id="unlockModal">
     <div class="modal-card" style="max-width:440px;text-align:center;">
       <div class="modal-header"><h2 class="modal-title">Motif Exclusif Débloqué !</h2><button class="modal-close" data-close="unlockModal" type="button">×</button></div>
@@ -559,7 +592,6 @@
     </div>
   </div>
 
-  <!-- Modale Collection -->
   <div class="modal-backdrop" id="collectionModal">
     <div class="modal-card">
       <div class="modal-header"><h2 class="modal-title">Collection &amp; Tapis</h2><button class="modal-close" data-close="collectionModal" type="button">×</button></div>
@@ -576,7 +608,6 @@
     </div>
   </div>
 
-  <!-- Modale Statistiques -->
   <div class="modal-backdrop" id="statsModal">
     <div class="modal-card">
       <div class="modal-header"><h2 class="modal-title">Statistiques &amp; Records</h2><button class="modal-close" data-close="statsModal" type="button">×</button></div>
@@ -587,7 +618,6 @@
     </div>
   </div>
 
-  <!-- Modale Réglages + Installation PWA + Export/Import -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="modal-header"><h2 class="modal-title">Réglages, Sauvegarde &amp; Installation</h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
@@ -637,7 +667,6 @@
     </div>
   </div>
 
-  <!-- Modale Défis -->
   <div class="modal-backdrop" id="questModal">
     <div class="modal-card">
       <div class="modal-header"><h2 class="modal-title">Quête &amp; Défis (10 contrats)</h2><button class="modal-close" data-close="questModal" type="button">×</button></div>
@@ -645,7 +674,6 @@
     </div>
   </div>
 
-  <!-- Modale Double ou Quitte -->
   <div class="modal-backdrop" id="dqModal">
     <div class="modal-card" style="max-width:400px;text-align:center;">
       <div class="modal-header"><h2 class="modal-title">Double ou Quitte</h2><button class="modal-close" data-close="dqModal" type="button">×</button></div>
@@ -665,7 +693,6 @@
     </div>
   </div>
 
-  <!-- Modale Fin de partie -->
   <div class="modal-backdrop" id="endModal">
     <div class="modal-card" style="max-width:440px;text-align:center;">
       <div class="modal-header"><h2 class="modal-title" id="endTitle">Fin de partie</h2><button class="modal-close" data-close="endModal" type="button">×</button></div>
@@ -685,9 +712,6 @@
     (() => {
       "use strict";
 
-      /* ---------------------------------------------------------------
-         1. ALÉATOIRE UNIFORME GARANTI (ANTI-BIAIS)
-      --------------------------------------------------------------- */
       function randomDieValue() {
         if (window.crypto && typeof window.crypto.getRandomValues === "function") {
           const buf = new Uint32Array(1);
@@ -699,11 +723,83 @@
         return Math.floor(Math.random() * 6) + 1;
       }
 
-      /* ---------------------------------------------------------------
-         2. CATALOGUE COMPLET DES DÉS 3D (COULEURS HEX RICHES & GARANTIES)
-      --------------------------------------------------------------- */
+      /* Drapeaux & fonds thématiques SVG autonomes (hors ligne) */
+      function worldFlagSVG(id) {
+        const wrap = (inner) => `<svg viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
+        switch (id) {
+          case "egypt":
+            return wrap(
+              `<rect width="180" height="34" fill="#ce1126"/>` +
+              `<rect y="33" width="180" height="34" fill="#ffffff"/>` +
+              `<rect y="66" width="180" height="34" fill="#141414"/>` +
+              `<g fill="#c99b18"><ellipse cx="90" cy="50" rx="8" ry="11"/><path d="M82 47 L69 40 L74 56 Z M98 47 L111 40 L106 56 Z"/><rect x="82" y="59" width="16" height="4" rx="1"/></g>`
+            );
+          case "france":
+            return wrap(
+              `<rect width="60" height="100" fill="#002654"/>` +
+              `<rect x="60" width="60" height="100" fill="#ffffff"/>` +
+              `<rect x="120" width="60" height="100" fill="#ed2939"/>`
+            );
+          case "rome":
+            return wrap(
+              `<rect width="180" height="100" fill="#7d1122"/>` +
+              `<path d="M0 0 L180 0 L180 16 L0 16 Z M0 84 L180 84 L180 100 L0 100 Z" fill="#b88424" opacity="0.65"/>` +
+              `<circle cx="90" cy="50" r="30" fill="none" stroke="#f0c85c" stroke-width="5" stroke-dasharray="10 5"/>` +
+              `<text x="90" y="56" text-anchor="middle" fill="#ffe18c" font-family="Georgia,serif" font-size="18" font-weight="700" letter-spacing="3">SPQR</text>`
+            );
+          case "space":
+            return wrap(
+              `<defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1038"/><stop offset="55%" stop-color="#3c1b7a"/><stop offset="100%" stop-color="#0d4b6e"/></linearGradient></defs>` +
+              `<rect width="180" height="100" fill="url(#spg)"/>` +
+              `<circle cx="132" cy="48" r="18" fill="#58e1ff" opacity="0.55"/>` +
+              `<ellipse cx="132" cy="48" rx="34" ry="8" transform="rotate(-18 132 48)" fill="none" stroke="#ffe4ff" stroke-width="3" opacity="0.7"/>` +
+              `<g fill="#ffffff" opacity="0.85"><circle cx="24" cy="20" r="1.8"/><circle cx="52" cy="36" r="1.4"/><circle cx="38" cy="74" r="2"/><circle cx="78" cy="22" r="1.6"/><circle cx="96" cy="76" r="1.5"/><circle cx="160" cy="22" r="1.7"/><circle cx="16" cy="54" r="1.2"/></g>`
+            );
+          case "usa": {
+            let stripes = "";
+            for (let i = 0; i < 13; i++) {
+              stripes += `<rect y="${(i * 100 / 13).toFixed(2)}" width="180" height="${(100 / 13 + 0.3).toFixed(2)}" fill="${i % 2 === 0 ? "#b22234" : "#f7f7f7"}"/>`;
+            }
+            let stars = "";
+            for (let r = 0; r < 4; r++) {
+              for (let c = 0; c < 5; c++) {
+                stars += `<circle cx="${10 + c * 14 + (r % 2) * 3}" cy="${9 + r * 11}" r="1.8" fill="#ffffff"/>`;
+              }
+            }
+            return wrap(`${stripes}<rect width="76" height="53.8" fill="#2c3570"/>${stars}`);
+          }
+          case "australia":
+            return wrap(
+              `<rect width="180" height="100" fill="#002b7f"/>` +
+              `<g transform="scale(0.46)">` +
+              `<rect width="180" height="100" fill="#00247d"/>` +
+              `<path d="M0 0 L180 100 M180 0 L0 100" stroke="#ffffff" stroke-width="18"/>` +
+              `<path d="M0 0 L180 100 M180 0 L0 100" stroke="#cf142b" stroke-width="8"/>` +
+              `<path d="M90 0 V100 M0 50 H180" stroke="#ffffff" stroke-width="26"/>` +
+              `<path d="M90 0 V100 M0 50 H180" stroke="#cf142b" stroke-width="14"/></g>` +
+              `<g fill="#ffffff"><circle cx="42" cy="74" r="7"/><circle cx="136" cy="24" r="4"/><circle cx="154" cy="44" r="4"/><circle cx="136" cy="78" r="4.5"/><circle cx="118" cy="48" r="4"/><circle cx="145" cy="59" r="2.6"/></g>`
+            );
+          case "japan":
+            return wrap(
+              `<rect width="180" height="100" fill="#fff7f7"/>` +
+              `<circle cx="90" cy="50" r="29" fill="#c7002b"/>` +
+              `<g fill="#f7a8bc" opacity="0.72"><ellipse cx="28" cy="26" rx="7" ry="4" transform="rotate(-30 28 26)"/><ellipse cx="150" cy="72" rx="7" ry="4" transform="rotate(24 150 72)"/><ellipse cx="36" cy="78" rx="6" ry="3.5" transform="rotate(40 36 78)"/><ellipse cx="146" cy="24" rx="6" ry="3.5" transform="rotate(-22 146 24)"/></g>`
+            );
+          case "nordic":
+            return wrap(
+              `<defs><linearGradient id="nrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b2840"/><stop offset="55%" stop-color="#145c70"/><stop offset="100%" stop-color="#194263"/></linearGradient></defs>` +
+              `<rect width="180" height="100" fill="url(#nrg)"/>` +
+              `<path d="M0 36 Q48 12 96 34 T180 22 L180 54 Q120 68 72 46 T0 64 Z" fill="#46f0b4" opacity="0.45"/>` +
+              `<path d="M0 58 Q60 34 114 54 T180 42 L180 68 Q128 84 68 62 T0 76 Z" fill="#78e8ff" opacity="0.34"/>` +
+              `<path d="M62 0 V100 M0 50 H180" stroke="#e4fbff" stroke-width="10" opacity="0.28"/>` +
+              `<path d="M62 0 V100 M0 50 H180" stroke="#7bf0c8" stroke-width="4" opacity="0.5"/>`
+            );
+          default:
+            return "";
+        }
+      }
+
       const DICE_CATALOG = [
-        // 6 dés débloqués dès le départ (très contrastés)
         {
           id: "ivory", name: "Ivoire Royal", category: "classic", material: "ivory",
           faceTop: "#fffdf6", faceMid: "#f4ead4", faceBottom: "#d8c49e",
@@ -746,7 +842,6 @@
           pipColor: "#1f1406", pipHighlight: "#472e08", borderColor: "#ffe47a", accentColor: "#ffffff",
           motif: null, cost: 0, unlockText: "Débloqué", unlockedByDefault: true
         },
-        // 3 dés précieux à débloquer avec les jetons
         {
           id: "obsidian", name: "Obsidienne Nuit", category: "classic", material: "metal",
           faceTop: "#5c6475", faceMid: "#2b303a", faceBottom: "#14171c",
@@ -770,7 +865,6 @@
         }
       ];
 
-      // 8 Mondes Thématiques + leurs dés exclusifs à motif
       const WORLDS = [
         {
           id: "egypt", name: "Égypte", icon: "𓂀", sub: "Sables du Nil", boss: "Pharaon Khépri", iaLvl: "relaxed", scale: 1,
@@ -842,9 +936,6 @@
 
       const getWorld = (id) => WORLDS.find((w) => w.id === id) || WORLDS[0];
 
-      /* ---------------------------------------------------------------
-         3. SAUVEGARDE & FONCTION CENTRALE getActiveDiceStyle()
-      --------------------------------------------------------------- */
       const SAVE_KEY = "motionx_poker_tour_monde_v2";
       const CARD_LABELS = { 1: "9", 2: "10", 3: "V", 4: "D", 5: "R", 6: "A" };
       const CARD_SUITS = { 1: "♣", 2: "♦", 3: "♠", 4: "♥", 5: "♛", 6: "★" };
@@ -926,7 +1017,6 @@
       const getWorldDoneCount = (wid) => (state.story[wid]?.stars || []).filter((s) => s > 0).length;
       const getWorldStars = (wid) => (state.story[wid]?.stars || []).reduce((a, b) => a + b, 0);
 
-      // FONCTION CENTRALE GARANTIE : jamais de dé gris plat !
       function getActiveDiceStyle() {
         if (mode === "story" && state.useWorldDiceInStory) {
           const w = getWorld(storyWorldId);
@@ -956,9 +1046,6 @@
         ];
       }
 
-      /* ---------------------------------------------------------------
-         4. AUDIO PAR MATÉRIAU + HAPTIQUE
-      --------------------------------------------------------------- */
       const audio = {
         ctx: null, noise: null,
         ensure() {
@@ -1030,9 +1117,7 @@
         }
       };
 
-      /* ---------------------------------------------------------------
-         5. MATH 3D (QUATERNIONS, FACES OPPOSÉES = 7)
-      --------------------------------------------------------------- */
+      /* Math 3D (Quaternions vérifiés pour les 6 faces) */
       function qNorm(q) { const l = Math.hypot(q.w, q.x, q.y, q.z) || 1; return { w: q.w / l, x: q.x / l, y: q.y / l, z: q.z / l }; }
       function qMul(a, b) {
         return {
@@ -1059,16 +1144,20 @@
 
       const CUBE_FACES = [
         { val: 1, n: { x: 0, y: 0, z: 1 }, u: { x: 1, y: 0, z: 0 }, v: { x: 0, y: 1, z: 0 } },
-        { val: 6, n: { x: 0, y: 0, z: -1 }, u: { x: -1, y: 0, z: 0 }, v: { x: 0, y: 1, z: 0 } },
+        { val: 6, n: { x: 0, y: 0, z: -1 }, u: { x: 1, y: 0, z: 0 }, v: { x: 0, y: -1, z: 0 } },
         { val: 2, n: { x: 0, y: -1, z: 0 }, u: { x: 1, y: 0, z: 0 }, v: { x: 0, y: 0, z: 1 } },
         { val: 5, n: { x: 0, y: 1, z: 0 }, u: { x: 1, y: 0, z: 0 }, v: { x: 0, y: 0, z: -1 } },
-        { val: 3, n: { x: 1, y: 0, z: 0 }, u: { x: 0, y: 1, z: 0 }, v: { x: 0, y: 0, z: -1 } },
-        { val: 4, n: { x: -1, y: 0, z: 0 }, u: { x: 0, y: -1, z: 0 }, v: { x: 0, y: 0, z: -1 } }
+        { val: 3, n: { x: 1, y: 0, z: 0 }, u: { x: 0, y: 0, z: -1 }, v: { x: 0, y: 1, z: 0 } },
+        { val: 4, n: { x: -1, y: 0, z: 0 }, u: { x: 0, y: 0, z: 1 }, v: { x: 0, y: 1, z: 0 } }
       ];
       function targetQuatForValue(val, yaw = 0) {
         const base = {
-          1: { w: 1, x: 0, y: 0, z: 0 }, 6: qFromAxisAngle(1,0,0,Math.PI), 2: qFromAxisAngle(1,0,0,Math.PI/2),
-          5: qFromAxisAngle(1,0,0,-Math.PI/2), 3: qFromAxisAngle(0,1,0,-Math.PI/2), 4: qFromAxisAngle(0,1,0,Math.PI/2)
+          1: { w: 1, x: 0, y: 0, z: 0 },
+          6: qFromAxisAngle(1, 0, 0, Math.PI),
+          2: qFromAxisAngle(1, 0, 0, -Math.PI / 2),
+          5: qFromAxisAngle(1, 0, 0, Math.PI / 2),
+          3: qFromAxisAngle(0, 1, 0, -Math.PI / 2),
+          4: qFromAxisAngle(0, 1, 0, Math.PI / 2)
         }[val] || { w: 1, x: 0, y: 0, z: 0 };
         return qNorm(qMul(qFromAxisAngle(0, 0, 1, yaw), base));
       }
@@ -1078,15 +1167,32 @@
         6: [[-0.5,-0.54],[0.5,-0.54],[-0.5,0],[0.5,0],[-0.5,0.54],[0.5,0.54]]
       };
 
-      /* ---------------------------------------------------------------
-         6. RENDU 3D RICHE, COLORÉ & SATURÉ (Z-SORTING + DÉGRADÉS HEX)
-      --------------------------------------------------------------- */
+      /* Tracé de quadrilatère aux coins arrondis */
+      function traceRoundedQuad(c, pts, ratio = 0.24) {
+        c.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const prev = pts[(i + 3) % 4];
+          const curr = pts[i];
+          const next = pts[(i + 1) % 4];
+          const ax = curr.x + (prev.x - curr.x) * ratio;
+          const ay = curr.y + (prev.y - curr.y) * ratio;
+          const bx = curr.x + (next.x - curr.x) * ratio;
+          const by = curr.y + (next.y - curr.y) * ratio;
+          if (i === 0) c.moveTo(ax, ay); else c.lineTo(ax, ay);
+          c.quadraticCurveTo(curr.x, curr.y, bx, by);
+        }
+        c.closePath();
+      }
+
       let lightDir = { x: -0.35, y: -0.45, z: 0.85 };
 
       function drawFaceMotif(c, motif, accent) {
         if (!motif) return;
         c.save(); c.strokeStyle = accent; c.fillStyle = accent; c.lineWidth = 0.055;
-        c.globalAlpha = 0.36; c.strokeRect(-0.84, -0.84, 1.68, 1.68); c.globalAlpha = 0.28;
+        c.globalAlpha = 0.34;
+        const inset = [{x:-0.82,y:-0.82},{x:0.82,y:-0.82},{x:0.82,y:0.82},{x:-0.82,y:0.82}];
+        traceRoundedQuad(c, inset, 0.26); c.stroke();
+        c.globalAlpha = 0.28;
         if (motif === "egypt") {
           c.beginPath(); c.ellipse(0, 0, 0.22, 0.36, 0, 0, Math.PI * 2); c.stroke();
           c.beginPath(); c.moveTo(-0.22,0); c.lineTo(-0.74,-0.26); c.lineTo(-0.62,0.22); c.closePath(); c.stroke();
@@ -1118,48 +1224,73 @@
       function drawDie3D(c, x, y, size, q, zHeight, style, opts = {}) {
         const ds = style || DICE_CATALOG[0];
         const { held = false, highlighted = false } = opts;
-        const r = size * 0.5, perspScale = 1 + zHeight * 0.0044;
+        const r = size * 0.48, perspScale = 1 + zHeight * 0.0044;
         const sx = x, sy = y - zHeight * 0.72;
 
-        // Ombre portée douce sur la feutrine
+        // Ombre portée arrondie douce
         c.save();
-        const shAlpha = Math.max(0.14, 0.46 - zHeight * 0.0045);
-        c.translate(x + 4 + zHeight * 0.36, y + 6 + zHeight * 0.45);
+        const shAlpha = Math.max(0.14, 0.44 - zHeight * 0.0045);
+        c.translate(x + 3 + zHeight * 0.36, y + 5 + zHeight * 0.45);
         c.fillStyle = `rgba(0,0,0,${shAlpha})`;
-        c.beginPath(); c.ellipse(0, 0, r * 1.14, r * 0.96, 0, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(0, 0, r * 1.12, r * 1.02, 0, 0, Math.PI * 2); c.fill();
         c.restore();
-
-        if (held || highlighted) {
-          c.save(); c.strokeStyle = held ? "#f5db84" : "#ffe896"; c.lineWidth = held ? 3.2 : 2.4;
-          c.shadowColor = "rgba(245,219,132,0.9)"; c.shadowBlur = 14;
-          c.beginPath(); c.arc(sx, sy, r * 1.24 * perspScale, 0, Math.PI * 2); c.stroke(); c.restore();
-        }
 
         const L = Math.hypot(lightDir.x, lightDir.y, lightDir.z) || 1;
         const lx = lightDir.x / L, ly = lightDir.y / L, lz = lightDir.z / L;
-
-        const visible = [];
-        for (let i = 0; i < 6; i++) {
-          const f = CUBE_FACES[i], n = qRotate(q, f.n);
-          if (n.z <= 0.01) continue;
-          visible.push({ f, n, u: qRotate(q, f.u), v: qRotate(q, f.v), depth: n.z });
-        }
-        visible.sort((a, b) => a.depth - b.depth);
 
         const proj = (px, py, pz) => {
           const k = 420 / (420 - pz);
           return { x: sx + px * perspScale * k, y: sy + py * perspScale * k };
         };
 
-        for (let i = 0; i < visible.length; i++) {
-          const { f, n, u, v } = visible[i];
-          const c0 = proj((n.x-u.x-v.x)*r, (n.y-u.y-v.y)*r, (n.z-u.z-v.z)*r);
-          const c1 = proj((n.x+u.x-v.x)*r, (n.y+u.y-v.y)*r, (n.z+u.z-v.z)*r);
-          const c2 = proj((n.x+u.x+v.x)*r, (n.y+u.y+v.y)*r, (n.z+u.z+v.z)*r);
-          const c3 = proj((n.x-u.x+v.x)*r, (n.y-u.y+v.y)*r, (n.z-u.z+v.z)*r);
+        const visible = [];
+        for (let i = 0; i < 6; i++) {
+          const f = CUBE_FACES[i], n = qRotate(q, f.n);
+          if (n.z <= 0.01) continue;
+          const u = qRotate(q, f.u), v = qRotate(q, f.v);
+          const pts = [
+            proj((n.x-u.x-v.x)*r, (n.y-u.y-v.y)*r, (n.z-u.z-v.z)*r),
+            proj((n.x+u.x-v.x)*r, (n.y+u.y-v.y)*r, (n.z+u.z-v.z)*r),
+            proj((n.x+u.x+v.x)*r, (n.y+u.y+v.y)*r, (n.z+u.z+v.z)*r),
+            proj((n.x-u.x+v.x)*r, (n.y-u.y+v.y)*r, (n.z-u.z+v.z)*r)
+          ];
+          visible.push({ f, n, u, v, pts, depth: n.z });
+        }
+        visible.sort((a, b) => a.depth - b.depth);
 
-          // Dégradé riche directement à partir de faceTop -> faceMid -> faceBottom
-          const grad = c.createLinearGradient(c0.x, c0.y, c2.x, c2.y);
+        // Halo doré qui épouse la face avant arrondie
+        if ((held || highlighted) && visible.length) {
+          const top = visible[visible.length - 1];
+          const cx = (top.pts[0].x + top.pts[2].x) * 0.5;
+          const cy = (top.pts[0].y + top.pts[2].y) * 0.5;
+          const expand = held ? 1.16 : 1.15;
+          const haloPts = top.pts.map((p) => ({ x: cx + (p.x - cx) * expand, y: cy + (p.y - cy) * expand }));
+          c.save();
+          traceRoundedQuad(c, haloPts, 0.28);
+          c.strokeStyle = held ? "#f5db84" : "#ffe896";
+          c.lineWidth = held ? 3.2 : 2.6;
+          c.shadowColor = "rgba(245,219,132,0.92)";
+          c.shadowBlur = 14;
+          c.stroke();
+          c.restore();
+        }
+
+        // Passe 1 : socle continu arrondi (évite tout trou entre les faces quand le dé tourne)
+        const baseStroke = Math.max(2, size * 0.08);
+        for (let i = 0; i < visible.length; i++) {
+          traceRoundedQuad(c, visible[i].pts, 0.24);
+          c.fillStyle = ds.sideColor;
+          c.fill();
+          c.strokeStyle = ds.sideColor;
+          c.lineWidth = baseStroke;
+          c.lineJoin = "round";
+          c.stroke();
+        }
+
+        // Passe 2 : faces dégradées arrondies, biseau lumineux, reflet et points/cartes
+        for (let i = 0; i < visible.length; i++) {
+          const { f, n, u, v, pts } = visible[i];
+          const grad = c.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
           if (n.z > 0.65) {
             grad.addColorStop(0, ds.faceTop);
             grad.addColorStop(0.55, ds.faceMid);
@@ -1169,26 +1300,35 @@
             grad.addColorStop(1, ds.sideColor);
           }
 
-          c.beginPath(); c.moveTo(c0.x,c0.y); c.lineTo(c1.x,c1.y); c.lineTo(c2.x,c2.y); c.lineTo(c3.x,c3.y); c.closePath();
+          traceRoundedQuad(c, pts, 0.26);
           c.fillStyle = grad;
           c.fill();
 
-          // Biseau lumineux / foncé
           c.strokeStyle = n.z > 0.5 ? ds.bevelLight : ds.bevelDark;
-          c.lineWidth = Math.max(1.4, size * 0.038);
+          c.lineWidth = Math.max(1.2, size * 0.032);
           c.lineJoin = "round";
           c.stroke();
 
-          // Reflet spéculaire dynamique
+          // Léger reflet interne arrondi façon dé poli
+          if (n.z > 0.65) {
+            const cx = (pts[0].x + pts[2].x) * 0.5;
+            const cy = (pts[0].y + pts[2].y) * 0.5;
+            const innerPts = pts.map((p) => ({ x: cx + (p.x - cx) * 0.88, y: cy + (p.y - cy) * 0.88 }));
+            traceRoundedQuad(c, innerPts, 0.28);
+            c.strokeStyle = "rgba(255,255,255,0.22)";
+            c.lineWidth = Math.max(0.8, size * 0.018);
+            c.stroke();
+          }
+
           const hl = Math.hypot(lx, ly, lz + 1) || 1;
           const specBase = ds.material === "metal" ? 0.42 : ds.material === "gem" ? 0.36 : 0.22;
           const spec = Math.pow(Math.max(0, (n.x*lx + n.y*ly + n.z*(lz+1)) / hl), 12) * specBase;
           if (spec > 0.04) {
+            traceRoundedQuad(c, pts, 0.26);
             c.fillStyle = `rgba(255,255,255,${Math.min(0.46, spec)})`;
             c.fill();
           }
 
-          // Projection des motifs & points/cartes sur la face
           c.save();
           const sc = r * perspScale;
           c.transform(u.x * sc, u.y * sc, v.x * sc, v.y * sc, sx + n.x * sc, sy + n.y * sc);
@@ -1202,7 +1342,6 @@
             c.font = "700 0.45px sans-serif"; c.fillText(CARD_SUITS[f.val], 0, 0.52);
           } else {
             (PIP_MAP[f.val] || PIP_MAP[1]).forEach(([px, py]) => {
-              // Ombre creusée subtile sous le point
               c.beginPath(); c.arc(px + 0.025, py + 0.025, 0.185, 0, Math.PI * 2);
               c.fillStyle = "rgba(0,0,0,0.28)"; c.fill();
               c.beginPath(); c.arc(px, py, 0.175, 0, Math.PI * 2);
@@ -1214,9 +1353,6 @@
         }
       }
 
-      /* ---------------------------------------------------------------
-         7. ÉVALUATION POKER & PROBABILITÉS
-      --------------------------------------------------------------- */
       const formatVal = (v) => (state.faceMode === "cards" ? CARD_LABELS[v] : String(v));
 
       function evaluateValues(vals) {
@@ -1270,9 +1406,6 @@
         return { probs: hit, total: N };
       }
 
-      /* ---------------------------------------------------------------
-         8. CANVAS PRINCIPAL, TAPIS PROCÉDURAUX & PHYSIQUE
-      --------------------------------------------------------------- */
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
       let viewW = 600, viewH = 400, framePad = 14, railH = 70, dieSize = 52;
@@ -1414,12 +1547,11 @@
         ctx.strokeStyle = felt.trim || "rgba(212,175,55,0.5)"; ctx.lineWidth = 1.5; ctx.stroke();
         for (let i = 0; i < 5; i++) {
           const sl = getRailSlotPos(i);
-          roundRect(ctx, sl.x-sl.size/2, sl.y-sl.size/2, sl.size, sl.size, sl.size*0.2);
+          roundRect(ctx, sl.x-sl.size/2, sl.y-sl.size/2, sl.size, sl.size, sl.size*0.24);
           ctx.fillStyle = "rgba(0,0,0,0.32)"; ctx.fill();
           ctx.strokeStyle = "rgba(212,175,55,0.26)"; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]);
         }
 
-        // Dés 3D avec la couleur active garantie !
         const activeStyle = getActiveDiceStyle();
         const railOrder = getRailOrder();
         [...dice].sort((a, b) => a.z - b.z).forEach((d) => {
@@ -1441,9 +1573,6 @@
         ctx.restore();
       }
 
-      /* ---------------------------------------------------------------
-         9. BOUCLE PHYSIQUE + APERÇUS 3D ROTATIFS
-      --------------------------------------------------------------- */
       let lastT = performance.now(), previewAngle = 0;
 
       function finishRollNow() {
@@ -1514,25 +1643,23 @@
         if (document.getElementById("mapModal").classList.contains("open")) {
           const cv = document.getElementById("wdDieCanvas"), c = cv.getContext("2d");
           c.clearRect(0,0,112,112);
-          drawDie3D(c, 56, 56, 54, qMul(qFromAxisAngle(0,1,0,previewAngle), qFromAxisAngle(1,0,0,0.5)), 0, getWorld(storySelectedWorld).exclusiveDice, {});
+          drawDie3D(c, 56, 56, 52, qMul(qFromAxisAngle(0,1,0,previewAngle), qFromAxisAngle(1,0,0,0.5)), 0, getWorld(storySelectedWorld).exclusiveDice, {});
         }
         if (document.getElementById("unlockModal").classList.contains("open") && window._unlockDie) {
           const cv = document.getElementById("unlockDieCanvas"), c = cv.getContext("2d");
           c.clearRect(0,0,220,220);
-          drawDie3D(c, 110, 110, 108, qMul(qFromAxisAngle(0,1,0,previewAngle*1.2), qFromAxisAngle(1,0,0,0.48)), 0, window._unlockDie, {});
+          drawDie3D(c, 110, 110, 102, qMul(qFromAxisAngle(0,1,0,previewAngle*1.2), qFromAxisAngle(1,0,0,0.48)), 0, window._unlockDie, {});
         }
       }
 
       function loop(now) { const dt = Math.min(0.035, (now - lastT) / 1000); lastT = now; step(dt); render(); requestAnimationFrame(loop); }
 
-      /* ---------------------------------------------------------------
-         10. UI, PASTILLES RAPIDES & MODALES
-      --------------------------------------------------------------- */
       const ui = {
         chipsPill: document.getElementById("chipsPill"),
         streakPill: document.getElementById("streakPill"),
         contextBar: document.getElementById("contextBar"),
         storyBar: document.getElementById("storyBar"),
+        storyBarBg: document.getElementById("storyBarBg"),
         storyWorldIcon: document.getElementById("storyWorldIcon"),
         storyWorldTitle: document.getElementById("storyWorldTitle"),
         storyBossMini: document.getElementById("storyBossMini"),
@@ -1572,17 +1699,6 @@
 
       const openModal = (id) => document.getElementById(id).classList.add("open");
       const closeModal = (id) => document.getElementById(id).classList.remove("open");
-
-      function showToast(title, msg, actionLabel, onAction) {
-        const t = document.getElementById("toast");
-        document.getElementById("toastTitle").textContent = title;
-        document.getElementById("toastMsg").textContent = msg;
-        const ab = document.getElementById("toastAction");
-        if (actionLabel && onAction) { ab.style.display = "inline-block"; ab.textContent = actionLabel; ab.onclick = () => { onAction(); t.classList.remove("show"); }; }
-        else ab.style.display = "none";
-        t.classList.add("show");
-        clearTimeout(showToast._tm); showToast._tm = setTimeout(() => t.classList.remove("show"), 3600);
-      }
 
       function selectDiceInstant(id) {
         state.selectedDiceId = id;
@@ -1627,6 +1743,9 @@
 
         if (isStory) {
           const w = getWorld(storyWorldId), lvl = getWorldLevels(w)[storyLevelNum - 1];
+          ui.storyBar.style.borderLeftColor = w.felt.trim;
+          ui.storyBar.style.borderColor = w.felt.trim;
+          ui.storyBarBg.innerHTML = worldFlagSVG(w.id);
           ui.storyWorldIcon.textContent = w.icon;
           ui.storyWorldTitle.textContent = `${w.name} · Niv. ${lvl.n}/10`;
           ui.storyObjText.textContent = `${lvl.desc} — Manche ${Math.min(round, lvl.rounds)}/${lvl.rounds} · Score ${gameScore}`;
@@ -1916,9 +2035,11 @@
       function renderWorldMap() {
         document.getElementById("worldStrip").innerHTML = WORLDS.map((w) => {
           const d = getWorldDoneCount(w.id), st = getWorldStars(w.id);
-          return `<div class="world-card ${storySelectedWorld === w.id ? "selected" : ""}" data-wid="${w.id}">
+          const sel = storySelectedWorld === w.id;
+          return `<div class="world-card ${sel ? "selected" : ""}" data-wid="${w.id}" style="border-color:${sel ? w.felt.trim : "rgba(255,255,255,0.22)"};">
+            <div class="world-flag-bg">${worldFlagSVG(w.id)}</div>
             <div class="world-card-top"><span>${w.icon} ${w.name}</span><span>${d >= 10 ? "✓" : ""}</span></div>
-            <div class="world-prog-bg"><div class="world-prog-fill" style="width:${d * 10}%"></div></div>
+            <div class="world-prog-bg"><div class="world-prog-fill" style="width:${d * 10}%;background:${w.felt.trim};"></div></div>
             <div class="world-meta"><span>${d}/10</span><span>★ ${st}/30</span></div>
           </div>`;
         }).join("");
@@ -1927,6 +2048,8 @@
         });
 
         const w = getWorld(storySelectedWorld), lvls = getWorldLevels(w), stars = state.story[w.id]?.stars || [];
+        document.getElementById("worldDetailBox").style.borderColor = w.felt.trim;
+        document.getElementById("wdFlagBanner").innerHTML = worldFlagSVG(w.id);
         document.getElementById("wdName").textContent = `${w.icon} ${w.name}`;
         document.getElementById("wdSub").textContent = `${w.sub} · Boss : ${w.boss}`;
         const unlocked = state.unlockedDiceIds.includes(w.exclusiveDice.id);
@@ -1958,7 +2081,7 @@
           const unlocked = state.unlockedDiceIds.includes(ds.id), equipped = state.selectedDiceId === ds.id && !state.useWorldDiceInStory;
           const card = document.createElement("div"); card.className = `dice-card ${unlocked?"unlocked":""} ${equipped?"equipped":""}`;
           card.innerHTML = `<div class="dice-card-top"><canvas width="88" height="88" style="width:44px;height:44px;"></canvas><div><strong style="font-size:0.84rem;">${ds.name}</strong><div>${equipped?'<span class="eq-badge">Équipé</span>':`<span style="font-size:0.64rem;color:var(--muted);">${unlocked?"Cliquer pour équiper":ds.unlockText}</span>`}</div></div></div>${!unlocked?`<button class="buy-btn" type="button" ${state.chips<ds.cost?"disabled":""}>Débloquer (${ds.cost} 🪙)</button>`:""}`;
-          drawDie3D(card.querySelector("canvas").getContext("2d"), 44, 44, 40, targetQuatForValue(5, -0.25), 0, ds, {});
+          drawDie3D(card.querySelector("canvas").getContext("2d"), 44, 44, 38, targetQuatForValue(5, -0.25), 0, ds, {});
           if (unlocked) card.onclick = () => { selectDiceInstant(ds.id); renderCollection(); };
           else card.querySelector(".buy-btn").onclick = (e) => {
             e.stopPropagation();
@@ -1972,7 +2095,7 @@
           const w = getWorld(ds.worldId), unlocked = state.unlockedDiceIds.includes(ds.id), equipped = state.selectedDiceId === ds.id;
           const card = document.createElement("div"); card.className = `dice-card ${unlocked?"unlocked":""} ${equipped?"equipped":""}`;
           card.innerHTML = `<div class="dice-card-top"><canvas width="88" height="88" style="width:44px;height:44px;"></canvas><div><strong style="font-size:0.84rem;">${ds.name}</strong><div>${equipped?'<span class="eq-badge">Équipé</span>':`<span style="font-size:0.64rem;color:var(--muted);">${w.icon} ${w.name} · ${unlocked?"Débloqué":`${getWorldDoneCount(w.id)}/10`}</span>`}</div></div></div>`;
-          drawDie3D(card.querySelector("canvas").getContext("2d"), 44, 44, 40, targetQuatForValue(5, -0.25), 0, ds, {});
+          drawDie3D(card.querySelector("canvas").getContext("2d"), 44, 44, 38, targetQuatForValue(5, -0.25), 0, ds, {});
           if (unlocked) card.onclick = () => { selectDiceInstant(ds.id); renderCollection(); };
           eg.appendChild(card);
         });
@@ -2020,9 +2143,6 @@
         document.querySelectorAll("[data-qid]").forEach((el) => el.onclick = () => { activeQuest = QUESTS.find((q) => q.id === el.dataset.qid); closeModal("questModal"); switchMode("quest"); });
       }
 
-      /* ---------------------------------------------------------------
-         11. TÉLÉCHARGEMENTS PWA (HTML, MANIFEST, SW.JS)
-      --------------------------------------------------------------- */
       function downloadFile(filename, content, mime = "text/plain;charset=utf-8") {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
@@ -2055,14 +2175,11 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v2';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v3';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
         document.getElementById("pwaStatus").textContent = "sw.js téléchargé !";
       };
 
-      /* ---------------------------------------------------------------
-         12. ÉVÉNEMENTS & DÉMARRAGE
-      --------------------------------------------------------------- */
       let ptr = null;
       const getPos = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 
@@ -2133,7 +2250,7 @@
       document.getElementById("settingsBtn").onclick = () => { syncSettings(); openModal("settingsModal"); };
 
       const dqCtx = document.getElementById("dqCanvas").getContext("2d");
-      const drawDQ = (v) => { dqCtx.clearRect(0,0,160,160); drawDie3D(dqCtx, 80, 80, 82, targetQuatForValue(v, 0.2), 0, getActiveDiceStyle(), {}); };
+      const drawDQ = (v) => { dqCtx.clearRect(0,0,160,160); drawDie3D(dqCtx, 80, 80, 76, targetQuatForValue(v, 0.2), 0, getActiveDiceStyle(), {}); };
       ui.dqOpenBtn.onclick = () => {
         if (!dqPending) return;
         document.getElementById("dqStakeVal").textContent = `${dqPending.currentPts} pts`;
