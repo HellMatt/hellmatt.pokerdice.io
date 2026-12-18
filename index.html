@@ -21,6 +21,8 @@
       --muted: #cabba4;
       --ok: #7be0a2;
       --danger: #f07d7d;
+      --even: #68d8ff;
+      --odd: #ffbe6b;
       --font-serif: Georgia, "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -35,7 +37,7 @@
 
     .app {
       display: flex; flex-direction: column; height: 100dvh; width: 100%; max-width: 980px; margin: 0 auto;
-      padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      padding: max(6px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
       gap: 6px;
     }
 
@@ -73,22 +75,22 @@
     }
 
     .hdr-row-3 {
-      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 3px;
       overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; width: 100%; padding: 1px 0;
     }
     .hdr-row-3::-webkit-scrollbar { display: none; }
     .tool-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      height: 30px; min-width: 34px; padding: 0 8px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      height: 28px; min-width: 28px; padding: 0 6px; flex-shrink: 0;
       border-radius: 999px; border: 1px solid rgba(212,175,55,0.32);
       background: linear-gradient(180deg, rgba(64,37,24,0.92), rgba(31,17,11,0.96));
-      color: var(--ivory); font-size: 0.68rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+      color: var(--ivory); font-size: 0.65rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .tool-btn.active {
       border-color: var(--brass-bright);
       background: linear-gradient(180deg, rgba(168,126,38,0.82), rgba(92,66,17,0.96)); color: #fff6da;
     }
-    .tool-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .tool-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
     .context-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
@@ -153,17 +155,97 @@
     #gameCanvas:active { cursor: grabbing; }
 
     .prob-panel {
-      position: absolute; top: 10px; right: 10px; z-index: 12; width: min(210px, 62vw);
+      position: absolute; top: 10px; right: 10px; z-index: 12; width: min(214px, 64vw);
       background: rgba(18,10,7,0.92); border: 1px solid rgba(212,175,55,0.45);
       border-radius: 12px; padding: 8px 10px; backdrop-filter: blur(5px);
       display: none; flex-direction: column; gap: 3px;
     }
     .prob-panel.open { display: flex; }
     .prob-title { display: flex; justify-content: space-between; font-size: 0.62rem; font-weight: 800; text-transform: uppercase; color: var(--brass-bright); border-bottom: 1px solid rgba(212,175,55,0.2); padding-bottom: 3px; }
-    .prob-row { display: grid; grid-template-columns: 74px 1fr 38px; align-items: center; gap: 5px; font-size: 0.64rem; }
+    .prob-row { display: grid; grid-template-columns: 72px 1fr 38px; align-items: center; gap: 5px; font-size: 0.62rem; }
     .prob-bar-bg { height: 5px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
     .prob-bar-fill { height: 100%; background: linear-gradient(90deg, #b88a22, #f5db84); }
+    .prob-bar-fill.even { background: linear-gradient(90deg, #278bb8, #68d8ff); }
+    .prob-bar-fill.odd { background: linear-gradient(90deg, #c27824, #ffbe6b); }
     .prob-pct { text-align: right; font-weight: 700; color: var(--brass-bright); font-variant-numeric: tabular-nums; }
+
+    /* Aide masquable : Ordre de puissance des combos */
+    .combos-panel {
+      position: absolute; inset: 8px; z-index: 16;
+      background: rgba(20, 11, 7, 0.96); border: 1.5px solid rgba(212, 175, 55, 0.58);
+      border-radius: 14px; backdrop-filter: blur(8px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .combos-panel.open { display: flex; }
+    .combos-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+      padding: 8px 11px; border-bottom: 1px solid rgba(212,175,55,0.24);
+      background: linear-gradient(180deg, rgba(58,34,18,0.92), rgba(28,15,9,0.92));
+    }
+    .combos-hdr-left { display: flex; flex-direction: column; min-width: 0; }
+    .combos-title { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 700; color: var(--brass-bright); line-height: 1.1; }
+    .combos-sub { font-size: 0.62rem; color: var(--muted); }
+    .combos-hide-btn {
+      border: 1px solid rgba(212,175,55,0.52); background: rgba(212,175,55,0.14);
+      color: var(--brass-bright); border-radius: 999px; padding: 4px 10px;
+      font-size: 0.66rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+    .combos-list {
+      flex: 1 1 auto; overflow-y: auto; padding: 7px 9px;
+      display: flex; flex-direction: column; gap: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .combo-row {
+      display: grid; grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center; gap: 7px; padding: 5px 8px; border-radius: 10px;
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(212,175,55,0.14);
+    }
+    .combo-row.parity-even { border-color: rgba(104,216,255,0.3); background: rgba(26,74,102,0.22); }
+    .combo-row.parity-odd { border-color: rgba(255,190,107,0.3); background: rgba(102,62,22,0.22); }
+    .combo-row.is-current {
+      border-color: var(--ok); background: rgba(34, 96, 58, 0.38);
+      box-shadow: 0 0 0 1px rgba(123,224,162,0.45);
+    }
+    .combo-row.is-bonus {
+      border-color: var(--brass-bright); background: rgba(138, 102, 24, 0.28);
+    }
+    .combo-rank {
+      width: 24px; height: 22px; border-radius: 7px;
+      background: rgba(0,0,0,0.45); border: 1px solid rgba(212,175,55,0.35);
+      color: var(--brass-bright); font-size: 0.65rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-row.top .combo-rank {
+      background: linear-gradient(180deg, #f5db84, #b58822); color: #1c1008; border-color: #fff2b0;
+    }
+    .combo-info { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .combo-name-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .combo-name { font-size: 0.74rem; font-weight: 800; color: var(--ivory); line-height: 1.1; }
+    .combo-tag {
+      font-size: 0.54rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 1px 5px; border-radius: 999px; background: var(--ok); color: #0b2415;
+    }
+    .combo-tag.bonus { background: var(--brass-bright); color: #1c1008; }
+    .combo-desc { font-size: 0.61rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .combo-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+    .combo-dice { display: flex; gap: 2px; }
+    .mini-die {
+      width: 15px; height: 15px; border-radius: 4px;
+      background: #f3ead6; color: #1c1008; border: 1px solid #b89864;
+      font-size: 0.58rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    .mini-die.dim { background: rgba(255,255,255,0.12); color: var(--muted); border-color: rgba(255,255,255,0.2); }
+    .mini-die.even { background: #c9f2ff; color: #0a3447; border-color: #4eb8de; }
+    .mini-die.odd { background: #ffe4c2; color: #472808; border-color: #de9e4e; }
+    .combo-pts { font-size: 0.59rem; font-weight: 700; color: var(--brass-bright); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .combos-foot {
+      flex-shrink: 0; padding: 6px 10px; border-top: 1px solid rgba(212,175,55,0.2);
+      background: rgba(12,6,4,0.88); font-size: 0.61rem; color: var(--muted); line-height: 1.3;
+    }
+    .combos-foot strong { color: var(--brass-bright); }
 
     .ia-turn-banner {
       position: absolute; top: 10px; left: 10px; z-index: 12;
@@ -202,7 +284,7 @@
     }
     .result-bar.strong { border-color: var(--brass-bright); box-shadow: 0 0 16px rgba(212,175,55,0.32); }
     .result-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-    .result-hand { font-family: var(--font-serif); font-size: clamp(0.86rem, 2.8vw, 1.04rem); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .result-hand { font-family: var(--font-serif); font-size: clamp(0.84rem, 2.7vw, 1.02rem); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .result-hint { font-size: 0.65rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .result-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .rolls-dots { display: flex; gap: 4px; }
@@ -384,9 +466,11 @@
     .stat-val { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 700; color: var(--brass-bright); }
     .stat-lbl { font-size: 0.58rem; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
     .chart-rows { display: flex; flex-direction: column; gap: 5px; }
-    .chart-row { display: grid; grid-template-columns: 112px 1fr 72px; align-items: center; gap: 6px; font-size: 0.72rem; }
+    .chart-row { display: grid; grid-template-columns: 126px 1fr 72px; align-items: center; gap: 6px; font-size: 0.71rem; }
     .chart-bar-bg { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
     .chart-bar-fill { height: 100%; background: linear-gradient(90deg, #b58620, #f4d97e); }
+    .chart-bar-fill.even { background: linear-gradient(90deg, #278bb8, #68d8ff); }
+    .chart-bar-fill.odd { background: linear-gradient(90deg, #c27824, #ffbe6b); }
     .chart-val { text-align: right; color: var(--brass-bright); }
 
     .backup-textarea {
@@ -419,7 +503,11 @@
       border: 1px solid rgba(235,95,95,0.55); background: rgba(120,26,26,0.52); color: #ffd7d7;
       border-radius: 9px; padding: 6px 12px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
-    @media (max-width: 480px) { .world-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) {
+      .world-strip { grid-template-columns: repeat(2, 1fr); }
+      .combo-row { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 5px; padding: 5px 6px; }
+      .mini-die { width: 13px; height: 13px; font-size: 0.54rem; }
+    }
   </style>
 </head>
 <body>
@@ -453,6 +541,7 @@
         <button class="tool-btn" id="statsBtn" type="button" title="Statistiques">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4a2 2 0 0 1 0-4h2m12 4h2a2 2 0 0 0 0-4h-2M6 5h12v5a6 6 0 0 1-12 0V5zm6 11v4m-4 0h8"></path></svg>
         </button>
+        <button class="tool-btn" id="combosBtn" type="button" title="Ordre de puissance des combos" aria-expanded="false" aria-controls="combosPanel">?</button>
         <button class="tool-btn" id="probToggleBtn" type="button" title="Probabilités">%</button>
         <button class="tool-btn" id="facesBtn" type="button" title="Points / Cartes">●</button>
         <button class="tool-btn" id="settingsBtn" type="button" title="Réglages">
@@ -500,6 +589,19 @@
         <div class="prob-title"><span>Probabilités</span><span id="probRollTag">3 lancers</span></div>
         <div id="probRows"></div>
       </div>
+      <aside class="combos-panel" id="combosPanel" aria-label="Ordre de puissance des combinaisons">
+        <div class="combos-hdr">
+          <div class="combos-hdr-left">
+            <span class="combos-title">Ordre de puissance des combos</span>
+            <span class="combos-sub">Du plus fort (#1) au plus faible (#11)</span>
+          </div>
+          <button class="combos-hide-btn" id="combosCloseBtn" type="button">Masquer ×</button>
+        </div>
+        <div class="combos-list" id="combosList"></div>
+        <div class="combos-foot">
+          <strong>Bonus Parité (+15 pts)</strong> : cumulé automatiquement sur un Full, Carré ou Poker dont les 5 dés sont tous pairs ou tous impairs. <strong>Série</strong> (×1.2 → ×3) dès la Double Paire.
+        </div>
+      </aside>
     </div>
 
     <div class="quick-swatches" id="quickSwatchesWrap">
@@ -625,6 +727,7 @@
         <div class="setting-row"><div><strong>Gobelet en cuir 3D</strong><div class="setting-sub">Secoue et déverse les dés sur le feutre</div></div><button class="toggle-btn on" id="setCupBtn" type="button">ON</button></div>
         <div class="setting-row"><div><strong>Son par matériau</strong><div class="setting-sub">Ivoire/bois, gemme, métal doré</div></div><button class="toggle-btn on" id="setSoundBtn" type="button">ON</button></div>
         <div class="setting-row"><div><strong>Vibrations haptiques</strong><div class="setting-sub">Retour tactile lors des chocs forts</div></div><button class="toggle-btn on" id="setHapticBtn" type="button">ON</button></div>
+        <div class="setting-row"><div><strong>Aide des combos (?)</strong><div class="setting-sub">Ordre de puissance &amp; exemples sur le tapis</div></div><button class="toggle-btn" id="setCombosBtn" type="button">OFF</button></div>
         <div class="setting-row"><div><strong>Probabilités en direct</strong><div class="setting-sub">Chances exactes/simulées selon les dés gardés</div></div><button class="toggle-btn" id="setProbsBtn" type="button">OFF</button></div>
         <div class="setting-row"><div><strong>Faces des dés</strong><div class="setting-sub">Points (1–6) ou Cartes (9, 10, V, D, R, A)</div></div><button class="toggle-btn" id="setFacesBtn" type="button">Points</button></div>
         <div class="setting-row">
@@ -669,7 +772,7 @@
 
   <div class="modal-backdrop" id="questModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Quête &amp; Défis (10 contrats)</h2><button class="modal-close" data-close="questModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Quête &amp; Défis (12 contrats)</h2><button class="modal-close" data-close="questModal" type="button">×</button></div>
       <div class="modal-body"><div class="quest-grid" id="questGrid"></div></div>
     </div>
   </div>
@@ -723,8 +826,8 @@
         return Math.floor(Math.random() * 6) + 1;
       }
 
-      /* Drapeaux & fonds thématiques SVG autonomes (hors ligne) */
-      function worldFlagSVG(id) {
+      /* Drapeaux & fonds thématiques SVG autonomes (IDs uniques par zone) */
+      function worldFlagSVG(id, uid = "a") {
         const wrap = (inner) => `<svg viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
         switch (id) {
           case "egypt":
@@ -749,8 +852,8 @@
             );
           case "space":
             return wrap(
-              `<defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1038"/><stop offset="55%" stop-color="#3c1b7a"/><stop offset="100%" stop-color="#0d4b6e"/></linearGradient></defs>` +
-              `<rect width="180" height="100" fill="url(#spg)"/>` +
+              `<defs><linearGradient id="spg_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1038"/><stop offset="55%" stop-color="#3c1b7a"/><stop offset="100%" stop-color="#0d4b6e"/></linearGradient></defs>` +
+              `<rect width="180" height="100" fill="url(#spg_${uid})"/>` +
               `<circle cx="132" cy="48" r="18" fill="#58e1ff" opacity="0.55"/>` +
               `<ellipse cx="132" cy="48" rx="34" ry="8" transform="rotate(-18 132 48)" fill="none" stroke="#ffe4ff" stroke-width="3" opacity="0.7"/>` +
               `<g fill="#ffffff" opacity="0.85"><circle cx="24" cy="20" r="1.8"/><circle cx="52" cy="36" r="1.4"/><circle cx="38" cy="74" r="2"/><circle cx="78" cy="22" r="1.6"/><circle cx="96" cy="76" r="1.5"/><circle cx="160" cy="22" r="1.7"/><circle cx="16" cy="54" r="1.2"/></g>`
@@ -787,8 +890,8 @@
             );
           case "nordic":
             return wrap(
-              `<defs><linearGradient id="nrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b2840"/><stop offset="55%" stop-color="#145c70"/><stop offset="100%" stop-color="#194263"/></linearGradient></defs>` +
-              `<rect width="180" height="100" fill="url(#nrg)"/>` +
+              `<defs><linearGradient id="nrg_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b2840"/><stop offset="55%" stop-color="#145c70"/><stop offset="100%" stop-color="#194263"/></linearGradient></defs>` +
+              `<rect width="180" height="100" fill="url(#nrg_${uid})"/>` +
               `<path d="M0 36 Q48 12 96 34 T180 22 L180 54 Q120 68 72 46 T0 64 Z" fill="#46f0b4" opacity="0.45"/>` +
               `<path d="M0 58 Q60 34 114 54 T180 42 L180 68 Q128 84 68 62 T0 76 Z" fill="#78e8ff" opacity="0.34"/>` +
               `<path d="M62 0 V100 M0 50 H180" stroke="#e4fbff" stroke-width="10" opacity="0.28"/>` +
@@ -939,17 +1042,56 @@
       const SAVE_KEY = "motionx_poker_tour_monde_v2";
       const CARD_LABELS = { 1: "9", 2: "10", 3: "V", 4: "D", 5: "R", 6: "A" };
       const CARD_SUITS = { 1: "♣", 2: "♦", 3: "♠", 4: "♥", 5: "♛", 6: "★" };
+
       const HAND_KEYS = [
-        { key: "high_card", name: "Carte Haute" }, { key: "pair", name: "Paire" },
-        { key: "two_pair", name: "Double Paire" }, { key: "three_kind", name: "Brelan" },
-        { key: "small_straight", name: "Petite Suite (1-5)" }, { key: "big_straight", name: "Grande Suite (2-6)" },
-        { key: "full_house", name: "Full" }, { key: "four_kind", name: "Carré" }, { key: "five_kind", name: "Poker (Quinte)" }
+        { key: "high_card", name: "Carte Haute" },
+        { key: "pair", name: "Paire" },
+        { key: "two_pair", name: "Double Paire" },
+        { key: "three_kind", name: "Brelan" },
+        { key: "all_odd", name: "Tous Impairs (1,3,5)" },
+        { key: "all_even", name: "Tous Pairs (2,4,6)" },
+        { key: "small_straight", name: "Petite Suite (1-5)" },
+        { key: "big_straight", name: "Grande Suite (2-6)" },
+        { key: "full_house", name: "Full" },
+        { key: "four_kind", name: "Carré" },
+        { key: "five_kind", name: "Poker (Quinte)" }
       ];
-      const HAND_RANK = { high_card: 0, pair: 1, two_pair: 2, three_kind: 3, small_straight: 4, big_straight: 5, full_house: 6, four_kind: 7, five_kind: 8 };
+
+      const HAND_RANK = {
+        high_card: 0,
+        pair: 1,
+        two_pair: 2,
+        three_kind: 3,
+        all_odd: 4,
+        all_even: 5,
+        small_straight: 6,
+        big_straight: 7,
+        full_house: 8,
+        four_kind: 9,
+        five_kind: 10
+      };
+
+      const PARITY_BONUS_PTS = 15;
+
+      /* Guide des 11 combos trié du PLUS FORT (#1) au PLUS FAIBLE (#11) */
+      const COMBO_GUIDE = [
+        { key: "five_kind", rank: 1, name: "Poker (Quinte)", nameCards: "Poker (Quinte)", desc: "5 dés identiques (+15 si tout pair/impair)", formula: "250 + 2×Σ", ex: [6,6,6,6,6], activeIdx: [0,1,2,3,4], top: true },
+        { key: "four_kind", rank: 2, name: "Carré", nameCards: "Carré", desc: "4 dés identiques (+15 si tout pair/impair)", formula: "150 + 5×v + r", ex: [5,5,5,5,2], activeIdx: [0,1,2,3], top: true },
+        { key: "full_house", rank: 3, name: "Full", nameCards: "Full", desc: "1 Brelan + 1 Paire (+15 si parité pure)", formula: "90 + 2×Σ", ex: [4,4,4,2,2], activeIdx: [0,1,2,3,4], top: true },
+        { key: "big_straight", rank: 4, name: "Grande Suite (2-6)", nameCards: "Grande Suite (10-A)", desc: "5 dés consécutifs hauts", formula: "100 pts", ex: [2,3,4,5,6], activeIdx: [0,1,2,3,4], top: false },
+        { key: "small_straight", rank: 5, name: "Petite Suite (1-5)", nameCards: "Petite Suite (9-R)", desc: "5 dés consécutifs bas", formula: "80 pts", ex: [1,2,3,4,5], activeIdx: [0,1,2,3,4], top: false },
+        { key: "all_even", rank: 6, name: "Tous Pairs (2, 4, 6)", nameCards: "Tous Pairs (10, D, A)", desc: "5 dés pairs · bat Brelan & Double Paire", formula: "55 + Σ", ex: [2,2,4,4,6], activeIdx: [0,1,2,3,4], parity: "even" },
+        { key: "all_odd", rank: 7, name: "Tous Impairs (1, 3, 5)", nameCards: "Tous Impairs (9, V, R)", desc: "5 dés impairs · bat Brelan & Double Paire", formula: "55 + Σ", ex: [1,3,3,5,5], activeIdx: [0,1,2,3,4], parity: "odd" },
+        { key: "three_kind", rank: 8, name: "Brelan", nameCards: "Brelan", desc: "3 dés identiques", formula: "45 + 3×v + r", ex: [4,4,4,1,6], activeIdx: [0,1,2] },
+        { key: "two_pair", rank: 9, name: "Double Paire", nameCards: "Double Paire", desc: "2 paires distinctes · lance la Série", formula: "30 + 2×p + r", ex: [5,5,2,2,3], activeIdx: [0,1,2,3] },
+        { key: "pair", rank: 10, name: "Paire", nameCards: "Paire", desc: "2 dés identiques", formula: "12 + 2×v + r", ex: [3,3,1,4,6], activeIdx: [0,1] },
+        { key: "high_card", rank: 11, name: "Carte Haute", nameCards: "Carte Haute", desc: "Aucune combinaison · meilleur dé", formula: "max", ex: [6,4,3,2,1], activeIdx: [0] }
+      ];
+
       const STREAK_MULTS = [1, 1.2, 1.5, 2, 2.5, 3];
       const QUESTS = [
-        { id: "q1", title: "Premier Éclat", desc: "Paire ou mieux en 1 lancer", rounds: 1, maxRolls: 1, type: "hand_min", target: 1, reward: 120 },
-        { id: "q2", title: "Trio Gagnant", desc: "Brelan en 2 lancers max", rounds: 1, maxRolls: 2, type: "hand_min", target: 3, reward: 160 },
+        { id: "q1", title: "Premier Éclat", desc: "Paire ou mieux en 1 lancer", rounds: 1, maxRolls: 1, type: "hand_min", target: HAND_RANK.pair, reward: 120 },
+        { id: "q2", title: "Trio Gagnant", desc: "Brelan en 2 lancers max", rounds: 1, maxRolls: 2, type: "hand_min", target: HAND_RANK.three_kind, reward: 160 },
         { id: "q3", title: "Montée Rapide", desc: "220 pts en 3 manches", rounds: 3, maxRolls: 3, type: "score_target", target: 220, reward: 200 },
         { id: "q4", title: "La Petite Route", desc: "Faire une Suite (1-5 ou 2-6)", rounds: 2, maxRolls: 3, type: "hand_set", set: ["small_straight", "big_straight"], reward: 240 },
         { id: "q5", title: "Maison Pleine", desc: "Un Full en 2 lancers max", rounds: 2, maxRolls: 2, type: "hand_set", set: ["full_house"], reward: 280 },
@@ -957,7 +1099,9 @@
         { id: "q7", title: "Flambeur", desc: "380 pts en 3 manches", rounds: 3, maxRolls: 3, type: "score_target", target: 380, reward: 340 },
         { id: "q8", title: "Carré d'Acier", desc: "Obtenir un Carré", rounds: 3, maxRolls: 3, type: "hand_set", set: ["four_kind", "five_kind"], reward: 420 },
         { id: "q9", title: "Sommet Royal", desc: "600 pts en 4 manches", rounds: 4, maxRolls: 3, type: "score_target", target: 600, reward: 500 },
-        { id: "q10", title: "Le Graal Poker", desc: "Réaliser un Poker (5 identiques)", rounds: 5, maxRolls: 3, type: "hand_set", set: ["five_kind"], reward: 800 }
+        { id: "q10", title: "Le Graal Poker", desc: "Réaliser un Poker (5 identiques)", rounds: 5, maxRolls: 3, type: "hand_set", set: ["five_kind"], reward: 800 },
+        { id: "q11", title: "Harmonie Paire", desc: "5 dés pairs (2, 4, 6)", rounds: 2, maxRolls: 3, type: "hand_set", set: ["all_even"], reward: 260 },
+        { id: "q12", title: "Équilibre Impair", desc: "5 dés impairs (1, 3, 5)", rounds: 2, maxRolls: 3, type: "hand_set", set: ["all_odd"], reward: 260 }
       ];
 
       function defaultStory() {
@@ -970,13 +1114,17 @@
         return {
           totalScore: 0, totalRolls: 0, gamesPlayed: 0, bestScore10: 0, bestScoreFree: 0,
           duelWins: 0, duelLosses: 0, chips: 1000,
-          handCounts: { high_card: 0, pair: 0, two_pair: 0, three_kind: 0, small_straight: 0, big_straight: 0, full_house: 0, four_kind: 0, five_kind: 0 },
+          handCounts: {
+            high_card: 0, pair: 0, two_pair: 0, three_kind: 0,
+            all_odd: 0, all_even: 0,
+            small_straight: 0, big_straight: 0, full_house: 0, four_kind: 0, five_kind: 0
+          },
           unlockedDiceIds: DICE_CATALOG.filter((d) => d.unlockedByDefault).map((d) => d.id),
           completedQuests: [], selectedDiceId: "ivory", activeFelt: "emerald",
           useWorldDiceInStory: false,
           story: defaultStory(), lastStoryWorld: "egypt",
           faceMode: "pips", soundEnabled: true, cupEnabled: true, hapticsEnabled: true,
-          autoSort: false, iaLevel: "clever", duelRounds: 5, showProbs: false
+          autoSort: false, iaLevel: "clever", duelRounds: 5, showProbs: false, showCombosHelp: false
         };
       }
 
@@ -1033,14 +1181,14 @@
       function getWorldLevels(world) {
         const sc = world.scale;
         return [
-          { n: 1, title: "Échauffement", desc: "Paire ou mieux en 1 manche", rounds: 1, maxRolls: 3, type: "hand_min", target: 1, star2: 40, star3: 75, reward: 60 },
-          { n: 2, title: "Doubles Chances", desc: "Double Paire ou mieux", rounds: 1, maxRolls: 3, type: "hand_min", target: 2, star2: 65, star3: 100, reward: 75 },
-          { n: 3, title: "Force du Trio", desc: "Brelan ou mieux (3 lancers)", rounds: 1, maxRolls: 3, type: "hand_min", target: 3, star2: 80, star3: 115, reward: 90 },
-          { n: 4, title: "En Marche", desc: "Petite Suite ou mieux", rounds: 2, maxRolls: 3, type: "hand_min", target: 4, star2: 120, star3: 170, reward: 110 },
+          { n: 1, title: "Échauffement", desc: "Paire ou mieux en 1 manche", rounds: 1, maxRolls: 3, type: "hand_min", target: HAND_RANK.pair, star2: 40, star3: 75, reward: 60 },
+          { n: 2, title: "Doubles Chances", desc: "Double Paire ou mieux", rounds: 1, maxRolls: 3, type: "hand_min", target: HAND_RANK.two_pair, star2: 65, star3: 100, reward: 75 },
+          { n: 3, title: "Force du Trio", desc: "Brelan ou mieux (3 lancers)", rounds: 1, maxRolls: 3, type: "hand_min", target: HAND_RANK.three_kind, star2: 80, star3: 115, reward: 90 },
+          { n: 4, title: "En Marche", desc: "Petite Suite ou mieux", rounds: 2, maxRolls: 3, type: "hand_min", target: HAND_RANK.small_straight, star2: 120, star3: 170, reward: 110 },
           { n: 5, title: "Relais", desc: `${Math.round(115 * sc)} pts en 2 manches`, rounds: 2, maxRolls: 3, type: "score_target", target: Math.round(115 * sc), star2: Math.round(150 * sc), star3: Math.round(195 * sc), reward: 125 },
-          { n: 6, title: "Grande Route", desc: "Grande Suite ou Full", rounds: 2, maxRolls: 4, type: "hand_min", target: 5, star2: 145, star3: 210, reward: 140 },
+          { n: 6, title: "Grande Route", desc: "Grande Suite ou Full", rounds: 2, maxRolls: 4, type: "hand_min", target: HAND_RANK.big_straight, star2: 145, star3: 210, reward: 140 },
           { n: 7, title: "Maîtrise", desc: `${Math.round(165 * sc)} pts en 2 manches`, rounds: 2, maxRolls: 3, type: "score_target", target: Math.round(165 * sc), star2: Math.round(210 * sc), star3: Math.round(260 * sc), reward: 155 },
-          { n: 8, title: "Prestige", desc: "Full ou mieux (3 lancers)", rounds: 2, maxRolls: 3, type: "hand_min", target: 6, star2: 160, star3: 240, reward: 175 },
+          { n: 8, title: "Prestige", desc: "Full ou mieux (3 lancers)", rounds: 2, maxRolls: 3, type: "hand_min", target: HAND_RANK.full_house, star2: 160, star3: 240, reward: 175 },
           { n: 9, title: "Ascension", desc: `${Math.round(240 * sc)} pts en 3 manches`, rounds: 3, maxRolls: 3, type: "score_target", target: Math.round(240 * sc), star2: Math.round(300 * sc), star3: Math.round(380 * sc), reward: 200 },
           { n: 10, title: `Boss : ${world.boss}`, desc: `Duel (3 manches) contre ${world.boss}`, rounds: 3, maxRolls: 3, type: "boss", target: 0, reward: 350 }
         ];
@@ -1227,7 +1375,6 @@
         const r = size * 0.48, perspScale = 1 + zHeight * 0.0044;
         const sx = x, sy = y - zHeight * 0.72;
 
-        // Ombre portée arrondie douce
         c.save();
         const shAlpha = Math.max(0.14, 0.44 - zHeight * 0.0045);
         c.translate(x + 3 + zHeight * 0.36, y + 5 + zHeight * 0.45);
@@ -1258,7 +1405,6 @@
         }
         visible.sort((a, b) => a.depth - b.depth);
 
-        // Halo doré qui épouse la face avant arrondie
         if ((held || highlighted) && visible.length) {
           const top = visible[visible.length - 1];
           const cx = (top.pts[0].x + top.pts[2].x) * 0.5;
@@ -1275,7 +1421,6 @@
           c.restore();
         }
 
-        // Passe 1 : socle continu arrondi (évite tout trou entre les faces quand le dé tourne)
         const baseStroke = Math.max(2, size * 0.08);
         for (let i = 0; i < visible.length; i++) {
           traceRoundedQuad(c, visible[i].pts, 0.24);
@@ -1287,7 +1432,6 @@
           c.stroke();
         }
 
-        // Passe 2 : faces dégradées arrondies, biseau lumineux, reflet et points/cartes
         for (let i = 0; i < visible.length; i++) {
           const { f, n, u, v, pts } = visible[i];
           const grad = c.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
@@ -1309,7 +1453,6 @@
           c.lineJoin = "round";
           c.stroke();
 
-          // Léger reflet interne arrondi façon dé poli
           if (n.z > 0.65) {
             const cx = (pts[0].x + pts[2].x) * 0.5;
             const cy = (pts[0].y + pts[2].y) * 0.5;
@@ -1361,47 +1504,115 @@
         const groups = [];
         for (let v = 6; v >= 1; v--) if (counts[v] > 0) groups.push({ v, c: counts[v] });
         groups.sort((a, b) => b.c - a.c || b.v - a.v);
-        const uniq = [...new Set(vals)].sort((a, b) => a - b).join(","), used = new Set();
+        const uniq = [...new Set(vals)].sort((a, b) => a - b).join(",");
+        const used = new Set();
+        const allEven = vals.every((v) => v % 2 === 0);
+        const allOdd = vals.every((v) => v % 2 === 1);
+        const parityBonusKey = allEven ? "all_even" : (allOdd ? "all_odd" : null);
+        const parityLabel = allEven ? "Tous Pairs" : (allOdd ? "Tous Impairs" : "");
+
         let key = "high_card", name = `Carte Haute (${formatVal(Math.max(...vals))})`, score = Math.max(...vals), tier = "low";
-        if (groups[0].c === 5) { key = "five_kind"; name = `Poker de ${formatVal(groups[0].v)} !`; score = 250 + sum*2; used.add(groups[0].v); tier = "great"; }
-        else if (groups[0].c === 4) { key = "four_kind"; name = `Carré de ${formatVal(groups[0].v)}`; score = 150 + groups[0].v*5 + (sum - groups[0].v*4); used.add(groups[0].v); tier = "great"; }
-        else if (groups[0].c === 3 && groups[1].c === 2) { key = "full_house"; name = `Full (${formatVal(groups[0].v)} / ${formatVal(groups[1].v)})`; score = 90 + sum*2; used.add(groups[0].v); used.add(groups[1].v); tier = "good"; }
-        else if (uniq === "2,3,4,5,6") { key = "big_straight"; name = state.faceMode === "cards" ? "Grande Suite (10-A)" : "Grande Suite (2-6)"; score = 100; [2,3,4,5,6].forEach((x)=>used.add(x)); tier = "good"; }
-        else if (uniq === "1,2,3,4,5") { key = "small_straight"; name = state.faceMode === "cards" ? "Petite Suite (9-R)" : "Petite Suite (1-5)"; score = 80; [1,2,3,4,5].forEach((x)=>used.add(x)); tier = "good"; }
-        else if (groups[0].c === 3) { key = "three_kind"; name = `Brelan de ${formatVal(groups[0].v)}`; score = 45 + groups[0].v*3 + (sum - groups[0].v*3); used.add(groups[0].v); tier = "mid"; }
-        else if (groups[0].c === 2 && groups[1].c === 2) { const p = groups[0].v*2 + groups[1].v*2; key = "two_pair"; name = `Double Paire (${formatVal(groups[0].v)}, ${formatVal(groups[1].v)})`; score = 30 + p*2 + (sum - p); used.add(groups[0].v); used.add(groups[1].v); tier = "mid"; }
-        else if (groups[0].c === 2) { key = "pair"; name = `Paire de ${formatVal(groups[0].v)}`; score = 12 + groups[0].v*2 + (sum - groups[0].v*2); used.add(groups[0].v); tier = "low"; }
-        else used.add(Math.max(...vals));
-        const matchedIndices = []; vals.forEach((v, idx) => { if (used.has(v)) matchedIndices.push(idx); });
-        return { key, name, score, tier, matchedIndices, rank: HAND_RANK[key] };
+        let matchedIndices = [];
+
+        if (groups[0].c === 5) {
+          key = "five_kind"; name = `Poker de ${formatVal(groups[0].v)} !`; score = 250 + sum*2;
+          if (parityBonusKey) { name += ` · ${parityLabel} (+${PARITY_BONUS_PTS})`; score += PARITY_BONUS_PTS; }
+          used.add(groups[0].v); tier = "great";
+        } else if (groups[0].c === 4) {
+          key = "four_kind"; name = `Carré de ${formatVal(groups[0].v)}`; score = 150 + groups[0].v*5 + (sum - groups[0].v*4);
+          if (parityBonusKey) { name += ` · ${parityLabel} (+${PARITY_BONUS_PTS})`; score += PARITY_BONUS_PTS; }
+          used.add(groups[0].v); tier = "great";
+        } else if (groups[0].c === 3 && groups[1].c === 2) {
+          key = "full_house"; name = `Full (${formatVal(groups[0].v)} / ${formatVal(groups[1].v)})`; score = 90 + sum*2;
+          if (parityBonusKey) { name += ` · ${parityLabel} (+${PARITY_BONUS_PTS})`; score += PARITY_BONUS_PTS; }
+          used.add(groups[0].v); used.add(groups[1].v); tier = "good";
+        } else if (uniq === "2,3,4,5,6") {
+          key = "big_straight"; name = state.faceMode === "cards" ? "Grande Suite (10-A)" : "Grande Suite (2-6)"; score = 100;
+          [2,3,4,5,6].forEach((x) => used.add(x)); tier = "good";
+        } else if (uniq === "1,2,3,4,5") {
+          key = "small_straight"; name = state.faceMode === "cards" ? "Petite Suite (9-R)" : "Petite Suite (1-5)"; score = 80;
+          [1,2,3,4,5].forEach((x) => used.add(x)); tier = "good";
+        } else if (allEven) {
+          key = "all_even"; name = state.faceMode === "cards" ? "Tous Pairs (10, D, A)" : "Tous Pairs (2, 4, 6)"; score = 55 + sum;
+          matchedIndices = [0,1,2,3,4]; tier = "good";
+        } else if (allOdd) {
+          key = "all_odd"; name = state.faceMode === "cards" ? "Tous Impairs (9, V, R)" : "Tous Impairs (1, 3, 5)"; score = 55 + sum;
+          matchedIndices = [0,1,2,3,4]; tier = "good";
+        } else if (groups[0].c === 3) {
+          key = "three_kind"; name = `Brelan de ${formatVal(groups[0].v)}`; score = 45 + groups[0].v*3 + (sum - groups[0].v*3);
+          used.add(groups[0].v); tier = "mid";
+        } else if (groups[0].c === 2 && groups[1].c === 2) {
+          const p = groups[0].v*2 + groups[1].v*2;
+          key = "two_pair"; name = `Double Paire (${formatVal(groups[0].v)}, ${formatVal(groups[1].v)})`; score = 30 + p*2 + (sum - p);
+          used.add(groups[0].v); used.add(groups[1].v); tier = "mid";
+        } else if (groups[0].c === 2) {
+          key = "pair"; name = `Paire de ${formatVal(groups[0].v)}`; score = 12 + groups[0].v*2 + (sum - groups[0].v*2);
+          used.add(groups[0].v); tier = "low";
+        } else {
+          used.add(Math.max(...vals));
+        }
+
+        if (!matchedIndices.length) {
+          vals.forEach((v, idx) => { if (used.has(v)) matchedIndices.push(idx); });
+        }
+        return { key, name, score, tier, matchedIndices, rank: HAND_RANK[key], parityBonusKey: (key === "full_house" || key === "four_kind" || key === "five_kind") ? parityBonusKey : null };
       }
 
       function classifyFast(vals) {
-        const c = [0,0,0,0,0,0,0]; for (let i = 0; i < 5; i++) c[vals[i]]++;
+        const c = [0,0,0,0,0,0,0];
+        let even = 0, odd = 0;
+        for (let i = 0; i < 5; i++) {
+          const v = vals[i]; c[v]++;
+          if (v % 2 === 0) even++; else odd++;
+        }
         let maxC = 0, pairs = 0, tri = 0;
         for (let v = 1; v <= 6; v++) { if (c[v] > maxC) maxC = c[v]; if (c[v] === 2) pairs++; else if (c[v] === 3) tri++; }
-        if (maxC === 5) return 8; if (maxC === 4) return 7; if (tri === 1 && pairs === 1) return 6;
-        if (c[2]&&c[3]&&c[4]&&c[5]&&c[6]) return 5; if (c[1]&&c[2]&&c[3]&&c[4]&&c[5]) return 4;
-        if (tri === 1) return 3; if (pairs === 2) return 2; if (pairs === 1) return 1; return 0;
+        let r = 0;
+        if (maxC === 5) r = 8;
+        else if (maxC === 4) r = 7;
+        else if (tri === 1 && pairs === 1) r = 6;
+        else if (c[2]&&c[3]&&c[4]&&c[5]&&c[6]) r = 5;
+        else if (c[1]&&c[2]&&c[3]&&c[4]&&c[5]) r = 4;
+        else if (tri === 1) r = 3;
+        else if (pairs === 2) r = 2;
+        else if (pairs === 1) r = 1;
+        return { r, allEven: even === 5, allOdd: odd === 5 };
       }
 
       function computeProbs(heldVals, rollsRem) {
-        const hit = { pair:0, two_pair:0, three_kind:0, small_straight:0, big_straight:0, full_house:0, four_kind:0, five_kind:0 };
-        const add = (r) => {
-          if (r >= 1) hit.pair++; if (r === 2 || r >= 6) hit.two_pair++; if (r === 3 || r >= 6) hit.three_kind++;
-          if (r === 4) hit.small_straight++; if (r === 5) hit.big_straight++; if (r === 6 || r >= 8) hit.full_house++;
-          if (r >= 7) hit.four_kind++; if (r === 8) hit.five_kind++;
+        const hit = { pair:0, two_pair:0, three_kind:0, all_odd:0, all_even:0, small_straight:0, big_straight:0, full_house:0, four_kind:0, five_kind:0 };
+        const add = ({ r, allEven, allOdd }) => {
+          if (r >= 1) hit.pair++;
+          if (r === 2 || r >= 6) hit.two_pair++;
+          if (r === 3 || r >= 6) hit.three_kind++;
+          if (allOdd) hit.all_odd++;
+          if (allEven) hit.all_even++;
+          if (r === 4) hit.small_straight++;
+          if (r === 5) hit.big_straight++;
+          if (r === 6 || r >= 8) hit.full_house++;
+          if (r >= 7) hit.four_kind++;
+          if (r === 8) hit.five_kind++;
         };
         const free = 5 - heldVals.length;
-        if (rollsRem <= 0 || free === 0) { add(classifyFast(heldVals.length === 5 ? heldVals : dice.map((d) => d.value))); return { probs: hit, total: 1 }; }
+        if (rollsRem <= 0 || free === 0) {
+          add(classifyFast(heldVals.length === 5 ? heldVals : dice.map((d) => d.value)));
+          return { probs: hit, total: 1 };
+        }
         if (rollsRem === 1) {
           const total = Math.pow(6, free), buf = heldVals.slice();
-          (function rec(d) { if (d === free) { add(classifyFast(buf)); return; } for (let v = 1; v <= 6; v++) { buf.push(v); rec(d + 1); buf.pop(); } })(0);
+          (function rec(d) {
+            if (d === free) { add(classifyFast(buf)); return; }
+            for (let v = 1; v <= 6; v++) { buf.push(v); rec(d + 1); buf.pop(); }
+          })(0);
           Object.keys(hit).forEach((k) => { hit[k] = (hit[k] / total) * 100; });
           return { probs: hit, total };
         }
         const N = 2600;
-        for (let s = 0; s < N; s++) { const sim = heldVals.slice(); while (sim.length < 5) sim.push(randomDieValue()); add(classifyFast(sim)); }
+        for (let s = 0; s < N; s++) {
+          const sim = heldVals.slice();
+          while (sim.length < 5) sim.push(randomDieValue());
+          add(classifyFast(sim));
+        }
         Object.keys(hit).forEach((k) => { hit[k] = (hit[k] / N) * 100; });
         return { probs: hit, total: N };
       }
@@ -1680,6 +1891,9 @@
         probRows: document.getElementById("probRows"),
         probRollTag: document.getElementById("probRollTag"),
         probToggleBtn: document.getElementById("probToggleBtn"),
+        combosBtn: document.getElementById("combosBtn"),
+        combosPanel: document.getElementById("combosPanel"),
+        combosList: document.getElementById("combosList"),
         facesBtn: document.getElementById("facesBtn"),
         hapticBtn: document.getElementById("hapticBtn"),
         soundBtn: document.getElementById("soundBtn"),
@@ -1723,14 +1937,75 @@
         });
       }
 
+      function renderCombosHelp() {
+        ui.combosPanel.classList.toggle("open", !!state.showCombosHelp);
+        ui.combosBtn.classList.toggle("active", !!state.showCombosHelp);
+        ui.combosBtn.setAttribute("aria-expanded", state.showCombosHelp ? "true" : "false");
+        if (!state.showCombosHelp) return;
+
+        const curKey = (hasRolled && currentEval) ? currentEval.key : null;
+        const bonusKey = (hasRolled && currentEval) ? currentEval.parityBonusKey : null;
+        const isCards = state.faceMode === "cards";
+
+        ui.combosList.innerHTML = COMBO_GUIDE.map((c) => {
+          const isCur = curKey === c.key;
+          const isBonus = bonusKey === c.key;
+          const classes = ["combo-row"];
+          if (c.top) classes.push("top");
+          if (c.parity === "even") classes.push("parity-even");
+          if (c.parity === "odd") classes.push("parity-odd");
+          if (isCur) classes.push("is-current");
+          else if (isBonus) classes.push("is-bonus");
+
+          const title = isCards ? c.nameCards : c.name;
+          const chips = c.ex.map((v, i) => {
+            const cls = ["mini-die"];
+            if (c.parity === "even") cls.push("even");
+            else if (c.parity === "odd") cls.push("odd");
+            else if (!c.activeIdx.includes(i)) cls.push("dim");
+            return `<span class="${cls.join(" ")}">${formatVal(v)}</span>`;
+          }).join("");
+
+          const tag = isCur
+            ? `<span class="combo-tag">Actuel</span>`
+            : (isBonus ? `<span class="combo-tag bonus">Bonus +${PARITY_BONUS_PTS}</span>` : "");
+
+          return `<div class="${classes.join(" ")}">
+            <span class="combo-rank">#${c.rank}</span>
+            <div class="combo-info">
+              <div class="combo-name-line"><span class="combo-name">${title}</span>${tag}</div>
+              <div class="combo-desc">${c.desc}</div>
+            </div>
+            <div class="combo-right">
+              <div class="combo-dice">${chips}</div>
+              <span class="combo-pts">${c.formula}</span>
+            </div>
+          </div>`;
+        }).join("");
+      }
+
       function updateProbsUI() {
         if (!state.showProbs) { ui.probPanel.classList.remove("open"); return; }
         ui.probPanel.classList.add("open");
         const heldVals = dice.filter((d) => d.held).map((d) => d.value), eff = hasRolled ? rollsLeft : 3;
         ui.probRollTag.textContent = eff === 0 ? "Garanti" : `${eff} lancer${eff>1?"s":""}`;
         const res = computeProbs(heldVals, Math.min(eff, 2));
-        const rows = [["Paire",res.probs.pair],["Double P.",res.probs.two_pair],["Brelan",res.probs.three_kind],["P. Suite",res.probs.small_straight],["G. Suite",res.probs.big_straight],["Full",res.probs.full_house],["Carré",res.probs.four_kind],["Poker",res.probs.five_kind]];
-        ui.probRows.innerHTML = rows.map(([l,v]) => { const pct = res.total===1?(v?100:0):v; return `<div class="prob-row"><span>${l}</span><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:${Math.min(100,pct)}%"></div></div><span class="prob-pct">${pct.toFixed(pct<1&&pct>0?1:0)}%</span></div>`; }).join("");
+        const rows = [
+          ["Paire", res.probs.pair, ""],
+          ["Double P.", res.probs.two_pair, ""],
+          ["Brelan", res.probs.three_kind, ""],
+          ["Impairs", res.probs.all_odd, "odd"],
+          ["Pairs", res.probs.all_even, "even"],
+          ["P. Suite", res.probs.small_straight, ""],
+          ["G. Suite", res.probs.big_straight, ""],
+          ["Full", res.probs.full_house, ""],
+          ["Carré", res.probs.four_kind, ""],
+          ["Poker", res.probs.five_kind, ""]
+        ];
+        ui.probRows.innerHTML = rows.map(([l, v, cls]) => {
+          const pct = res.total === 1 ? (v ? 100 : 0) : v;
+          return `<div class="prob-row"><span>${l}</span><div class="prob-bar-bg"><div class="prob-bar-fill ${cls}" style="width:${Math.min(100,pct)}%"></div></div><span class="prob-pct">${pct.toFixed(pct<1&&pct>0?1:0)}%</span></div>`;
+        }).join("");
       }
 
       function updateUI() {
@@ -1745,7 +2020,7 @@
           const w = getWorld(storyWorldId), lvl = getWorldLevels(w)[storyLevelNum - 1];
           ui.storyBar.style.borderLeftColor = w.felt.trim;
           ui.storyBar.style.borderColor = w.felt.trim;
-          ui.storyBarBg.innerHTML = worldFlagSVG(w.id);
+          ui.storyBarBg.innerHTML = worldFlagSVG(w.id, "bar");
           ui.storyWorldIcon.textContent = w.icon;
           ui.storyWorldTitle.textContent = `${w.name} · Niv. ${lvl.n}/10`;
           ui.storyObjText.textContent = `${lvl.desc} — Manche ${Math.min(round, lvl.rounds)}/${lvl.rounds} · Score ${gameScore}`;
@@ -1791,6 +2066,7 @@
         });
         renderQuickSwatches();
         updateProbsUI();
+        renderCombosHelp();
       }
 
       function launchDicePhysics(ix = 0, iy = 0) {
@@ -1938,6 +2214,8 @@
               document.getElementById("endTitle").textContent = "Défi échoué";
               document.getElementById("endScore").textContent = `${gameScore} pts`;
               document.getElementById("endDetails").textContent = activeQuest.desc;
+              document.getElementById("endReplayBtn").textContent = "Rejouer";
+              document.getElementById("endReplayBtn").onclick = () => { closeModal("endModal"); switchMode("quest"); };
               openModal("endModal"); return;
             }
           }
@@ -1946,7 +2224,7 @@
 
         if (!hasRolled) return;
         currentEval = evaluateValues(dice.map((d) => d.value));
-        if (currentEval.rank >= 2) { streakCount = Math.min(streakCount+1, STREAK_MULTS.length-1); questStreak++; }
+        if (currentEval.rank >= HAND_RANK.two_pair) { streakCount = Math.min(streakCount+1, STREAK_MULTS.length-1); questStreak++; }
         else { streakCount = 0; questStreak = 0; }
         const mult = mode === "story" ? 1 : STREAK_MULTS[streakCount];
         const pts = Math.round(currentEval.score * mult);
@@ -1954,7 +2232,7 @@
         state.handCounts[currentEval.key] = (state.handCounts[currentEval.key] || 0) + 1;
         if (mode === "free" && gameScore > state.bestScoreFree) state.bestScoreFree = gameScore;
         if (mode !== "story" && currentBet > 0) {
-          const delta = currentEval.rank >= 4 ? currentBet*3 : currentEval.rank >= 2 ? currentBet : currentEval.rank === 1 ? 0 : -currentBet;
+          const delta = currentEval.rank >= HAND_RANK.all_odd ? currentBet*3 : currentEval.rank >= HAND_RANK.two_pair ? currentBet : currentEval.rank === HAND_RANK.pair ? 0 : -currentBet;
           state.chips = Math.max(0, state.chips + delta); if (state.chips < 50) state.chips += 500;
         }
         persist();
@@ -1970,12 +2248,12 @@
           }
         } else if (mode === "quest" && activeQuest) {
           const ok = (activeQuest.type === "hand_min" && currentEval.rank >= activeQuest.target) ||
-                     (activeQuest.type === "hand_set" && activeQuest.set.includes(currentEval.key)) ||
+                     (activeQuest.type === "hand_set" && (activeQuest.set.includes(currentEval.key) || (currentEval.parityBonusKey && activeQuest.set.includes(currentEval.parityBonusKey)))) ||
                      (activeQuest.type === "streak" && questStreak >= activeQuest.target);
           if (ok) { completeQuest(activeQuest); return; }
         }
 
-        dqPending = mode !== "story" && currentEval.rank >= 1 ? { currentPts: pts, tries: 3 } : null;
+        dqPending = mode !== "story" && currentEval.rank >= HAND_RANK.pair ? { currentPts: pts, tries: 3 } : null;
         lastRoundValidated = true;
         ui.resultHand.textContent = `${currentEval.name} (+${pts} pts${mult > 1 ? `, x${mult}` : ""})`;
         ui.resultHint.textContent = "Cliquez sur Manche suivante.";
@@ -1990,6 +2268,8 @@
         document.getElementById("endTitle").textContent = "Défi réussi !";
         document.getElementById("endScore").textContent = `+${q.reward} 🪙`;
         document.getElementById("endDetails").textContent = q.title;
+        document.getElementById("endReplayBtn").textContent = "Choisir un défi";
+        document.getElementById("endReplayBtn").onclick = () => { closeModal("endModal"); renderQuests(); openModal("questModal"); };
         openModal("endModal");
       }
 
@@ -2037,7 +2317,7 @@
           const d = getWorldDoneCount(w.id), st = getWorldStars(w.id);
           const sel = storySelectedWorld === w.id;
           return `<div class="world-card ${sel ? "selected" : ""}" data-wid="${w.id}" style="border-color:${sel ? w.felt.trim : "rgba(255,255,255,0.22)"};">
-            <div class="world-flag-bg">${worldFlagSVG(w.id)}</div>
+            <div class="world-flag-bg">${worldFlagSVG(w.id, "c_" + w.id)}</div>
             <div class="world-card-top"><span>${w.icon} ${w.name}</span><span>${d >= 10 ? "✓" : ""}</span></div>
             <div class="world-prog-bg"><div class="world-prog-fill" style="width:${d * 10}%;background:${w.felt.trim};"></div></div>
             <div class="world-meta"><span>${d}/10</span><span>★ ${st}/30</span></div>
@@ -2049,7 +2329,7 @@
 
         const w = getWorld(storySelectedWorld), lvls = getWorldLevels(w), stars = state.story[w.id]?.stars || [];
         document.getElementById("worldDetailBox").style.borderColor = w.felt.trim;
-        document.getElementById("wdFlagBanner").innerHTML = worldFlagSVG(w.id);
+        document.getElementById("wdFlagBanner").innerHTML = worldFlagSVG(w.id, "wd_" + w.id);
         document.getElementById("wdName").textContent = `${w.icon} ${w.name}`;
         document.getElementById("wdSub").textContent = `${w.sub} · Boss : ${w.boss}`;
         const unlocked = state.unlockedDiceIds.includes(w.exclusiveDice.id);
@@ -2131,7 +2411,8 @@
         const tot = Object.values(state.handCounts).reduce((a, b) => a + b, 0) || 1;
         document.getElementById("statsChart").innerHTML = HAND_KEYS.map((h) => {
           const c = state.handCounts[h.key] || 0, p = Math.round((c / tot) * 100);
-          return `<div class="chart-row"><span>${h.name}</span><div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${p}%"></div></div><span class="chart-val">${c} (${p}%)</span></div>`;
+          const barCls = h.key === "all_even" ? "even" : (h.key === "all_odd" ? "odd" : "");
+          return `<div class="chart-row"><span>${h.name}</span><div class="chart-bar-bg"><div class="chart-bar-fill ${barCls}" style="width:${p}%"></div></div><span class="chart-val">${c} (${p}%)</span></div>`;
         }).join("");
       }
 
@@ -2175,7 +2456,7 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v3';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v4';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
         document.getElementById("pwaStatus").textContent = "sw.js téléchargé !";
       };
@@ -2213,7 +2494,12 @@
       });
 
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") { document.querySelectorAll(".modal-backdrop.open").forEach((m) => closeModal(m.id)); return; }
+        if (e.key === "Escape") {
+          const openModals = document.querySelectorAll(".modal-backdrop.open");
+          if (openModals.length) { openModals.forEach((m) => closeModal(m.id)); return; }
+          if (state.showCombosHelp) { state.showCombosHelp = false; persist(); updateUI(); }
+          return;
+        }
         if (document.querySelector(".modal-backdrop.open")) return;
         if (e.code === "Space") { e.preventDefault(); if (rollsLeft > 0 && !lastRoundValidated) rollDice(); else onValidateOrNext(); }
         else if (e.key >= "1" && e.key <= "5") toggleHold(parseInt(e.key, 10) - 1);
@@ -2237,6 +2523,8 @@
 
       ui.rollBtn.onclick = () => rollDice();
       ui.validateBtn.onclick = () => onValidateOrNext();
+      ui.combosBtn.onclick = () => { state.showCombosHelp = !state.showCombosHelp; persist(); syncSettings(); updateUI(); };
+      document.getElementById("combosCloseBtn").onclick = () => { state.showCombosHelp = false; persist(); syncSettings(); updateUI(); };
       ui.probToggleBtn.onclick = () => { state.showProbs = !state.showProbs; persist(); updateUI(); };
       ui.facesBtn.onclick = () => { state.faceMode = state.faceMode === "pips" ? "cards" : "pips"; persist(); updateUI(); render(); };
       ui.hapticBtn.onclick = () => { state.hapticsEnabled = !state.hapticsEnabled; persist(); updateUI(); };
@@ -2273,12 +2561,14 @@
       function syncSettings() {
         const tg = (id, v, on="ON", off="OFF") => { const el=document.getElementById(id); el.classList.toggle("on",v); el.textContent=v?on:off; };
         tg("setCupBtn", state.cupEnabled); tg("setSoundBtn", state.soundEnabled); tg("setHapticBtn", state.hapticsEnabled);
-        tg("setProbsBtn", state.showProbs); tg("setFacesBtn", state.faceMode==="cards", "Cartes", "Points");
+        tg("setCombosBtn", state.showCombosHelp); tg("setProbsBtn", state.showProbs);
+        tg("setFacesBtn", state.faceMode==="cards", "Cartes", "Points");
         document.querySelectorAll("[data-ia]").forEach((b) => b.classList.toggle("active", b.dataset.ia===state.iaLevel));
       }
       document.getElementById("setCupBtn").onclick = () => { state.cupEnabled=!state.cupEnabled; persist(); syncSettings(); updateUI(); };
       document.getElementById("setSoundBtn").onclick = () => { state.soundEnabled=!state.soundEnabled; persist(); syncSettings(); updateUI(); };
       document.getElementById("setHapticBtn").onclick = () => { state.hapticsEnabled=!state.hapticsEnabled; persist(); syncSettings(); updateUI(); };
+      document.getElementById("setCombosBtn").onclick = () => { state.showCombosHelp=!state.showCombosHelp; persist(); syncSettings(); updateUI(); };
       document.getElementById("setProbsBtn").onclick = () => { state.showProbs=!state.showProbs; persist(); syncSettings(); updateUI(); };
       document.getElementById("setFacesBtn").onclick = () => { state.faceMode=state.faceMode==="pips"?"cards":"pips"; persist(); syncSettings(); updateUI(); render(); };
       document.querySelectorAll("[data-ia]").forEach((b) => b.onclick = () => { state.iaLevel=b.dataset.ia; persist(); syncSettings(); });
