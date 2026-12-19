@@ -1096,7 +1096,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v13</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v14</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -3247,32 +3247,37 @@
         };
       }
 
-      function loadState() {
+      function mergeStateWithDefaults(p) {
         const b = defaultState();
+        const mergedStory = defaultStory();
+        if (p && p.story) {
+          WORLDS.forEach((w) => {
+            if (p.story[w.id]) {
+              mergedStory[w.id] = {
+                stars: Array.isArray(p.story[w.id].stars) ? p.story[w.id].stars.slice(0, 10) : Array(10).fill(0),
+                rewardClaimed: !!p.story[w.id].rewardClaimed
+              };
+            }
+          });
+        }
+        const baseUnlocked = DICE_CATALOG.filter((d) => d.unlockedByDefault || d.cost === 0).map((d) => d.id);
+        return {
+          ...b, ...(p || {}), story: mergedStory,
+          handCounts: { ...b.handCounts, ...((p && p.handCounts) || {}) },
+          unlockedDiceIds: [...new Set([...baseUnlocked, ...((p && Array.isArray(p.unlockedDiceIds)) ? p.unlockedDiceIds : [])])],
+          completedQuests: (p && Array.isArray(p.completedQuests)) ? p.completedQuests : [],
+          activeTournament: (p && p.activeTournament && p.activeTournament.bracket && p.activeTournament.tierId) ? p.activeTournament : null
+        };
+      }
+
+      const isDiceUnlocked = (ds) => !!ds && (ds.category === "world" || ds.unlockedByDefault || (ds.category === "classic" && ds.cost === 0) || state.unlockedDiceIds.includes(ds.id));
+
+      function loadState() {
         try {
           const raw = localStorage.getItem(SAVE_KEY);
-          if (!raw) return b;
-          const p = JSON.parse(raw);
-          const mergedStory = defaultStory();
-          if (p.story) {
-            WORLDS.forEach((w) => {
-              if (p.story[w.id]) {
-                mergedStory[w.id] = {
-                  stars: Array.isArray(p.story[w.id].stars) ? p.story[w.id].stars.slice(0, 10) : Array(10).fill(0),
-                  rewardClaimed: !!p.story[w.id].rewardClaimed
-                };
-              }
-            });
-          }
-          const baseUnlocked = DICE_CATALOG.filter((d) => d.unlockedByDefault).map((d) => d.id);
-          return {
-            ...b, ...p, story: mergedStory,
-            handCounts: { ...b.handCounts, ...(p.handCounts || {}) },
-            unlockedDiceIds: [...new Set([...baseUnlocked, ...(Array.isArray(p.unlockedDiceIds) ? p.unlockedDiceIds : [])])],
-            completedQuests: Array.isArray(p.completedQuests) ? p.completedQuests : [],
-            activeTournament: (p.activeTournament && p.activeTournament.bracket && p.activeTournament.tierId) ? p.activeTournament : null
-          };
-        } catch { return b; }
+          if (!raw) return defaultState();
+          return mergeStateWithDefaults(JSON.parse(raw));
+        } catch { return defaultState(); }
       }
 
       let state = loadState();
@@ -6303,7 +6308,7 @@
       function renderInspectorUI() {
         const ds = insp.list[insp.idx];
         if (!ds) return;
-        const _inspUnlockedTitle = ds.category === "world" || state.unlockedDiceIds.includes(ds.id);
+        const _inspUnlockedTitle = isDiceUnlocked(ds);
         document.getElementById("inspTitle").textContent = (!_inspUnlockedTitle && ds.category === "exclusive") ? "Dé mystère" : ds.name;
         const navShow = insp.list.length > 1;
         document.getElementById("inspPrevBtn").style.visibility = navShow ? "visible" : "hidden";
@@ -6371,7 +6376,7 @@
 
         const isWorldBase = ds.category === "world";
         const isEx = ds.category === "exclusive";
-        const unlocked = isWorldBase || state.unlockedDiceIds.includes(ds.id);
+        const unlocked = isDiceUnlocked(ds);
         const equipped = isWorldBase
           ? (mode === "story" && state.useWorldDiceInStory && storyWorldId === insp.worldPair?.id)
           : (state.selectedDiceId === ds.id && !(mode === "story" && state.useWorldDiceInStory));
@@ -6441,7 +6446,7 @@
         }
         const cv = document.getElementById("previewDieCanvas"), c = cv.getContext("2d");
         c.clearRect(0, 0, 520, 520);
-        const isLockedInsp = ds.category !== "world" && !state.unlockedDiceIds.includes(ds.id);
+        const isLockedInsp = !isDiceUnlocked(ds);
         const _inspTheme = insp.worldPair ? insp.worldPair.id : resolveCardTheme(ds, { catalog: true });
         drawDie3D(c, 260, 264, 244, insp.q, 0, ds, { silhouette: isLockedInsp, themeId: _inspTheme });
       };
@@ -6454,7 +6459,7 @@
         else if (libTab === "exclusive") base = ALL_EXCLUSIVE_DICE.slice();
         else base = ALL_DICE.slice();
 
-        if (libFilter === "unlocked") return base.filter((d) => state.unlockedDiceIds.includes(d.id));
+        if (libFilter === "unlocked") return base.filter((d) => isDiceUnlocked(d));
         if (libFilter === "classic") return base.filter((d) => d.category === "classic" && !d.series);
         if (["xmas", "wood", "metal", "harlequin", "bicolor", "prestige"].includes(libFilter)) {
           return base.filter((d) => d.series === libFilter);
@@ -6463,7 +6468,7 @@
       }
 
       function renderCollection() {
-        const unlockedTotal = ALL_DICE.filter((d) => state.unlockedDiceIds.includes(d.id)).length;
+        const unlockedTotal = ALL_DICE.filter((d) => isDiceUnlocked(d)).length;
         ui.libCounter.textContent = `${unlockedTotal} / ${ALL_DICE.length}`;
         renderQuickSwatches();
 
@@ -6487,7 +6492,7 @@
             grid.innerHTML = `<div class="dice-lib-empty">Aucun dé ne correspond à ce filtre.</div>`;
           } else {
             list.forEach((ds, idx) => {
-              const unlocked = state.unlockedDiceIds.includes(ds.id);
+              const unlocked = isDiceUnlocked(ds);
               const equipped = unlocked && state.selectedDiceId === ds.id && !(mode === "story" && state.useWorldDiceInStory);
               const isEx = ds.category === "exclusive";
               const w = isEx && ds.worldId ? getWorld(ds.worldId) : null;
@@ -6642,9 +6647,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v13';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v14';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js (v13 network-first) téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v14 network-first) téléchargé !";
       };
 
       let ptr = null;
@@ -6994,7 +6999,7 @@
         catch { document.getElementById("backupStatus").textContent="Erreur export."; }
       };
       document.getElementById("importBtn").onclick = () => {
-        try { const p=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("backupInput").value.trim())))); state={...defaultState(),...p}; feltPatternId=null; persist(); updateUI(); render(); document.getElementById("backupStatus").textContent="Restauré !"; }
+        try { const p=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("backupInput").value.trim())))); state=mergeStateWithDefaults(p); feltPatternId=null; feltArtKey=null; rebuildAmbient(); persist(); syncSettings(); updateUI(); if (document.getElementById("collectionModal").classList.contains("open")) renderCollection(); render(); document.getElementById("backupStatus").textContent="Restauré !"; }
         catch { document.getElementById("backupStatus").textContent="Code invalide."; }
       };
 
