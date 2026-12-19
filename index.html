@@ -1145,7 +1145,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v19</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v20</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -4264,7 +4264,7 @@
 
         const drawBadge = () => {
           c.save();
-          c.fillStyle = p === "fancy_rings" ? "rgba(15,17,26,0.85)" : "rgba(255,253,246,0.88)";
+          c.fillStyle = p === "fancy_rings" ? "rgba(15,17,26,0.85)" : "rgba(255,253,246,0.9)";
           c.beginPath(); c.arc(-0.62, -0.62, 0.16, 0, Math.PI * 2); c.fill();
           c.fillStyle = p === "fancy_rings" ? "#f4d87c" : "#1e130b";
           c.font = "900 0.22px Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle";
@@ -4272,28 +4272,38 @@
           c.restore();
         };
 
-        if (p === "fancy_football") {
-          c.fillStyle = "#ffffff"; c.beginPath(); c.arc(0, 0, 0.72, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = "#0f172a"; c.lineWidth = 0.03; c.stroke();
-          const drawPoly = (cx, cy, r, n, rot) => {
-            c.beginPath();
-            for (let i = 0; i < n; i++) {
-              const a = rot + (i * Math.PI * 2) / n;
-              if (i === 0) c.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-              else c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-            }
-            c.closePath(); c.fill();
-          };
+        const drawMiniFootball = (x, y, r) => {
+          c.save(); c.translate(x, y);
+          c.fillStyle = "#ffffff"; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#0f172a"; c.lineWidth = Math.max(0.015, r * 0.12); c.stroke();
           c.fillStyle = "#0f172a";
-          drawPoly(0, 0, 0.24 + fVal * 0.015, 5, -Math.PI / 2);
+          c.beginPath();
           for (let i = 0; i < 5; i++) {
             const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-            c.beginPath(); c.moveTo(Math.cos(a - 0.22) * 0.26, Math.sin(a - 0.22) * 0.26);
-            c.lineTo(Math.cos(a) * 0.70, Math.sin(a) * 0.70);
-            c.lineTo(Math.cos(a + 0.22) * 0.26, Math.sin(a + 0.22) * 0.26);
-            c.stroke();
+            const px = Math.cos(a) * r * 0.44, py = Math.sin(a) * r * 0.44;
+            if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
           }
-          drawBadge();
+          c.closePath(); c.fill();
+          for (let i = 0; i < 5; i++) {
+            const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+            c.beginPath(); c.moveTo(Math.cos(a) * r * 0.44, Math.sin(a) * r * 0.44);
+            c.lineTo(Math.cos(a) * r * 0.96, Math.sin(a) * r * 0.96); c.stroke();
+          }
+          c.restore();
+        };
+
+        const drawEmojiCenter = (glyph, size = 0.92) => {
+          c.save();
+          c.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+          c.textAlign = "center"; c.textBaseline = "middle";
+          c.fillText(glyph, 0, 0.05);
+          c.restore();
+        };
+
+        if (p === "fancy_football") {
+          const pts = PIP_MAP[fVal] || PIP_MAP[1];
+          const r = fVal === 1 ? 0.34 : (fVal <= 3 ? 0.22 : 0.19);
+          pts.forEach(([px, py]) => drawMiniFootball(px, py, r));
         } else if (p === "fancy_mahjong") {
           const tiles = [
             { lbl: "一", col: "#b91c1c", sub: "BAM" },
@@ -4311,14 +4321,7 @@
           c.font = "800 0.18px sans-serif"; c.fillText(tiles.sub, 0, 0.48);
           drawBadge();
         } else if (p === "fancy_fruits") {
-          const fruits = [
-            ["#e11d48", "#16a34a"], ["#eab308", "#84cc16"], ["#f97316", "#22c55e"],
-            ["#ef4444", "#15803d"], ["#7e22ce", "#a855f7"], ["#d97706", "#65a30d"]
-          ][fVal - 1];
-          c.fillStyle = fruits[1]; c.fillRect(-0.04, -0.54, 0.08, 0.22);
-          c.fillStyle = fruits[0]; c.beginPath(); c.arc(0, 0.04, 0.44, 0, Math.PI * 2); c.fill();
-          c.strokeStyle = "#231610"; c.lineWidth = 0.03; c.stroke();
-          c.fillStyle = "rgba(255,255,255,0.45)"; c.beginPath(); c.arc(-0.15, -0.14, 0.11, 0, Math.PI * 2); c.fill();
+          drawEmojiCenter(["🍒", "🍋", "🍊", "🍉", "🍇", "🍍"][fVal - 1], 0.96);
           drawBadge();
         } else if (p === "fancy_dice") {
           _rr(c, -0.48, -0.48, 0.96, 0.96, 0.18);
@@ -4329,48 +4332,19 @@
             c.fillStyle = fVal === 1 ? "#b91c1c" : "#1e130b"; c.fill();
           });
         } else if (p === "fancy_animals") {
-          const cols = ["#d97706", "#64748b", "#92400e", "#475569", "#b45309", "#334155"];
-          const col = cols[fVal - 1];
-          c.fillStyle = col; c.strokeStyle = "#231610"; c.lineWidth = 0.03;
-          c.beginPath(); c.arc(0, 0.06, 0.40, 0, Math.PI * 2); c.fill(); c.stroke();
-          c.beginPath(); c.moveTo(-0.34, -0.18); c.lineTo(-0.22, -0.56); c.lineTo(-0.02, -0.30); c.closePath(); c.fill(); c.stroke();
-          c.beginPath(); c.moveTo(0.34, -0.18); c.lineTo(0.22, -0.56); c.lineTo(0.02, -0.30); c.closePath(); c.fill(); c.stroke();
-          c.fillStyle = "#fff"; c.beginPath(); c.arc(-0.14, -0.02, 0.06, 0, Math.PI * 2); c.arc(0.14, -0.02, 0.06, 0, Math.PI * 2); c.fill();
-          c.fillStyle = "#111"; c.beginPath(); c.arc(-0.14, -0.02, 0.03, 0, Math.PI * 2); c.arc(0.14, -0.02, 0.03, 0, Math.PI * 2); c.fill();
+          drawEmojiCenter(["🐶", "🐱", "🦁", "🐘", "🐼", "🦊"][fVal - 1], 0.96);
           drawBadge();
         } else if (p === "fancy_fish") {
-          const fCols = ["#0284c7", "#fb7185", "#14b8a6", "#f59e0b", "#6366f1", "#ec4899"];
-          const col = fCols[fVal - 1];
-          c.fillStyle = col; c.strokeStyle = "#083344"; c.lineWidth = 0.028;
-          c.beginPath(); c.ellipse(-0.06, 0, 0.42, 0.24, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-          c.beginPath(); c.moveTo(0.32, 0); c.lineTo(0.64, -0.24); c.lineTo(0.64, 0.24); c.closePath(); c.fill(); c.stroke();
-          c.fillStyle = "#fff"; c.beginPath(); c.arc(-0.28, -0.05, 0.055, 0, Math.PI * 2); c.fill();
-          c.fillStyle = "#0f172a"; c.beginPath(); c.arc(-0.29, -0.05, 0.026, 0, Math.PI * 2); c.fill();
+          drawEmojiCenter(["🐟", "🐠", "🐡", "🦈", "🐙", "🐳"][fVal - 1], 0.96);
           drawBadge();
         } else if (p === "fancy_vehicles") {
-          const vCols = ["#ef4444", "#3b82f6", "#eab308", "#22c55e", "#a855f7", "#f97316"];
-          const col = vCols[fVal - 1];
-          _rr(c, -0.56, -0.04, 1.12, 0.34, 0.10); c.fillStyle = col; c.fill();
-          _rr(c, -0.34, -0.32, 0.62, 0.30, 0.08); c.fill();
-          c.fillStyle = "#0f172a";
-          c.beginPath(); c.arc(-0.30, 0.32, 0.15, 0, Math.PI * 2); c.arc(0.30, 0.32, 0.15, 0, Math.PI * 2); c.fill();
+          drawEmojiCenter(["🚗", "🚌", "🚒", "🚜", "✈️", "🚢"][fVal - 1], 0.94);
           drawBadge();
         } else if (p === "fancy_hats") {
-          const hCols = ["#be185d", "#1d4ed8", "#15803d", "#b45309", "#6d28d9", "#dc2626"];
-          const col = hCols[fVal - 1];
-          c.fillStyle = col; c.strokeStyle = "#231610"; c.lineWidth = 0.028;
-          _rr(c, -0.56, 0.16, 1.12, 0.14, 0.06); c.fill(); c.stroke();
-          _rr(c, -0.32, -0.38, 0.64, 0.56, 0.10); c.fill(); c.stroke();
-          c.fillStyle = "#f4d87c"; c.fillRect(-0.32, 0.04, 0.64, 0.12);
+          drawEmojiCenter(["🎩", "🧢", "👒", "🎓", "👑", "🤠"][fVal - 1], 0.96);
           drawBadge();
         } else if (p === "fancy_shoes") {
-          const sCols = ["#dc2626", "#2563eb", "#16a34a", "#eab308", "#9333ea", "#ea580c"];
-          const col = sCols[fVal - 1];
-          c.fillStyle = col; c.strokeStyle = "#1e130b"; c.lineWidth = 0.028;
-          c.beginPath();
-          c.moveTo(-0.46, -0.22); c.lineTo(-0.14, -0.22); c.lineTo(-0.04, 0.12);
-          c.lineTo(0.56, 0.18); c.lineTo(0.56, 0.38); c.lineTo(-0.46, 0.38);
-          c.closePath(); c.fill(); c.stroke();
+          drawEmojiCenter(["👟", "👠", "👢", "🥿", "🩴", "🥾"][fVal - 1], 0.96);
           drawBadge();
         } else if (p === "fancy_roman") {
           const rom = ["I", "II", "III", "IV", "V", "VI"][fVal - 1];
@@ -7146,9 +7120,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v19';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v20';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js (v19 network-first) téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v20 network-first) téléchargé !";
       };
 
       let ptr = null;
