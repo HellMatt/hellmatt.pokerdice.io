@@ -1059,7 +1059,7 @@
           <button class="subtab active" data-coltab="all" type="button">Tous (58)</button>
           <button class="subtab" data-coltab="classic" type="button">Collection (42)</button>
           <button class="subtab" data-coltab="exclusive" type="button">Histoire (16)</button>
-          <button class="subtab" data-coltab="felts" type="button">Tapis (19)</button>
+          <button class="subtab" data-coltab="felts" type="button">Tapis (20)</button>
         </div>
         <div class="lib-filters" id="libFilters">
           <button class="lib-filter-pill active" data-df="all" type="button">Tout</button>
@@ -1096,7 +1096,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v12</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v13</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -1873,7 +1873,8 @@
       const FELTS_CLASSIC = [
         { id: "emerald", emblem: "emerald", motifLbl: "Classique", name: "Vert Émeraude", mid: "#155132", trim: "#d4af37", woodA: "#723a21", woodB: "#241008", swatch: "radial-gradient(circle at 30% 30%, #248050, #0d3620)" },
         { id: "navy", emblem: "navy", motifLbl: "Classique", name: "Bleu Minuit", mid: "#13304f", trim: "#d4af37", woodA: "#3c281c", woodB: "#120c08", swatch: "radial-gradient(circle at 30% 30%, #255b8f, #0b1d30)" },
-        { id: "burgundy", emblem: "burgundy", motifLbl: "Classique", name: "Bordeaux Casino", mid: "#521623", trim: "#f5db84", woodA: "#5c2519", woodB: "#1e0906", swatch: "radial-gradient(circle at 30% 30%, #8f293e, #330c14)" }
+        { id: "burgundy", emblem: "burgundy", motifLbl: "Classique", name: "Bordeaux Casino", mid: "#521623", trim: "#f5db84", woodA: "#5c2519", woodB: "#1e0906", swatch: "radial-gradient(circle at 30% 30%, #8f293e, #330c14)" },
+        { id: "felt_xmas", emblem: "felt_xmas", motifLbl: "Spécial Noël", name: "Tapis Noël", mid: "#3e111b", trim: "#f5d470", woodA: "#174d31", woodB: "#071f13", swatch: "radial-gradient(circle at 30% 30%, #7d2236, #290910)", ambient: { color: "#eef8ff", count: 24, mode: "snow" } }
       ];
 
       const ALL_FELTS = [...FELTS_CLASSIC, ...WORLDS.map((w) => ({ ...w.felt, worldId: w.id }))];
@@ -3658,18 +3659,20 @@
           c.fillRect(-0.18, -1.5, 0.28, 3.0);
         } else if (p === "xmas_pine") {
           // Subtle diagonal pine sheen + golden garlands + glowing fairy lights along top & bottom edges
+          const isR1 = faceVal === 1 && state.faceMode !== "cards";
+          const gy = isR1 ? 0.11 : 0;
           c.strokeStyle = "rgba(120,220,145,0.16)"; c.lineWidth = 0.032; c.lineCap = "round";
           for (let i = -5; i <= 5; i++) {
             const x = i * 0.22;
-            c.beginPath(); c.moveTo(x - 0.14, -0.96); c.lineTo(x + 0.14, -0.70);
-            c.moveTo(x - 0.14, 0.96); c.lineTo(x + 0.14, 0.70); c.stroke();
+            c.beginPath(); c.moveTo(x - 0.14, -0.96); c.lineTo(x + 0.14, -0.70 - gy);
+            c.moveTo(x - 0.14, 0.96); c.lineTo(x + 0.14, 0.70 + gy); c.stroke();
           }
           c.strokeStyle = "#f2c144"; c.globalAlpha = 0.56; c.lineWidth = 0.032;
-          c.beginPath(); c.moveTo(-1.05, -0.84); c.quadraticCurveTo(0, -0.60, 1.05, -0.84);
-          c.moveTo(-1.05, 0.84); c.quadraticCurveTo(0, 0.60, 1.05, 0.84); c.stroke();
+          c.beginPath(); c.moveTo(-1.05, -0.84 - gy); c.quadraticCurveTo(0, -0.60 - gy, 1.05, -0.84 - gy);
+          c.moveTo(-1.05, 0.84 + gy); c.quadraticCurveTo(0, 0.60 + gy, 1.05, 0.84 + gy); c.stroke();
           const lights = [
-            [-0.72,-0.78,"#ffe066"],[-0.36,-0.72,"#ff5c72"],[0,-0.72,"#fff8e6"],[0.36,-0.72,"#ffe066"],[0.72,-0.78,"#ff5c72"],
-            [-0.72,0.78,"#ff5c72"],[-0.36,0.72,"#ffe066"],[0,0.72,"#ff5c72"],[0.36,0.72,"#fff8e6"],[0.72,0.78,"#ffe066"]
+            [-0.72,-0.78 - gy,"#ffe066"],[-0.36,-0.72 - gy,"#ff5c72"],[0,-0.72 - gy,"#fff8e6"],[0.36,-0.72 - gy,"#ffe066"],[0.72,-0.78 - gy,"#ff5c72"],
+            [-0.72,0.78 + gy,"#ff5c72"],[-0.36,0.72 + gy,"#ffe066"],[0,0.72 + gy,"#ff5c72"],[0.36,0.72 + gy,"#fff8e6"],[0.72,0.78 + gy,"#ffe066"]
           ];
           lights.forEach(([lx, ly, lc]) => {
             c.globalAlpha = 0.34; c.fillStyle = lc; c.beginPath(); c.arc(lx, ly, 0.085, 0, Math.PI * 2); c.fill();
@@ -3793,6 +3796,184 @@
         c.restore();
       }
 
+      /* Renne de Noël (Rudolph) pour la valeur 1 : son nez rouge EST le point central (0,0) */
+      function drawReindeerFace1(c, ds) {
+        const isLight = ds.id === "xmas_white";
+        const isRed = ds.id === "xmas_red";
+        const ink = "#2b160a";
+        const furA = isLight ? "#cf8c4e" : "#dda262";
+        const furB = isLight ? "#965423" : "#a6632d";
+        const antlerCol = isLight ? "#6e4220" : "#e3b374";
+        const antlerHi = isLight ? "#8f5c34" : "#f5d7a8";
+        const scarfMain = isRed ? "#17753e" : "#c91e34";
+        const scarfStripe = isRed ? "#f5d470" : "#fff5e0";
+
+        c.save();
+        c.lineCap = "round";
+        c.lineJoin = "round";
+
+        // Halo très léger sur dés foncés pour détacher bois & oreilles
+        const drawAntlers = (strokeCol, lw, fillCol) => {
+          [-1, 1].forEach((dir) => {
+            c.save();
+            c.scale(dir, 1);
+            c.strokeStyle = strokeCol;
+            c.lineWidth = lw;
+            // Bois principal + 3 andouillers arrondis (reste sous y=-0.62 pour la guirlande du dé vert)
+            c.beginPath();
+            c.moveTo(0.14, -0.25);
+            c.quadraticCurveTo(0.30, -0.42, 0.44, -0.60);
+            c.moveTo(0.24, -0.37);
+            c.quadraticCurveTo(0.21, -0.49, 0.16, -0.56);
+            c.moveTo(0.34, -0.48);
+            c.quadraticCurveTo(0.46, -0.46, 0.57, -0.50);
+            c.moveTo(0.38, -0.53);
+            c.quadraticCurveTo(0.36, -0.59, 0.30, -0.62);
+            c.stroke();
+            if (fillCol) {
+              c.strokeStyle = fillCol;
+              c.lineWidth = Math.max(0.02, lw - 0.042);
+              c.stroke();
+            }
+            c.restore();
+          });
+        };
+
+        if (!isLight) drawAntlers("rgba(255,248,228,0.42)", 0.125, null);
+        drawAntlers(ink, 0.098, antlerCol);
+        // Fin reflet bois
+        [-1, 1].forEach((dir) => {
+          c.save(); c.scale(dir, 1);
+          c.strokeStyle = antlerHi; c.globalAlpha = 0.65; c.lineWidth = 0.018;
+          c.beginPath(); c.moveTo(0.17, -0.29); c.quadraticCurveTo(0.31, -0.43, 0.42, -0.57); c.stroke();
+          c.restore();
+        });
+
+        // Oreilles tournées vers l'extérieur
+        [-1, 1].forEach((dir) => {
+          c.save(); c.scale(dir, 1);
+          c.fillStyle = furB; c.strokeStyle = ink; c.lineWidth = 0.030;
+          c.beginPath();
+          c.moveTo(0.22, -0.17);
+          c.quadraticCurveTo(0.46, -0.32, 0.60, -0.23);
+          c.quadraticCurveTo(0.50, -0.05, 0.28, -0.03);
+          c.closePath(); c.fill(); c.stroke();
+          // Intérieur rosé de l'oreille
+          c.fillStyle = "#e8a296";
+          c.beginPath();
+          c.moveTo(0.30, -0.15);
+          c.quadraticCurveTo(0.45, -0.25, 0.53, -0.20);
+          c.quadraticCurveTo(0.45, -0.10, 0.32, -0.09);
+          c.closePath(); c.fill();
+          c.restore();
+        });
+
+        // Écharpe de fête + grelot doré sous le menton
+        c.fillStyle = scarfMain; c.strokeStyle = ink; c.lineWidth = 0.028;
+        c.beginPath();
+        c.moveTo(-0.26, 0.32); c.quadraticCurveTo(0, 0.44, 0.26, 0.32);
+        c.lineTo(0.30, 0.47); c.quadraticCurveTo(0, 0.59, -0.30, 0.47);
+        c.closePath(); c.fill(); c.stroke();
+        // Rayures obliques de l'écharpe
+        c.save();
+        c.beginPath();
+        c.moveTo(-0.26, 0.32); c.quadraticCurveTo(0, 0.44, 0.26, 0.32);
+        c.lineTo(0.30, 0.47); c.quadraticCurveTo(0, 0.59, -0.30, 0.47);
+        c.closePath(); c.clip();
+        c.strokeStyle = scarfStripe; c.lineWidth = 0.052;
+        [-0.22, -0.06, 0.10, 0.26].forEach((sx) => {
+          c.beginPath(); c.moveTo(sx - 0.06, 0.28); c.lineTo(sx + 0.06, 0.62); c.stroke();
+        });
+        c.restore();
+
+        // Tête du renne en dégradé chaud
+        const headGrad = c.createRadialGradient(-0.08, -0.16, 0.06, 0, 0.02, 0.46);
+        headGrad.addColorStop(0, furA);
+        headGrad.addColorStop(1, furB);
+        c.fillStyle = headGrad; c.strokeStyle = ink; c.lineWidth = 0.032;
+        c.beginPath();
+        c.moveTo(0, -0.33);
+        c.bezierCurveTo(0.24, -0.33, 0.35, -0.18, 0.34, 0.02);
+        c.bezierCurveTo(0.33, 0.24, 0.20, 0.39, 0, 0.39);
+        c.bezierCurveTo(-0.20, 0.39, -0.33, 0.24, -0.34, 0.02);
+        c.bezierCurveTo(-0.35, -0.18, -0.24, -0.33, 0, -0.33);
+        c.closePath(); c.fill(); c.stroke();
+
+        // Touffe de poils sur le front entre les bois
+        c.fillStyle = furA;
+        c.beginPath();
+        c.moveTo(-0.09, -0.29); c.lineTo(-0.03, -0.38); c.lineTo(0.01, -0.32); c.lineTo(0.07, -0.39); c.lineTo(0.09, -0.29);
+        c.closePath(); c.fill();
+        c.strokeStyle = ink; c.lineWidth = 0.022;
+        c.beginPath();
+        c.moveTo(-0.09, -0.29); c.lineTo(-0.03, -0.38); c.lineTo(0.01, -0.32); c.lineTo(0.07, -0.39); c.lineTo(0.09, -0.29);
+        c.stroke();
+
+        // Museau crème clair (garantit un fort contraste du nez rouge même sur le dé rouge !)
+        const muzGrad = c.createRadialGradient(-0.04, 0.10, 0.04, 0, 0.16, 0.30);
+        muzGrad.addColorStop(0, "#fff8eb");
+        muzGrad.addColorStop(1, "#edd5b4");
+        c.fillStyle = muzGrad; c.strokeStyle = "rgba(43,22,10,0.52)"; c.lineWidth = 0.020;
+        c.beginPath();
+        c.ellipse(0, 0.155, 0.265, 0.205, 0, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+
+        // Yeux expressifs + sourcils doux
+        [-1, 1].forEach((dir) => {
+          const ex = dir * 0.165, ey = -0.15;
+          c.strokeStyle = "#3a1e0e"; c.lineWidth = 0.024;
+          c.beginPath(); c.moveTo(ex - dir * 0.05, ey - 0.095); c.quadraticCurveTo(ex, ey - 0.125, ex + dir * 0.055, ey - 0.088); c.stroke();
+          c.fillStyle = "#1c120d";
+          c.beginPath(); c.ellipse(ex, ey, 0.054, 0.064, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#ffffff";
+          c.beginPath(); c.arc(ex - 0.018, ey - 0.022, 0.020, 0, Math.PI * 2); c.fill();
+          c.globalAlpha = 0.72;
+          c.beginPath(); c.arc(ex + 0.018, ey + 0.020, 0.009, 0, Math.PI * 2); c.fill();
+          c.globalAlpha = 1;
+        });
+
+        // Petit sourire sous le nez rouge
+        c.strokeStyle = ink; c.lineWidth = 0.024;
+        c.beginPath();
+        c.moveTo(0, 0.17); c.lineTo(0, 0.245);
+        c.moveTo(-0.115, 0.265); c.quadraticCurveTo(-0.045, 0.305, 0, 0.245);
+        c.moveTo(0.115, 0.265); c.quadraticCurveTo(0.045, 0.305, 0, 0.245);
+        c.stroke();
+
+        // Grelot doré au centre de l'écharpe
+        c.fillStyle = "#f5cf58"; c.strokeStyle = ink; c.lineWidth = 0.022;
+        c.beginPath(); c.arc(0, 0.495, 0.078, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.strokeStyle = "#6e4808"; c.lineWidth = 0.018;
+        c.beginPath(); c.moveTo(-0.052, 0.505); c.lineTo(0.052, 0.505); c.stroke();
+        c.fillStyle = "#5c3b06";
+        c.beginPath(); c.arc(0, 0.505, 0.018, 0, Math.PI * 2); c.fill();
+
+        // === LE POINT CENTRAL (0,0) = LE NEZ ROUGE LUMINEUX DE RUDOLPH ===
+        const glow = c.createRadialGradient(0, 0, 0.10, 0, 0, 0.295);
+        glow.addColorStop(0, "rgba(255,44,58,0.52)");
+        glow.addColorStop(1, "rgba(255,44,58,0)");
+        c.fillStyle = glow;
+        c.beginPath(); c.arc(0, 0, 0.295, 0, Math.PI * 2); c.fill();
+
+        const noseGrad = c.createRadialGradient(-0.058, -0.058, 0.02, 0, 0, 0.195);
+        noseGrad.addColorStop(0, "#ff7880");
+        noseGrad.addColorStop(0.45, "#e6192e");
+        noseGrad.addColorStop(1, "#940816");
+        c.fillStyle = noseGrad;
+        c.strokeStyle = "#45060d";
+        c.lineWidth = 0.026;
+        c.beginPath(); c.arc(0, 0, 0.185, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+
+        // Reflets brillants du nez rouge
+        c.fillStyle = "rgba(255,255,255,0.88)";
+        c.beginPath(); c.ellipse(-0.062, -0.066, 0.054, 0.036, -0.58, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "rgba(255,205,210,0.62)";
+        c.beginPath(); c.arc(0.058, 0.066, 0.020, 0, Math.PI * 2); c.fill();
+
+        c.restore();
+      }
+
       const ROUND_SQ_UV = (() => {
         const pts = [];
         const cr = 0.26, inner = 1 - cr, segs = 6;
@@ -3876,10 +4057,13 @@
             // Vraies figures illustrées (Valet, Dame, Roi) dans un cadre carte de cour
             drawCourtPortrait(fc, fVal, themeId, ds);
           } else {
-            // Motif du dé (Scarabée d'Or, Fleur de Lys, Trident, etc.) — parfaitement aligné en 3D !
-            if (ds.motif) drawFaceMotif(fc, ds.motif, ds.accentColor);
+            const isReindeer1 = !isCards && fVal === 1 && ds.series === "xmas";
+            // Motif du dé (masqué sur la face 1 des dés de Noël pour laisser le renne bien lisible)
+            if (ds.motif && !isReindeer1) drawFaceMotif(fc, ds.motif, ds.accentColor);
 
-            if (isCards) {
+            if (isReindeer1) {
+              drawReindeerFace1(fc, ds);
+            } else if (isCards) {
               const _cc = pickCardColors(ds);
               fc.textAlign = "center"; fc.textBaseline = "middle";
               if (_cc.halo) {
@@ -4312,6 +4496,46 @@
             outerC.fillStyle = "#f5d43d"; outerC.globalAlpha = 0.11;
             const rx = Math.min(w * 0.40, u * 1.9), ry = Math.min(h * 0.38, u * 1.15);
             outerC.beginPath(); outerC.moveTo(cx, cy - ry); outerC.lineTo(cx + rx, cy); outerC.lineTo(cx, cy + ry); outerC.lineTo(cx - rx, cy); outerC.closePath(); outerC.fill();
+          } else if (id === "felt_xmas") {
+            // Halo doré chaleureux au centre + rubans diagonaux discret façon paquet cadeau dans les coins
+            const cg = outerC.createRadialGradient(cx, cy, u * 0.1, cx, cy, u * 1.45);
+            cg.addColorStop(0, "rgba(245,212,112,0.16)");
+            cg.addColorStop(1, "rgba(245,212,112,0)");
+            outerC.fillStyle = cg; outerC.globalAlpha = 1;
+            outerC.fillRect(0, 0, w, h);
+
+            outerC.save();
+            outerC.fillStyle = "#195e3a"; outerC.globalAlpha = 0.34;
+            const rw = Math.max(16, Math.min(28, u * 0.24));
+            const rb = rw * 1.9;
+            [[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].forEach(([ox, oy, dx, dy]) => {
+              outerC.beginPath();
+              outerC.moveTo(ox + dx * (rb - rw), oy);
+              outerC.lineTo(ox + dx * rb, oy);
+              outerC.lineTo(ox, oy + dy * rb);
+              outerC.lineTo(ox, oy + dy * (rb - rw));
+              outerC.closePath(); outerC.fill();
+            });
+            outerC.strokeStyle = col; outerC.globalAlpha = 0.28; outerC.lineWidth = 1.2;
+            [[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].forEach(([ox, oy, dx, dy]) => {
+              outerC.beginPath();
+              outerC.moveTo(ox + dx * rb, oy); outerC.lineTo(ox, oy + dy * rb);
+              outerC.stroke();
+            });
+            outerC.restore();
+
+            // Touches de houx (2 feuilles vertes + 3 baies) aux deux coins bas
+            const drawHolly = (hx, hy, ang) => {
+              outerC.save(); outerC.translate(hx, hy); outerC.rotate(ang);
+              outerC.fillStyle = "#2b8a4e"; outerC.globalAlpha = 0.48;
+              outerC.beginPath(); outerC.ellipse(-10, -2, 11, 5, -0.35, 0, Math.PI * 2); outerC.fill();
+              outerC.beginPath(); outerC.ellipse(10, -2, 11, 5, 0.35, 0, Math.PI * 2); outerC.fill();
+              outerC.fillStyle = "#e62c3e"; outerC.globalAlpha = 0.62;
+              [[0, -2],[-4, 3],[4, 3]].forEach(([bx, by]) => { outerC.beginPath(); outerC.arc(bx, by, 3.2, 0, Math.PI * 2); outerC.fill(); });
+              outerC.restore();
+            };
+            drawHolly(32, h - 26, -0.35);
+            drawHolly(w - 32, h - 26, 0.35);
           }
         }
 
@@ -4693,6 +4917,65 @@
           [[-0.64,-0.32,0.09],[0.68,0.28,0.08],[-0.56,0.44,0.06],[0.58,-0.52,0.07]].forEach(([bx,by,br]) => {
             c.beginPath(); c.arc(u * bx, u * by, u * br, 0, Math.PI * 2); c.stroke();
           });
+        } else if (id === "felt_xmas") {
+          // Grand sapin de Noël décoré en filigrane doré + flocons latéraux
+          c.globalAlpha = 1;
+          c.beginPath();
+          c.moveTo(0, -u * 0.62);
+          c.quadraticCurveTo(u * 0.14, -u * 0.36, u * 0.30, -u * 0.24);
+          c.lineTo(u * 0.17, -u * 0.24);
+          c.quadraticCurveTo(u * 0.32, -u * 0.02, u * 0.48, u * 0.12);
+          c.lineTo(u * 0.28, u * 0.12);
+          c.quadraticCurveTo(u * 0.46, u * 0.34, u * 0.64, u * 0.50);
+          c.lineTo(-u * 0.64, u * 0.50);
+          c.quadraticCurveTo(-u * 0.46, u * 0.34, -u * 0.28, u * 0.12);
+          c.lineTo(-u * 0.48, u * 0.12);
+          c.quadraticCurveTo(-u * 0.32, -u * 0.02, -u * 0.17, -u * 0.24);
+          c.lineTo(-u * 0.30, -u * 0.24);
+          c.quadraticCurveTo(-u * 0.14, -u * 0.36, 0, -u * 0.62);
+          c.closePath(); c.fill();
+          c.fillRect(-u * 0.11, u * 0.50, u * 0.22, u * 0.20);
+          // Étoile de Noël au sommet
+          traceStar(c, 0, -u * 0.74, 5, u * 0.19, u * 0.08); c.fill();
+
+          // Guirlandes et boules découpées à travers le velours du tapis
+          punch((p) => {
+            p.lineCap = "round"; p.lineWidth = Math.max(mini ? 1.1 : 2.2, u * 0.042);
+            p.beginPath(); p.moveTo(-u * 0.22, -u * 0.16); p.quadraticCurveTo(0, -u * 0.02, u * 0.22, -u * 0.20); p.stroke();
+            p.beginPath(); p.moveTo(-u * 0.38, u * 0.20); p.quadraticCurveTo(0, u * 0.36, u * 0.38, u * 0.14); p.stroke();
+            [[0.02,-0.36,0.055],[-0.16,-0.02,0.058],[0.18,0.03,0.055],[-0.28,0.34,0.062],[0.02,0.40,0.06],[0.30,0.34,0.06]].forEach(([bx,by,br]) => {
+              p.beginPath(); p.arc(u * bx, u * by, u * br, 0, Math.PI * 2); p.fill();
+            });
+          });
+
+          // Flocons latéraux à 6 branches + petites étoiles scintillantes
+          const drawFlake = (fx, fy, fr) => {
+            c.strokeStyle = col; c.lineWidth = Math.max(mini ? 0.9 : 1.4, fr * 0.12);
+            for (let i = 0; i < 6; i++) {
+              const a = (i * Math.PI) / 3;
+              const co = Math.cos(a), si = Math.sin(a);
+              c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx + co * fr, fy + si * fr); c.stroke();
+              if (!mini) {
+                const bx = fx + co * fr * 0.62, by = fy + si * fr * 0.62;
+                c.beginPath();
+                c.moveTo(bx, by); c.lineTo(bx + Math.cos(a + 0.65) * fr * 0.3, by + Math.sin(a + 0.65) * fr * 0.3);
+                c.moveTo(bx, by); c.lineTo(bx + Math.cos(a - 0.65) * fr * 0.3, by + Math.sin(a - 0.65) * fr * 0.3);
+                c.stroke();
+              }
+            }
+          };
+          c.globalAlpha = 0.78;
+          drawFlake(-u * 0.80, -u * 0.24, u * 0.20);
+          drawFlake(u * 0.80, -u * 0.24, u * 0.20);
+          if (!mini) {
+            drawFlake(-u * 0.94, u * 0.38, u * 0.13);
+            drawFlake(u * 0.94, u * 0.38, u * 0.13);
+            c.globalAlpha = 0.62;
+            c.beginPath(); c.arc(0, -u * 0.02, u * 0.96, Math.PI * 0.18, Math.PI * 0.82, true); c.stroke();
+            [[-0.50,-0.64,0.075],[0.50,-0.64,0.075]].forEach(([sx,sy,sr]) => {
+              traceStar(c, u * sx, u * sy, 4, u * sr, u * sr * 0.35, 0); c.fill();
+            });
+          }
         } else {
           // Tapis classiques : losange poker & 4 couleurs
           c.globalAlpha = 0.72; c.lineWidth = Math.max(1.0, u * 0.032);
@@ -4714,7 +4997,7 @@
           outerC.fillStyle = col; outerC.globalAlpha = 0.24;
           const label = mode === "story"
             ? getWorld(storyWorldId).name.toUpperCase()
-            : (felt.worldId ? getWorld(felt.worldId).name.toUpperCase() : (isGiantDice() ? "POKER XL" : "POKER"));
+            : (felt.id === "felt_xmas" ? "JOYEUX NOËL" : (felt.worldId ? getWorld(felt.worldId).name.toUpperCase() : (isGiantDice() ? "POKER XL" : "POKER")));
           outerC.font = `700 ${Math.max(13, Math.min(22, w * 0.036))}px Georgia, serif`;
           outerC.textAlign = "center"; outerC.textBaseline = "middle";
           outerC.fillText(label, 0, u * 0.98);
@@ -4749,7 +5032,7 @@
 
       function rebuildAmbient() {
         ambientDots = [];
-        const cfg = mode === "story" ? getWorld(storyWorldId).ambient : null;
+        const cfg = mode === "story" ? getWorld(storyWorldId).ambient : (getCurrentFelt().ambient || null);
         if (!cfg) return;
         for (let i = 0; i < cfg.count; i++) {
           const vy = (cfg.mode==="petal"||cfg.mode==="snow") ? 0.035+Math.random()*0.03 : (cfg.mode==="bubble"||cfg.mode==="ember") ? -(0.032+Math.random()*0.032) : (Math.random()-0.5)*0.02;
@@ -4901,7 +5184,7 @@
             ctx.strokeStyle = p.color; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.32;
             ctx.beginPath(); ctx.arc(px, py, p.r * 1.35, 0, Math.PI*2); ctx.stroke();
           } else {
-            ctx.fillStyle = p.color; ctx.globalAlpha = p.mode === "sparkle" ? (0.2 + Math.sin(p.ph)*0.2) : 0.30;
+            ctx.fillStyle = p.color; ctx.globalAlpha = p.mode === "sparkle" ? (0.2 + Math.sin(p.ph)*0.2) : (p.mode === "snow" ? 0.44 : 0.30);
             ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI*2); ctx.fill();
           }
           ctx.restore();
@@ -4962,7 +5245,8 @@
         shockwaves.forEach((sw, i) => { sw.r += 420*dt; sw.alpha -= dt*1.5; if (sw.alpha <= 0) shockwaves.splice(i,1); });
         particles.forEach((p, i) => { p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 320*dt; p.life -= dt; if (p.life <= 0) particles.splice(i,1); });
         ambientDots.forEach((p) => {
-          p.x += p.vx*dt; p.y += p.vy*dt; p.ph += dt*2.4;
+          const sway = p.mode === "snow" ? Math.sin(p.ph) * 0.012 : 0;
+          p.x += (p.vx + sway)*dt; p.y += p.vy*dt; p.ph += dt*2.4;
           if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0; if (p.y < 0) p.y = 1; if (p.y > 1) p.y = 0;
         });
 
@@ -6054,7 +6338,11 @@
 
         const _updateFigCaption = (v) => {
           if (state.faceMode !== "cards") {
-            _figLbl.innerHTML = `<span>Thème cartes (${_tm.label}) : V ${_tm.V} · D ${_tm.D} · R ${_tm.R}</span>`;
+            if (ds.series === "xmas" && v === 1) {
+              _figLbl.innerHTML = `1 · Renne au nez rouge <span>(Spécial Noël)</span>`;
+            } else {
+              _figLbl.innerHTML = `<span>Thème cartes (${_tm.label}) : V ${_tm.V} · D ${_tm.D} · R ${_tm.R}</span>`;
+            }
           } else if (v === 3) {
             _figLbl.innerHTML = `V · Valet — ${_tm.V} <span>(${_tm.label})</span>`;
           } else if (v === 4) {
@@ -6277,7 +6565,7 @@
           drawFeltEmblem(fc, f, 108, 72, { mini: true, dpr: 1 });
           if (unlocked) {
             btn.onclick = () => {
-              state.activeFelt = f.id; feltPatternId = null; feltArtKey = null; persist(); renderCollection(); syncSettings(); updateUI(); render();
+              state.activeFelt = f.id; feltPatternId = null; feltArtKey = null; rebuildAmbient(); persist(); renderCollection(); syncSettings(); updateUI(); render();
             };
           }
           fg.appendChild(btn);
@@ -6354,9 +6642,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v12';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v13';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js (v12 network-first) téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v13 network-first) téléchargé !";
       };
 
       let ptr = null;
@@ -6719,7 +7007,7 @@
       rCan.onclick = () => { resetArmed=false; rWarn.style.display="none"; rCan.style.display="none"; rBtn.textContent="Réinitialiser"; };
 
       window.addEventListener("resize", resizeCanvas);
-      window.addEventListener("load", () => { resizeCanvas(); syncSettings(); updateUI(); if (!hasRolled) ui.resultHint.textContent = idleHintText(); requestAnimationFrame(loop); });
+      window.addEventListener("load", () => { resizeCanvas(); rebuildAmbient(); syncSettings(); updateUI(); if (!hasRolled) ui.resultHint.textContent = idleHintText(); requestAnimationFrame(loop); });
     })();
   </script>
   <script>
