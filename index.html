@@ -1084,6 +1084,7 @@
         <div id="unlockWorldMsg" style="font-size:0.86rem;color:var(--muted);">10 niveaux réussis !</div>
         <canvas id="unlockDieCanvas" width="220" height="220" style="width:128px;height:128px;"></canvas>
         <div id="unlockDieName" style="font-family:var(--font-serif);font-size:1.3rem;color:var(--brass-bright);font-weight:700;">Scarabée d'Or</div>
+        <button class="chip-btn" id="unlockToggleFacesBtn" type="button">Basculer Points / Cartes</button>
         <div style="display:flex;gap:8px;width:100%;">
           <button class="btn-primary" id="unlockEquipBtn" type="button" style="flex:1;">Équiper maintenant</button>
           <button class="btn-secondary" id="unlockColBtn" type="button" style="flex:1;">Collection</button>
@@ -1143,7 +1144,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v16</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v17</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -1209,6 +1210,10 @@
         <div class="setting-row">
           <div><strong>Particules de fête (Noël)</strong></div>
           <button class="chip-btn active" id="setXmasFxBtn" type="button"><span class="toggle-dot"></span>Actif</button>
+        </div>
+        <div class="setting-row">
+          <div><strong>Ambiance saisonnière (gobelet)</strong></div>
+          <button class="chip-btn" id="setSeasonalCupBtn" type="button"><span class="toggle-dot"></span>Auto</button>
         </div>
         <div class="setting-row">
           <div><strong>Difficulté IA (Duel)</strong></div>
@@ -1352,6 +1357,7 @@
       <div class="modal-body">
         <div style="font-size:0.75rem;color:var(--muted);">Lance tes dés puis clique sur une case libre pour inscrire ta main (12 cases).</div>
         <div class="yams-grid" id="yamsGrid"></div>
+        <div id="yamsTotalBar" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,0.12);border:1px solid var(--line);font-size:0.8rem;font-weight:700;color:var(--brass-bright);"><span>Total feuille</span><span id="yamsTotalVal">0 pts</span></div>
       </div>
     </div>
   </div>
@@ -3340,7 +3346,7 @@
           faceMode: "pips", soundEnabled: true, cupEnabled: true, hapticsEnabled: true,
           autoSort: false, iaLevel: "clever", duelRounds: 5, showProbs: false, showCombosHelp: false,
           shakeEnabled: true, shakeSensitivity: "medium",
-          xmasBellsEnabled: true, xmasFxEnabled: true,
+          xmasBellsEnabled: true, xmasFxEnabled: true, seasonalCupEnabled: false,
           unlockedFelts: ["emerald", "navy", "burgundy", "felt_xmas"],
           unlockedTrophies: [], handHistory: []
         };
@@ -5326,7 +5332,7 @@
 
         if (cupAnim.active) {
           ctx.save(); ctx.translate(cupAnim.x, cupAnim.y); ctx.rotate(cupAnim.angle);
-          const isXmasCup = felt.id === "felt_xmas"; const g = ctx.createLinearGradient(-32,-40,32,40); if (isXmasCup) { g.addColorStop(0,"#e6293d"); g.addColorStop(1,"#780b18"); } else { g.addColorStop(0,"#753c1e"); g.addColorStop(1,"#2a1106"); }
+          const isXmasCup = felt.id === "felt_xmas" || !!state.seasonalCupEnabled; const g = ctx.createLinearGradient(-32,-40,32,40); if (isXmasCup) { g.addColorStop(0,"#e6293d"); g.addColorStop(1,"#780b18"); } else { g.addColorStop(0,"#753c1e"); g.addColorStop(1,"#2a1106"); }
           ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-34,-38); ctx.lineTo(34,-38); ctx.lineTo(26,36); ctx.quadraticCurveTo(0,44,-26,36); ctx.closePath(); ctx.fill();
           ctx.strokeStyle = isXmasCup ? "#fff8eb" : "#d4af37"; ctx.lineWidth = isXmasCup ? 3 : 2; ctx.stroke();
           if (isXmasCup) {
@@ -5471,9 +5477,19 @@
       let local2pTurn = 1, local2pScores = [0, 0], yamsScores = {};
 
       function checkTrophies() {
-        let newly = 0;
-        TROPHIES.forEach((tr) => { if (!state.unlockedTrophies.includes(tr.id) && tr.check()) { state.unlockedTrophies.push(tr.id); state.chips += tr.reward; newly++; } });
-        if (newly > 0) persist();
+        let newly = 0, lastTitle = "";
+        TROPHIES.forEach((tr) => { if (!state.unlockedTrophies.includes(tr.id) && tr.check()) { state.unlockedTrophies.push(tr.id); state.chips += tr.reward; newly++; lastTitle = tr.title; } });
+        if (newly > 0) {
+          persist();
+          const ts = document.getElementById("toast");
+          if (ts) {
+            document.getElementById("toastTitle").textContent = "Trophée débloqué !";
+            document.getElementById("toastMsg").textContent = `${lastTitle} (+${TROPHIES.find((x) => x.title === lastTitle)?.reward || 0} 🪙)`;
+            document.getElementById("toastAction").style.display = "none";
+            ts.classList.add("show");
+            clearTimeout(window._toastTm); window._toastTm = setTimeout(() => ts.classList.remove("show"), 2800);
+          }
+        }
       }
       function renderTrophies() {
         checkTrophies();
@@ -5514,9 +5530,10 @@
           ["full_house", "Full", ev && ev.key === "full_house" ? ev.score : 0],
           ["four_kind", "Carré", ev && ev.key === "four_kind" ? ev.score : 0],
           ["five_kind", "Poker", ev && ev.key === "five_kind" ? ev.score : 0],
-          ["chance", "Chance (Σ)", dice.reduce((a, d) => a + d.value, 0) * 3],
+          ["chance", "Chance (Σ)", hasRolled ? dice.reduce((a, d) => a + d.value, 0) * 2 : 0],
           ["bonus_xmas", "Bonus Noël", 45]
         ];
+        const totEl = document.getElementById("yamsTotalVal"); if (totEl) totEl.textContent = `${Object.values(yamsScores).reduce((a,b)=>a+b,0)} pts`;
         g.innerHTML = rows.map(([k, lbl, pot]) => {
           const used = Object.prototype.hasOwnProperty.call(yamsScores, k);
           const crossed = used && yamsScores[k] === 0;
@@ -6842,9 +6859,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v16';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v17';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js (v16 network-first) téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v17 network-first) téléchargé !";
       };
 
       let ptr = null;
@@ -7208,6 +7225,25 @@
 
 
       renderHistoryStrip();
+
+      const sCupBtn = document.getElementById("setSeasonalCupBtn");
+      const syncSCup = () => {
+        sCupBtn.classList.toggle("active", !!state.seasonalCupEnabled);
+        sCupBtn.innerHTML = `<span class="toggle-dot"></span>${state.seasonalCupEnabled ? "Toujours" : "Auto"}`;
+      };
+      syncSCup();
+      sCupBtn.onclick = () => { state.seasonalCupEnabled = !state.seasonalCupEnabled; syncSCup(); persist(); render(); };
+      document.getElementById("unlockToggleFacesBtn").onclick = () => {
+        state.faceMode = state.faceMode === "cards" ? "pips" : "cards";
+        FACE_TEX_CACHE.clear(); persist(); updateUI(); render();
+      };
+      document.getElementById("jokerBtn").title = "Joker (75 🪙) : +1 lancer (si <3) ou relance 1 dé libre";
+      document.querySelectorAll('[data-close="endModal"]').forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (mode === "local2p" && round >= 5 && lastRoundValidated) { local2pTurn = 1; local2pScores = [0, 0]; }
+        });
+      });
+
 
       document.getElementById("clearCacheBtn").onclick = async () => {
         try {
