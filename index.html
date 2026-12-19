@@ -114,16 +114,21 @@
     .ctx-val.ia { color: #9ec5ff; }
     .strip-actions { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
     .strip-actions .icon-btn { width: 28px; height: 28px; }
-    .swatch-trigger {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
-      background: transparent; cursor: pointer; flex-shrink: 0;
+    .my-dice-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 28px; padding: 0 9px; border-radius: 999px;
+      border: 1px solid rgba(244, 216, 124, 0.42);
+      background: rgba(212, 175, 55, 0.12); color: var(--brass-bright);
+      font-size: 0.69rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
-    .swatch-trigger.open { background: rgba(212, 175, 55, 0.16); }
-    .swatch-trigger-dot {
-      width: 19px; height: 19px; border-radius: 50%; display: block;
-      border: 1.5px solid rgba(255, 244, 214, 0.72);
-      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+    .my-dice-btn:active { transform: scale(0.96); background: rgba(212, 175, 55, 0.24); }
+    .my-dice-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+    @media (max-width: 440px) {
+      .stats-inline { gap: 11px; }
+      .ctx-stat { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.05; }
+      .ctx-lbl { font-size: 0.52rem; }
+      .ctx-val { font-size: 0.88rem; }
     }
     .quest-line {
       font-size: 0.67rem; color: var(--brass-bright); opacity: 0.92;
@@ -173,38 +178,6 @@
     }
     #gameCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
     #gameCanvas:active { cursor: grabbing; }
-
-    /* Popover discret de sélection des dés (remplace la barre permanente) */
-    .dice-popover {
-      position: absolute; top: 8px; right: 8px; z-index: 20; width: min(248px, calc(100% - 16px));
-      background: rgba(22, 13, 8, 0.95); border: 1px solid rgba(212, 175, 55, 0.42);
-      border-radius: 14px; padding: 10px 11px; backdrop-filter: blur(10px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
-      display: none; flex-direction: column; gap: 8px;
-    }
-    .dice-popover.open { display: flex; }
-    .dp-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .dp-name { font-size: 0.74rem; font-weight: 700; color: var(--brass-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dp-close {
-      border: 0; background: rgba(255, 255, 255, 0.08); color: var(--ivory);
-      width: 22px; height: 22px; border-radius: 50%; font-size: 0.9rem; cursor: pointer; line-height: 1;
-    }
-    .dp-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
-    .swatch-dot {
-      width: 26px; height: 26px; border-radius: 50%; cursor: pointer; padding: 0; flex-shrink: 0;
-      border: 2px solid rgba(255, 255, 255, 0.25); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-    .swatch-dot.active { transform: scale(1.16); border-color: var(--brass-bright); box-shadow: 0 0 0 2px rgba(244, 216, 124, 0.5); }
-    .dp-footer {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding-top: 6px; border-top: 1px solid var(--line-soft); flex-wrap: wrap;
-    }
-    .dp-link {
-      border: 1px solid var(--line); background: rgba(255, 244, 224, 0.05); color: var(--ivory);
-      border-radius: 999px; padding: 4px 10px; font-size: 0.65rem; font-weight: 700; cursor: pointer;
-    }
-    .dp-link.active { background: rgba(212, 175, 55, 0.22); border-color: var(--brass-bright); color: var(--brass-bright); }
 
     .prob-panel {
       position: absolute; top: 8px; right: 8px; z-index: 12; width: min(210px, 64vw);
@@ -417,7 +390,7 @@
     }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-card {
-      width: min(100%, 740px); max-height: 88dvh; display: flex; flex-direction: column;
+      width: min(100%, 740px); max-height: 89dvh; display: flex; flex-direction: column;
       background: linear-gradient(180deg, #27160f 0%, #150b07 100%);
       border: 1px solid rgba(212, 175, 55, 0.36); border-radius: 18px; overflow: hidden;
     }
@@ -520,12 +493,104 @@
     .felt-card.locked { opacity: 0.55; cursor: not-allowed; }
     .felt-swatch { width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.28); }
 
-    .dice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
-    .dice-card { padding: 9px; border-radius: 12px; border: 1px solid var(--line-soft); background: rgba(0, 0, 0, 0.32); display: flex; flex-direction: column; gap: 5px; }
-    .dice-card.unlocked { cursor: pointer; }
-    .dice-card.equipped { border-color: var(--brass-bright); background: rgba(212, 175, 55, 0.16); box-shadow: 0 0 10px rgba(245, 219, 132, 0.2); }
-    .dice-card-top { display: flex; align-items: center; gap: 8px; }
-    .eq-badge { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 0.58rem; font-weight: 800; background: #f5db84; color: #1c1008; margin-top: 2px; }
+    .lib-hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .lib-counter {
+      font-size: 0.68rem; font-weight: 800; color: var(--brass-bright);
+      padding: 2px 8px; border-radius: 999px; background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(244, 216, 124, 0.32); white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .lib-pinned {
+      flex-shrink: 0; padding: 8px 14px 7px; border-bottom: 1px solid var(--line-soft);
+      display: flex; flex-direction: column; gap: 6px; background: rgba(18, 10, 6, 0.45);
+    }
+    .lib-pinned .subtabs { border-bottom: 0; padding-bottom: 0; }
+    .lib-filters {
+      display: flex; align-items: center; gap: 5px; overflow-x: auto; flex-wrap: nowrap;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 1px;
+    }
+    .lib-filters::-webkit-scrollbar { display: none; }
+    .lib-filter-pill {
+      border: 1px solid var(--line-soft); background: rgba(255, 244, 224, 0.04); color: var(--muted);
+      border-radius: 999px; padding: 3px 9px; font-size: 0.64rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .lib-filter-pill.active {
+      border-color: rgba(244, 216, 124, 0.58); background: rgba(212, 175, 55, 0.22); color: var(--brass-bright);
+    }
+    .lib-story-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 10px; background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.25); font-size: 0.7rem; color: var(--ivory);
+    }
+    .lib-story-banner.open { display: flex; }
+    .dice-grid-3 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    }
+    .dice-tile {
+      position: relative; display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 4px; padding: 9px 5px 8px; border-radius: 13px;
+      border: 1px solid var(--line-soft); background: rgba(0, 0, 0, 0.34);
+      cursor: pointer; min-width: 0;
+      transition: border-color 0.14s ease, transform 0.12s ease, background 0.14s ease;
+    }
+    .dice-tile:active { transform: scale(0.96); }
+    .dice-tile.equipped {
+      border-color: var(--brass-bright); background: rgba(212, 175, 55, 0.18);
+      box-shadow: 0 0 12px rgba(245, 219, 132, 0.26);
+    }
+    .dice-tile.locked {
+      background: rgba(16, 11, 9, 0.56); border-color: rgba(255, 255, 255, 0.08);
+    }
+    .dice-tile-stage {
+      position: relative; width: 64px; height: 64px; display: flex;
+      align-items: center; justify-content: center; border-radius: 12px;
+    }
+    .dice-tile.locked .dice-tile-stage {
+      background: radial-gradient(circle at center, rgba(255, 240, 200, 0.09) 0%, rgba(255, 240, 200, 0.02) 55%, transparent 74%);
+    }
+    .dice-tile-cv { width: 62px; height: 62px; display: block; }
+    .dice-tile-name {
+      font-size: 0.67rem; font-weight: 700; color: var(--ivory); line-height: 1.15;
+      width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; min-height: 1.54em;
+    }
+    .dice-tile.locked .dice-tile-name { color: var(--muted); }
+    .dice-tile-status {
+      font-size: 0.59rem; font-weight: 700; color: var(--muted);
+      max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .eq-badge {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      font-size: 0.57rem; font-weight: 800; background: #f5db84; color: #1c1008;
+    }
+    .price-pill {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      font-size: 0.58rem; font-weight: 800; background: rgba(244, 216, 124, 0.16);
+      border: 1px solid rgba(244, 216, 124, 0.42); color: var(--brass-bright);
+      font-variant-numeric: tabular-nums;
+    }
+    .price-pill.secret {
+      background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: var(--muted);
+    }
+    .tile-zoom-btn {
+      position: absolute; top: 4px; right: 4px; width: 20px; height: 20px;
+      border-radius: 50%; border: 1px solid rgba(244, 216, 124, 0.4);
+      background: rgba(14, 8, 5, 0.78); color: var(--brass-bright);
+      display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+    }
+    .tile-zoom-btn svg { width: 10px; height: 10px; }
+    .dice-lib-empty {
+      grid-column: 1 / -1; text-align: center; padding: 26px 12px;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    @media (min-width: 600px) {
+      .dice-grid-3 { gap: 11px; }
+      .dice-tile { padding: 12px 8px 10px; }
+      .dice-tile-stage { width: 82px; height: 82px; }
+      .dice-tile-cv { width: 80px; height: 80px; }
+      .dice-tile-name { font-size: 0.76rem; }
+      .dice-tile-status, .price-pill, .eq-badge { font-size: 0.64rem; }
+    }
     .buy-btn {
       border: 0; border-radius: 8px; padding: 5px 9px; font-size: 0.7rem; font-weight: 700;
       background: linear-gradient(180deg, #f4d97e, #be8f22); color: #1c1008; cursor: pointer;
@@ -636,15 +701,6 @@
     .chip-btn.xl.active { background: rgba(255, 164, 82, 0.2); color: #ffd49e; border-color: rgba(255, 186, 110, 0.55); }
     .chip-btn.xl.active .toggle-dot { background: #ffbe6b; box-shadow: 0 0 6px rgba(255, 190, 107, 0.78); }
     .q-tile:disabled { opacity: 0.68; cursor: not-allowed; }
-
-    /* Scroll compact dans popover dés pour 25 dés débloqués */
-    .dp-swatches { max-height: 146px; overflow-y: auto; padding: 2px; }
-    .dp-zoom-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid var(--line); background: rgba(255, 244, 224, 0.07); color: var(--brass-bright);
-      width: 24px; height: 24px; border-radius: 50%; cursor: pointer; flex-shrink: 0; padding: 0;
-    }
-    .dp-zoom-btn svg { width: 13px; height: 13px; }
 
     /* Carrousel scrollable des 16 mondes du Mode Histoire */
     .world-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -773,8 +829,9 @@
           <div class="ctx-stat" id="iaMini" style="display:none;"><span class="ctx-lbl">IA</span><span class="ctx-val ia" id="iaScoreVal">0</span></div>
         </div>
         <div class="strip-actions">
-          <button class="swatch-trigger" id="dicePopoverBtn" type="button" title="Changer la couleur des dés" aria-expanded="false" aria-controls="dicePopover">
-            <span class="swatch-trigger-dot" id="swatchTriggerDot"></span>
+          <button class="my-dice-btn" id="myDiceBtn" type="button" title="Ouvrir ma bibliothèque des dés">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4.5"></rect><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"></circle><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.1" fill="currentColor"></circle></svg>
+            <span>Mes dés</span>
           </button>
           <button class="icon-btn" id="probToggleBtn" type="button" title="Probabilités en direct">%</button>
           <button class="icon-btn" id="statsBtn" type="button" title="Statistiques &amp; Records">
@@ -792,9 +849,7 @@
         <div class="story-world-lbl" id="storyWorldInspectTrigger" role="button" tabindex="0" title="Voir les dés de ce monde en grand" style="cursor:pointer;"><span id="storyWorldIcon">🌍</span><span id="storyWorldTitle">Égypte · Niv. 1/10</span></div>
         <div class="story-actions-mini">
           <span class="ia-mini" id="storyBossMini" style="display:none;"></span>
-          <button class="swatch-trigger" id="storyDicePopoverBtn" type="button" title="Changer de dés" style="width:24px;height:24px;">
-            <span class="swatch-trigger-dot" id="storySwatchDot" style="width:17px;height:17px;"></span>
-          </button>
+          <button class="story-map-btn" id="storyMyDiceBtn" type="button" title="Ouvrir ma bibliothèque des dés">Mes dés</button>
           <button class="story-map-btn" id="openMapBtn" type="button">Carte</button>
         </div>
       </div>
@@ -835,27 +890,6 @@
       <div class="prob-panel" id="probPanel">
         <div class="prob-title"><span>Probabilités</span><span id="probRollTag">3 lancers</span></div>
         <div id="probRows"></div>
-      </div>
-
-      <!-- Palette rapide flottante des dés -->
-      <div class="dice-popover" id="dicePopover" aria-label="Couleur des dés">
-        <div class="dp-hdr">
-          <span class="dp-name" id="activeDiceLbl">Ivoire Royal</span>
-          <div style="display:flex;align-items:center;gap:5px;">
-            <button class="dp-zoom-btn" id="dpZoomBtn" type="button" title="Aperçu 3D en grand" aria-label="Aperçu 3D en grand">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-            </button>
-            <button class="dp-close" id="dicePopoverClose" type="button" aria-label="Fermer">×</button>
-          </div>
-        </div>
-        <div class="dp-swatches" id="quickSwatches"></div>
-        <div class="dp-footer">
-          <button class="dp-link" id="storyDiceModeBtn" type="button" style="display:none;">Dés du monde</button>
-          <div style="display:flex;gap:5px;margin-left:auto;">
-            <button class="dp-link" id="collectionBtn" type="button">Boutique</button>
-            <button class="dp-link" id="feltsBtn" type="button">Tapis</button>
-          </div>
-        </div>
       </div>
 
       <!-- Aide masquable des combos -->
@@ -980,16 +1014,38 @@
   </div>
 
   <div class="modal-backdrop" id="collectionModal">
-    <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Collection &amp; Tapis</h2><button class="modal-close" data-close="collectionModal" type="button">×</button></div>
-      <div class="modal-body">
+    <div class="modal-card" style="height:86dvh;">
+      <div class="modal-header">
+        <div class="lib-hdr-left">
+          <h2 class="modal-title">Mes dés</h2>
+          <span class="lib-counter" id="libCounter">6 / 55</span>
+        </div>
+        <button class="modal-close" data-close="collectionModal" type="button">×</button>
+      </div>
+      <div class="lib-pinned">
         <div class="subtabs">
-          <button class="subtab active" data-coltab="classic" type="button">Dés (9)</button>
-          <button class="subtab" data-coltab="exclusive" type="button">Exclusifs Histoire (16)</button>
+          <button class="subtab active" data-coltab="all" type="button">Tous (55)</button>
+          <button class="subtab" data-coltab="classic" type="button">Collection (39)</button>
+          <button class="subtab" data-coltab="exclusive" type="button">Histoire (16)</button>
           <button class="subtab" data-coltab="felts" type="button">Tapis (19)</button>
         </div>
-        <div id="colClassicPane"><div class="dice-grid" id="diceGridClassic"></div></div>
-        <div id="colExclusivePane" style="display:none;"><div class="dice-grid" id="diceGridExclusive"></div></div>
+        <div class="lib-filters" id="libFilters">
+          <button class="lib-filter-pill active" data-df="all" type="button">Tout</button>
+          <button class="lib-filter-pill" data-df="unlocked" type="button">Débloqués</button>
+          <button class="lib-filter-pill" data-df="wood" type="button">Bois</button>
+          <button class="lib-filter-pill" data-df="metal" type="button">Métal</button>
+          <button class="lib-filter-pill" data-df="harlequin" type="button">Arlequin &amp; Motifs</button>
+          <button class="lib-filter-pill" data-df="bicolor" type="button">Bicolores</button>
+          <button class="lib-filter-pill" data-df="prestige" type="button">Prestige</button>
+          <button class="lib-filter-pill" data-df="classic" type="button">Gemmes &amp; Classiques</button>
+        </div>
+        <div class="lib-story-banner" id="libStoryBanner">
+          <span id="libStoryTxt">Mode Histoire actif</span>
+          <button class="chip-btn" id="storyDiceModeBtn" type="button">Dés du monde</button>
+        </div>
+      </div>
+      <div class="modal-body" id="libScrollBody" style="flex:1 1 auto;">
+        <div id="colDicePane"><div class="dice-grid-3" id="diceGridLib"></div></div>
         <div id="colFeltsPane" style="display:none;"><div class="felt-grid" id="feltGrid"></div></div>
       </div>
     </div>
@@ -1046,7 +1102,7 @@
         <div class="shortcut-row">
           <button class="shortcut-btn" id="menuColBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"></circle><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"></circle></svg>
-            <span>Dés &amp; Tapis</span>
+            <span>Mes dés &amp; Tapis</span>
           </button>
           <button class="shortcut-btn" id="menuStatsBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4a2 2 0 0 1 0-4h2m12 4h2a2 2 0 0 0 0-4h-2M6 5h12v5a6 6 0 0 1-12 0V5zm6 11v4m-4 0h8"></path></svg>
@@ -1393,6 +1449,233 @@
           sideColor: "#3c7e9e", bevelLight: "#ffffff", bevelDark: "#275870",
           pipColor: "#0e2f47", pipHighlight: "#1c78b5", borderColor: "#d9f6ff", accentColor: "#1c78b5",
           motif: null, cost: 1200, unlockText: "1 200 🪙", unlockedByDefault: false
+        },
+        // --- BOIS (6) ---
+        {
+          id: "wood_oak", name: "Chêne Ancien", category: "classic", series: "wood", material: "wood", pattern: "wood",
+          faceTop: "#d9b07e", faceMid: "#b58149", faceBottom: "#7d5126",
+          sideColor: "#593818", bevelLight: "#edd0ab", bevelDark: "#40260e", patternColor: "#4f2e12",
+          pipColor: "#fff8e8", pipHighlight: "#ffdd85", pipHalo: "rgba(35,18,5,0.45)", accentColor: "#ffdd85",
+          motif: null, cost: 200, unlockText: "200 🪙", unlockedByDefault: false
+        },
+        {
+          id: "wood_walnut", name: "Noyer Sombre", category: "classic", series: "wood", material: "wood", pattern: "wood",
+          faceTop: "#8c6142", faceMid: "#5c3b24", faceBottom: "#382112",
+          sideColor: "#24140a", bevelLight: "#b88a68", bevelDark: "#170c05", patternColor: "#1f1007",
+          pipColor: "#f7e0a1", pipHighlight: "#ffcf5c", pipHalo: "rgba(0,0,0,0.45)", accentColor: "#f5db84",
+          motif: null, cost: 300, unlockText: "300 🪙", unlockedByDefault: false
+        },
+        {
+          id: "wood_cherry", name: "Cerisier Verni", category: "classic", series: "wood", material: "wood", pattern: "wood",
+          faceTop: "#c46c54", faceMid: "#943d2c", faceBottom: "#5c1f16",
+          sideColor: "#3d120c", bevelLight: "#e69c87", bevelDark: "#290a06", patternColor: "#3b100a",
+          pipColor: "#fff7e8", pipHighlight: "#ffe08f", pipHalo: "rgba(40,10,5,0.42)", accentColor: "#ffe08f",
+          motif: null, cost: 350, unlockText: "350 🪙", unlockedByDefault: false
+        },
+        {
+          id: "wood_bamboo", name: "Bambou Zen", category: "classic", series: "wood", material: "wood", pattern: "wood",
+          faceTop: "#e6e0a8", faceMid: "#c2bc76", faceBottom: "#878446",
+          sideColor: "#5e5c2c", bevelLight: "#f7f4cf", bevelDark: "#403e1a", patternColor: "#5e632b",
+          pipColor: "#163d28", pipHighlight: "#a82433", pipHalo: "rgba(255,255,240,0.32)", accentColor: "#163d28",
+          motif: null, cost: 400, unlockText: "400 🪙", unlockedByDefault: false
+        },
+        {
+          id: "wood_ebony", name: "Ébène Royal", category: "classic", series: "wood", material: "wood", pattern: "wood",
+          faceTop: "#4f4a46", faceMid: "#2b2623", faceBottom: "#141110",
+          sideColor: "#0a0808", bevelLight: "#7a726b", bevelDark: "#050404", patternColor: "#6e655e",
+          pipColor: "#f5db84", pipHighlight: "#ffffff", pipHalo: "rgba(0,0,0,0.5)", accentColor: "#f5db84",
+          motif: null, cost: 650, unlockText: "650 🪙", unlockedByDefault: false
+        },
+        {
+          id: "wood_maple_flame", name: "Érable Flammé", category: "classic", series: "wood", material: "wood", pattern: "wood",
+          faceTop: "#f7ca72", faceMid: "#d98929", faceBottom: "#8c4a0d",
+          sideColor: "#613007", bevelLight: "#ffe3a3", bevelDark: "#3d1d03", patternColor: "#752c08",
+          pipColor: "#241105", pipHighlight: "#7a0e19", pipHalo: "rgba(255,235,185,0.45)", accentColor: "#fff2cc",
+          motif: null, cost: 750, unlockText: "750 🪙", unlockedByDefault: false
+        },
+        // --- MÉTAL & FORGES (6) ---
+        {
+          id: "metal_steel", name: "Acier Brossé", category: "classic", series: "metal", material: "metal", pattern: "brushed",
+          faceTop: "#f0f4fa", faceMid: "#b8c2d1", faceBottom: "#7b8594",
+          sideColor: "#535b66", bevelLight: "#ffffff", bevelDark: "#363c45", patternColor: "#687382",
+          pipColor: "#141921", pipHighlight: "#c41d31", pipHalo: "rgba(255,255,255,0.4)", accentColor: "#ffffff",
+          motif: null, cost: 250, unlockText: "250 🪙", unlockedByDefault: false
+        },
+        {
+          id: "metal_copper", name: "Cuivre Martelé", category: "classic", series: "metal", material: "metal", pattern: "hammered",
+          faceTop: "#f5b082", faceMid: "#c76e3c", faceBottom: "#7d3c19",
+          sideColor: "#54260e", bevelLight: "#ffd6ba", bevelDark: "#381808", patternColor: "#471c07",
+          pipColor: "#fff8eb", pipHighlight: "#5ef2d6", pipHalo: "rgba(45,18,5,0.48)", accentColor: "#ffe0bd",
+          motif: null, cost: 400, unlockText: "400 🪙", unlockedByDefault: false
+        },
+        {
+          id: "metal_bronze", name: "Bronze Antique", category: "classic", series: "metal", material: "metal", pattern: "brushed",
+          faceTop: "#c9ad75", faceMid: "#8f7140", faceBottom: "#544020",
+          sideColor: "#382a13", bevelLight: "#e8d2a2", bevelDark: "#24190a", patternColor: "#33473d",
+          pipColor: "#fff2cc", pipHighlight: "#5ed6b8", pipHalo: "rgba(20,14,5,0.48)", accentColor: "#e8d2a2",
+          motif: null, cost: 450, unlockText: "450 🪙", unlockedByDefault: false
+        },
+        {
+          id: "metal_rosegold", name: "Or Rose", category: "classic", series: "metal", material: "metal", pattern: "brushed",
+          faceTop: "#ffe3df", faceMid: "#e3a19b", faceBottom: "#a8615d",
+          sideColor: "#753d3a", bevelLight: "#fff3f1", bevelDark: "#4f2523", patternColor: "#fff0ed",
+          pipColor: "#3b1521", pipHighlight: "#a61c46", pipHalo: "rgba(255,245,242,0.42)", accentColor: "#ffffff",
+          motif: null, cost: 700, unlockText: "700 🪙", unlockedByDefault: false
+        },
+        {
+          id: "metal_titanium", name: "Titane Furtif", category: "classic", series: "metal", material: "metal", pattern: "rivets",
+          faceTop: "#6a7b91", faceMid: "#3d4959", faceBottom: "#1d242e",
+          sideColor: "#11161c", bevelLight: "#98adc7", bevelDark: "#0a0d12", patternColor: "#8fa8c7",
+          pipColor: "#75f0ff", pipHighlight: "#ff8c66", pipHalo: "rgba(0,0,0,0.52)", accentColor: "#75f0ff",
+          motif: null, cost: 950, unlockText: "950 🪙", unlockedByDefault: false
+        },
+        {
+          id: "metal_damascus", name: "Acier Damas", category: "classic", series: "metal", material: "metal", pattern: "damascus",
+          faceTop: "#b8c4d4", faceMid: "#5b6678", faceBottom: "#232933",
+          sideColor: "#14181f", bevelLight: "#e3ebf5", bevelDark: "#0c0f14", patternColor: "#1a2029",
+          pipColor: "#fff2bd", pipHighlight: "#7de8ff", pipHalo: "rgba(0,0,0,0.55)", accentColor: "#dce6f2",
+          motif: null, cost: 1600, unlockText: "1 600 🪙", unlockedByDefault: false
+        },
+        // --- ARLEQUIN & MOTIFS (6) ---
+        {
+          id: "harlequin_classic", name: "Arlequin Royal", category: "classic", series: "harlequin", material: "ivory", pattern: "harlequin",
+          faceTop: "#f7e8c8", faceMid: "#c92838", faceBottom: "#193c8a",
+          sideColor: "#14264f", bevelLight: "#f5db84", bevelDark: "#70101b",
+          patA: "#c92434", patB: "#1a46a6", patC: "#f2c144",
+          pipColor: "#fff9e8", pipHighlight: "#ffe169", pipHalo: "rgba(0,0,0,0.62)", accentColor: "#f5db84",
+          motif: null, cost: 550, unlockText: "550 🪙", unlockedByDefault: false
+        },
+        {
+          id: "harlequin_jester", name: "Arlequin Violet", category: "classic", series: "harlequin", material: "ivory", pattern: "harlequin",
+          faceTop: "#edd6ff", faceMid: "#7a2cb8", faceBottom: "#14875a",
+          sideColor: "#391159", bevelLight: "#f5db84", bevelDark: "#0a4730",
+          patA: "#7b26bd", patB: "#119462", patC: "#f5db84",
+          pipColor: "#fff7dc", pipHighlight: "#ff8c9e", pipHalo: "rgba(0,0,0,0.58)", accentColor: "#f5db84",
+          motif: null, cost: 650, unlockText: "650 🪙", unlockedByDefault: false
+        },
+        {
+          id: "harlequin_mono", name: "Damier Noir & Blanc", category: "classic", series: "harlequin", material: "ivory", pattern: "checker",
+          faceTop: "#f5f5f5", faceMid: "#808080", faceBottom: "#1a1a1a",
+          sideColor: "#141414", bevelLight: "#ffffff", bevelDark: "#080808",
+          patA: "#f7f5f0", patB: "#17171a",
+          pipColor: "#e6243b", pipHighlight: "#ff9900", pipHalo: "rgba(255,255,255,0.75)", accentColor: "#d4af37",
+          motif: null, cost: 500, unlockText: "500 🪙", unlockedByDefault: false
+        },
+        {
+          id: "pat_chevron", name: "Chevron Impérial", category: "classic", series: "harlequin", material: "ivory", pattern: "chevron",
+          faceTop: "#ffe99e", faceMid: "#a61c2e", faceBottom: "#5c0c17",
+          sideColor: "#3d070e", bevelLight: "#ffe99e", bevelDark: "#2b0409",
+          patA: "#9e192b", patB: "#e8b948",
+          pipColor: "#fffaf0", pipHighlight: "#5eeeff", pipHalo: "rgba(0,0,0,0.62)", accentColor: "#f5db84",
+          motif: null, cost: 600, unlockText: "600 🪙", unlockedByDefault: false
+        },
+        {
+          id: "pat_stripes", name: "Rayures Nautiques", category: "classic", series: "harlequin", material: "ivory", pattern: "stripes",
+          faceTop: "#f2f6ff", faceMid: "#1b4482", faceBottom: "#0c2247",
+          sideColor: "#0b2247", bevelLight: "#ffffff", bevelDark: "#07152e",
+          patA: "#163f7d", patB: "#f5f7fc",
+          pipColor: "#f24455", pipHighlight: "#d4af37", pipHalo: "rgba(255,255,255,0.78)", accentColor: "#f24455",
+          motif: null, cost: 450, unlockText: "450 🪙", unlockedByDefault: false
+        },
+        {
+          id: "pat_carnival", name: "Mosaïque Festin", category: "classic", series: "harlequin", material: "gem", pattern: "mosaic",
+          faceTop: "#4be8d2", faceMid: "#9c2ec9", faceBottom: "#f05c5c",
+          sideColor: "#36124d", bevelLight: "#ffe680", bevelDark: "#1c0929",
+          patA: "#14a89e", patB: "#f26b4b", patC: "#f5c842", patD: "#6b289c",
+          pipColor: "#ffffff", pipHighlight: "#fff09e", pipHalo: "rgba(0,0,0,0.6)", accentColor: "#fff09e",
+          motif: null, cost: 900, unlockText: "900 🪙", unlockedByDefault: false
+        },
+        // --- BICOLORES (6) ---
+        {
+          id: "bi_crimson_noir", name: "Rouge & Noir", category: "classic", series: "bicolor", material: "ivory", pattern: "bicolor_diag",
+          faceTop: "#ff4757", faceMid: "#7d141d", faceBottom: "#141418",
+          sideColor: "#141418", bevelLight: "#f5db84", bevelDark: "#08080a",
+          patA: "#c91c2e", patB: "#17171c",
+          pipColor: "#f7de8b", pipHighlight: "#ffffff", pipHalo: "rgba(0,0,0,0.58)", accentColor: "#f5db84",
+          motif: null, cost: 350, unlockText: "350 🪙", unlockedByDefault: false
+        },
+        {
+          id: "bi_ice_fire", name: "Glace & Feu", category: "classic", series: "bicolor", material: "gem", pattern: "bicolor_diag",
+          faceTop: "#54d7ff", faceMid: "#ff6b2b", faceBottom: "#b32400",
+          sideColor: "#0e4369", bevelLight: "#fff4b5", bevelDark: "#5e1500",
+          patA: "#1ca3e0", patB: "#eb551a",
+          pipColor: "#ffffff", pipHighlight: "#fff280", pipHalo: "rgba(0,0,0,0.55)", accentColor: "#fff2a8",
+          motif: null, cost: 750, unlockText: "750 🪙", unlockedByDefault: false
+        },
+        {
+          id: "bi_cobalt_gold", name: "Cobalt & Or", category: "classic", series: "bicolor", material: "metal", pattern: "bicolor_vert",
+          faceTop: "#ffe994", faceMid: "#1e52b8", faceBottom: "#0e2963",
+          sideColor: "#0d2452", bevelLight: "#fff2bd", bevelDark: "#6b4b08",
+          patA: "#1b4ab0", patB: "#e3b330",
+          pipColor: "#fffcf0", pipHighlight: "#ff5c72", pipHalo: "rgba(0,0,0,0.58)", accentColor: "#ffffff",
+          motif: null, cost: 600, unlockText: "600 🪙", unlockedByDefault: false
+        },
+        {
+          id: "bi_mint_berry", name: "Menthe & Baie", category: "classic", series: "bicolor", material: "gem", pattern: "bicolor_diag",
+          faceTop: "#5cf2c2", faceMid: "#c92e78", faceBottom: "#66123a",
+          sideColor: "#146b56", bevelLight: "#c4ffec", bevelDark: "#450a26",
+          patA: "#1dc293", patB: "#c42b74",
+          pipColor: "#ffffff", pipHighlight: "#ffe680", pipHalo: "rgba(0,0,0,0.5)", accentColor: "#ffffff",
+          motif: null, cost: 550, unlockText: "550 🪙", unlockedByDefault: false
+        },
+        {
+          id: "bi_sun_night", name: "Jour & Nuit", category: "classic", series: "bicolor", material: "ivory", pattern: "bicolor_horiz",
+          faceTop: "#fff4cf", faceMid: "#6e7394", faceBottom: "#141838",
+          sideColor: "#131736", bevelLight: "#ffffff", bevelDark: "#090b1c",
+          patA: "#f7e3a8", patB: "#18204d",
+          pipColor: "#f28500", pipHighlight: "#5ceeff", pipHalo: "rgba(0,0,0,0.55)", accentColor: "#d4af37",
+          motif: null, cost: 650, unlockText: "650 🪙", unlockedByDefault: false
+        },
+        {
+          id: "bi_jade_ivory", name: "Jade & Ivoire", category: "classic", series: "bicolor", material: "ivory", pattern: "bicolor_vert",
+          faceTop: "#f7f0e1", faceMid: "#1b8a5a", faceBottom: "#0e4f33",
+          sideColor: "#0e4f33", bevelLight: "#ffffff", bevelDark: "#072b1c",
+          patA: "#158255", patB: "#f5ebd6",
+          pipColor: "#c99724", pipHighlight: "#a81f2c", pipHalo: "rgba(0,0,0,0.48)", accentColor: "#d4af37",
+          motif: null, cost: 500, unlockText: "500 🪙", unlockedByDefault: false
+        },
+        // --- PRESTIGE, MATIÈRES & EFFETS (6) ---
+        {
+          id: "fx_marble", name: "Marbre Carrare", category: "classic", series: "prestige", material: "stone", pattern: "marble",
+          faceTop: "#ffffff", faceMid: "#ebe8e1", faceBottom: "#c4bfb4",
+          sideColor: "#9c968a", bevelLight: "#ffffff", bevelDark: "#706b62", patternColor: "#7a756b",
+          pipColor: "#b88a22", pipHighlight: "#2b2824", pipHalo: "rgba(255,255,255,0.55)", accentColor: "#d4af37",
+          motif: null, cost: 850, unlockText: "850 🪙", unlockedByDefault: false
+        },
+        {
+          id: "fx_carbon", name: "Fibre de Carbone", category: "classic", series: "prestige", material: "carbon", pattern: "carbon",
+          faceTop: "#42464f", faceMid: "#22252b", faceBottom: "#101114",
+          sideColor: "#090a0c", bevelLight: "#6f7787", bevelDark: "#050506", patternColor: "#4f5561",
+          pipColor: "#ff4757", pipHighlight: "#f5db84", pipHalo: "rgba(0,0,0,0.65)", accentColor: "#ff4757",
+          motif: null, cost: 1000, unlockText: "1 000 🪙", unlockedByDefault: false
+        },
+        {
+          id: "fx_lava", name: "Magma Volcanique", category: "classic", series: "prestige", material: "stone", pattern: "lava",
+          faceTop: "#4a322c", faceMid: "#241917", faceBottom: "#120c0b",
+          sideColor: "#260f08", bevelLight: "#ff7a2b", bevelDark: "#0a0605", patternColor: "#ff661a",
+          pipColor: "#ffe054", pipHighlight: "#ff4d1a", pipHalo: "rgba(255,80,15,0.55)", accentColor: "#ff9933",
+          motif: null, cost: 1350, unlockText: "1 350 🪙", unlockedByDefault: false
+        },
+        {
+          id: "fx_nebula", name: "Nébuleuse Cosmique", category: "classic", series: "prestige", material: "gem", pattern: "nebula",
+          faceTop: "#6a32a8", faceMid: "#211654", faceBottom: "#0a0824",
+          sideColor: "#070517", bevelLight: "#b88cff", bevelDark: "#04030d", patternColor: "#ff66c4",
+          pipColor: "#a8f7ff", pipHighlight: "#ffe185", pipHalo: "rgba(10,5,30,0.55)", accentColor: "#80efff",
+          motif: null, cost: 1500, unlockText: "1 500 🪙", unlockedByDefault: false
+        },
+        {
+          id: "fx_circuit", name: "Circuit Néon", category: "classic", series: "prestige", material: "carbon", pattern: "circuit",
+          faceTop: "#1f3d33", faceMid: "#0e211b", faceBottom: "#07120e",
+          sideColor: "#040a08", bevelLight: "#4affb5", bevelDark: "#030806", patternColor: "#33e69c",
+          pipColor: "#9effd6", pipHighlight: "#ffe359", pipHalo: "rgba(0,0,0,0.58)", accentColor: "#4affb5",
+          motif: null, cost: 1400, unlockText: "1 400 🪙", unlockedByDefault: false
+        },
+        {
+          id: "fx_prism", name: "Opale Prismatique", category: "classic", series: "prestige", material: "gem", pattern: "prism",
+          faceTop: "#fff5fc", faceMid: "#d9ecff", faceBottom: "#e8d6ff",
+          sideColor: "#9baad1", bevelLight: "#ffffff", bevelDark: "#6a7ca8", patternColor: "#ff9de2",
+          pipColor: "#3a1e61", pipHighlight: "#e62e7e", pipHalo: "rgba(255,255,255,0.7)", accentColor: "#ffffff",
+          motif: null, cost: 2200, unlockText: "2 200 🪙", unlockedByDefault: false
         }
       ];
 
@@ -1734,8 +2017,15 @@
             o.type = "square"; o.frequency.setValueAtTime((920 + Math.random() * 280) * pm, now); f.type = "bandpass"; f.frequency.value = 1850 * pm;
             g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol * 0.65, now + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, now + (giant ? 0.08 : 0.05));
             o.connect(f).connect(g).connect(c.destination); o.start(now); o.stop(now + 0.09);
+          } else if ((mat === "stone" || mat === "carbon") && kind === "dice") {
+            const o = c.createOscillator(), g = c.createGain(); o.type = "triangle";
+            const base = (mat === "stone" ? 610 : 480) * pm;
+            o.frequency.setValueAtTime(base + Math.random() * 110 * pm, now);
+            o.frequency.exponentialRampToValueAtTime(base * 0.44, now + (giant ? 0.05 : 0.032));
+            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol * 0.9, now + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, now + (giant ? 0.06 : 0.04));
+            o.connect(g).connect(c.destination); o.start(now); o.stop(now + 0.065);
           } else {
-            const base = (kind === "wood" ? 160 : 390) * pm;
+            const base = (kind === "wood" ? 160 : (mat === "wood" ? 235 : 390)) * pm;
             const o = c.createOscillator(), g = c.createGain(); o.type = "triangle";
             o.frequency.setValueAtTime(base + Math.random() * 65 * pm, now); o.frequency.exponentialRampToValueAtTime(base * 0.48, now + (giant ? 0.068 : 0.042));
             g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol, now + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, now + (giant ? 0.08 : 0.05));
@@ -1834,6 +2124,202 @@
 
       let lightDir = { x: -0.35, y: -0.45, z: 0.85 };
 
+      function drawFacePattern(c, ds, faceVal) {
+        const p = ds.pattern;
+        if (!p) return;
+        c.save();
+        if (p === "wood") {
+          const pc = ds.patternColor || "#4a2a10";
+          c.strokeStyle = pc; c.lineCap = "round";
+          for (let i = -5; i <= 5; i++) {
+            const y = i * 0.19;
+            const bend = Math.sin(i * 0.9 + faceVal) * 0.13;
+            c.globalAlpha = (i % 2 === 0) ? 0.34 : 0.18;
+            c.lineWidth = (i % 3 === 0) ? 0.075 : 0.04;
+            c.beginPath();
+            c.moveTo(-1.12, y);
+            c.bezierCurveTo(-0.4, y + bend, 0.4, y - bend * 0.85, 1.12, y + bend * 0.25);
+            c.stroke();
+          }
+          if (faceVal % 2 === 1) {
+            c.globalAlpha = 0.24; c.lineWidth = 0.04;
+            const kx = faceVal === 3 ? -0.35 : 0.28, ky = faceVal === 5 ? 0.38 : -0.32;
+            c.beginPath(); c.ellipse(kx, ky, 0.24, 0.09, 0.12, 0, Math.PI * 2); c.stroke();
+            c.beginPath(); c.ellipse(kx, ky, 0.12, 0.045, 0.12, 0, Math.PI * 2); c.stroke();
+          }
+        } else if (p === "brushed") {
+          c.strokeStyle = ds.patternColor || "#556070";
+          for (let i = -12; i <= 12; i++) {
+            c.globalAlpha = (i % 2 === 0) ? 0.12 : 0.06;
+            c.lineWidth = 0.032;
+            const y = i * 0.085;
+            c.beginPath(); c.moveTo(-1.1, y); c.lineTo(1.1, y); c.stroke();
+          }
+          const sh = c.createLinearGradient(-1, -1, 1, 1);
+          sh.addColorStop(0, "rgba(255,255,255,0)");
+          sh.addColorStop(0.45, "rgba(255,255,255,0.28)");
+          sh.addColorStop(0.55, "rgba(255,255,255,0.06)");
+          sh.addColorStop(1, "rgba(255,255,255,0)");
+          c.globalAlpha = 1; c.fillStyle = sh; c.fillRect(-1.1, -1.1, 2.2, 2.2);
+        } else if (p === "hammered") {
+          c.fillStyle = ds.patternColor || "#3d1605";
+          const spots = [[-0.65,-0.55],[-0.08,-0.68],[0.58,-0.48],[-0.42,0.05],[0.18,-0.06],[0.72,0.12],[-0.62,0.58],[0.02,0.55],[0.56,0.62],[-0.2,-0.32],[0.38,0.34]];
+          spots.forEach(([sx, sy], i) => {
+            c.globalAlpha = 0.18 + (i % 3) * 0.06;
+            c.beginPath(); c.ellipse(sx, sy, 0.24, 0.19, i * 0.7, 0, Math.PI * 2); c.fill();
+            c.globalAlpha = 0.16; c.strokeStyle = "#fff1db"; c.lineWidth = 0.024;
+            c.beginPath(); c.arc(sx - 0.04, sy - 0.04, 0.14, Math.PI * 0.9, Math.PI * 1.8); c.stroke();
+          });
+        } else if (p === "rivets") {
+          c.strokeStyle = "rgba(255,255,255,0.22)"; c.lineWidth = 0.04;
+          c.strokeRect(-0.84, -0.84, 1.68, 1.68);
+          [[-0.70,-0.70],[0.70,-0.70],[-0.70,0.70],[0.70,0.70]].forEach(([rx, ry]) => {
+            c.fillStyle = ds.patternColor || "#9ab0c9"; c.globalAlpha = 0.85;
+            c.beginPath(); c.arc(rx, ry, 0.085, 0, Math.PI * 2); c.fill();
+            c.fillStyle = "#0e1217"; c.globalAlpha = 0.65;
+            c.beginPath(); c.arc(rx + 0.02, ry + 0.02, 0.04, 0, Math.PI * 2); c.fill();
+          });
+        } else if (p === "damascus") {
+          c.strokeStyle = ds.patternColor || "#161b24";
+          for (let i = -7; i <= 7; i++) {
+            c.globalAlpha = (i % 2 === 0) ? 0.5 : 0.24;
+            c.lineWidth = (i % 2 === 0) ? 0.07 : 0.035;
+            c.beginPath();
+            for (let x = -1.15; x <= 1.2; x += 0.18) {
+              const y = i * 0.16 + Math.sin(x * 3.1 + i * 0.55) * 0.14 + Math.cos(x * 1.8 - i * 0.3) * 0.06;
+              if (x < -1.1) c.moveTo(x, y); else c.lineTo(x, y);
+            }
+            c.stroke();
+          }
+        } else if (p === "harlequin") {
+          c.fillStyle = ds.patA; c.fillRect(-1.1, -1.1, 2.2, 2.2);
+          c.fillStyle = ds.patB;
+          c.beginPath(); c.moveTo(0,-1.1); c.lineTo(1.1,-1.1); c.lineTo(1.1,0); c.lineTo(0,0); c.closePath(); c.fill();
+          c.beginPath(); c.moveTo(-1.1,0); c.lineTo(0,0); c.lineTo(0,1.1); c.lineTo(-1.1,1.1); c.closePath(); c.fill();
+          c.fillStyle = ds.patC || "#f5db84";
+          c.beginPath(); c.moveTo(0,-0.88); c.lineTo(0.88,0); c.lineTo(0,0.88); c.lineTo(-0.88,0); c.closePath();
+          c.globalAlpha = 0.28; c.fill();
+          c.globalAlpha = 0.85; c.strokeStyle = ds.patC || "#f5db84"; c.lineWidth = 0.055;
+          c.beginPath(); c.moveTo(-1.1,0); c.lineTo(1.1,0); c.moveTo(0,-1.1); c.lineTo(0,1.1); c.stroke();
+          c.beginPath(); c.moveTo(0,-0.92); c.lineTo(0.92,0); c.lineTo(0,0.92); c.lineTo(-0.92,0); c.closePath(); c.stroke();
+        } else if (p === "checker") {
+          const step = 0.54;
+          for (let ix = -2; ix < 2; ix++) {
+            for (let iy = -2; iy < 2; iy++) {
+              c.fillStyle = ((ix + iy) & 1) === 0 ? ds.patA : ds.patB;
+              c.fillRect(ix * step, iy * step, step + 0.01, step + 0.01);
+            }
+          }
+        } else if (p === "chevron") {
+          c.fillStyle = ds.patA; c.fillRect(-1.1, -1.1, 2.2, 2.2);
+          c.strokeStyle = ds.patB; c.lineWidth = 0.22; c.lineJoin = "miter";
+          for (let y = -1.2; y <= 1.6; y += 0.52) {
+            c.beginPath(); c.moveTo(-1.18, y + 0.36); c.lineTo(0, y - 0.12); c.lineTo(1.18, y + 0.36); c.stroke();
+          }
+        } else if (p === "stripes") {
+          c.fillStyle = ds.patA; c.fillRect(-1.1, -1.1, 2.2, 2.2);
+          c.rotate(-Math.PI / 4);
+          c.fillStyle = ds.patB;
+          for (let x = -1.6; x <= 1.6; x += 0.56) {
+            c.fillRect(x, -1.8, 0.27, 3.6);
+          }
+        } else if (p === "mosaic") {
+          const cols = [ds.patA, ds.patB, ds.patC, ds.patD];
+          let idx = 0;
+          const sz = 0.68;
+          for (let gx = -2; gx <= 2; gx++) {
+            for (let gy = -2; gy <= 2; gy++) {
+              c.fillStyle = cols[(idx + Math.abs(gx) + Math.abs(gy) * 2) % 4];
+              c.beginPath();
+              c.moveTo(gx * sz, gy * sz - sz * 0.65);
+              c.lineTo(gx * sz + sz * 0.65, gy * sz);
+              c.lineTo(gx * sz, gy * sz + sz * 0.65);
+              c.lineTo(gx * sz - sz * 0.65, gy * sz);
+              c.closePath(); c.fill();
+              c.strokeStyle = "rgba(255,248,215,0.4)"; c.lineWidth = 0.03; c.stroke();
+              idx++;
+            }
+          }
+        } else if (p === "bicolor_diag") {
+          c.fillStyle = ds.patA; c.fillRect(-1.15, -1.15, 2.3, 2.3);
+          c.fillStyle = ds.patB;
+          c.beginPath(); c.moveTo(-1.15,-1.15); c.lineTo(1.15,1.15); c.lineTo(-1.15,1.15); c.closePath(); c.fill();
+          c.strokeStyle = ds.accentColor || "#f5db84"; c.lineWidth = 0.065;
+          c.beginPath(); c.moveTo(-1.1, -1.1); c.lineTo(1.1, 1.1); c.stroke();
+        } else if (p === "bicolor_vert") {
+          c.fillStyle = ds.patA; c.fillRect(-1.15, -1.15, 1.15, 2.3);
+          c.fillStyle = ds.patB; c.fillRect(0, -1.15, 1.15, 2.3);
+          c.strokeStyle = ds.accentColor || "#f5db84"; c.lineWidth = 0.06;
+          c.beginPath(); c.moveTo(0, -1.12); c.lineTo(0, 1.12); c.stroke();
+        } else if (p === "bicolor_horiz") {
+          c.fillStyle = ds.patA; c.fillRect(-1.15, -1.15, 2.3, 1.15);
+          c.fillStyle = ds.patB; c.fillRect(-1.15, 0, 2.3, 1.15);
+          c.strokeStyle = ds.accentColor || "#f5db84"; c.lineWidth = 0.06;
+          c.beginPath(); c.moveTo(-1.12, 0); c.lineTo(1.12, 0); c.stroke();
+        } else if (p === "marble") {
+          c.strokeStyle = ds.patternColor || "#7a756b"; c.lineCap = "round";
+          c.globalAlpha = 0.34; c.lineWidth = 0.07;
+          c.beginPath(); c.moveTo(-1.05, -0.55); c.bezierCurveTo(-0.35, -0.1, 0.15, -0.62, 1.05, 0.35); c.stroke();
+          c.globalAlpha = 0.22; c.lineWidth = 0.04;
+          c.beginPath(); c.moveTo(-0.9, 0.65); c.bezierCurveTo(-0.2, 0.12, 0.35, 0.78, 1.0, -0.2); c.stroke();
+          c.strokeStyle = "#d4af37"; c.globalAlpha = 0.32; c.lineWidth = 0.025;
+          c.beginPath(); c.moveTo(-0.35, -0.25); c.bezierCurveTo(0.0, 0.05, 0.45, -0.18, 0.95, 0.15); c.stroke();
+        } else if (p === "carbon") {
+          const t = 0.28;
+          for (let gx = -5; gx <= 4; gx++) {
+            for (let gy = -5; gy <= 4; gy++) {
+              const x = gx * t, y = gy * t;
+              c.fillStyle = ((gx + gy) & 1) === 0 ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.45)";
+              c.fillRect(x, y, t - 0.02, t * 0.55);
+              c.fillStyle = ((gx + gy) & 1) === 0 ? "rgba(0,0,0,0.35)" : "rgba(255,255,255,0.08)";
+              c.fillRect(x, y + t * 0.55, t - 0.02, t * 0.45);
+            }
+          }
+        } else if (p === "lava") {
+          const g = c.createRadialGradient(0, 0, 0.1, 0, 0, 1.15);
+          g.addColorStop(0, "rgba(255,140,26,0.35)"); g.addColorStop(1, "rgba(255,60,10,0.08)");
+          c.fillStyle = g; c.fillRect(-1.1, -1.1, 2.2, 2.2);
+          c.strokeStyle = "#ff5e14"; c.lineWidth = 0.095; c.lineCap = "round"; c.globalAlpha = 0.85;
+          c.beginPath(); c.moveTo(-1.0,-0.4); c.lineTo(-0.25,-0.08); c.lineTo(0.28,-0.52); c.lineTo(1.05,-0.22);
+          c.moveTo(-0.25,-0.08); c.lineTo(0.18,0.48); c.lineTo(0.95,0.72);
+          c.moveTo(-0.85,0.75); c.lineTo(-0.18,0.32); c.lineTo(0.18,0.48); c.stroke();
+          c.strokeStyle = "#ffd954"; c.lineWidth = 0.032; c.stroke();
+        } else if (p === "nebula") {
+          const g1 = c.createRadialGradient(-0.35, -0.25, 0.05, -0.35, -0.25, 0.85);
+          g1.addColorStop(0, "rgba(255,102,196,0.55)"); g1.addColorStop(1, "rgba(255,102,196,0)");
+          c.fillStyle = g1; c.fillRect(-1.1, -1.1, 2.2, 2.2);
+          const g2 = c.createRadialGradient(0.45, 0.35, 0.05, 0.45, 0.35, 0.78);
+          g2.addColorStop(0, "rgba(77,232,255,0.5)"); g2.addColorStop(1, "rgba(77,232,255,0)");
+          c.fillStyle = g2; c.fillRect(-1.1, -1.1, 2.2, 2.2);
+          c.fillStyle = "#ffffff";
+          [[-0.72,-0.64,0.045],[0.62,-0.55,0.038],[0.15,-0.28,0.03],[-0.55,0.48,0.04],[0.74,0.58,0.045],[-0.12,0.72,0.03],[0.42,-0.08,0.028]].forEach(([sx,sy,sr]) => {
+            c.globalAlpha = 0.88; c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.fill();
+          });
+        } else if (p === "circuit") {
+          c.strokeStyle = ds.patternColor || "#33e69c"; c.lineWidth = 0.042; c.globalAlpha = 0.58;
+          c.beginPath();
+          c.moveTo(-1.05,-0.55); c.lineTo(-0.48,-0.55); c.lineTo(-0.28,-0.32); c.lineTo(0.45,-0.32);
+          c.moveTo(-0.85,0.55); c.lineTo(-0.2,0.55); c.lineTo(0.05,0.28); c.lineTo(0.65,0.28); c.lineTo(0.85,0.48);
+          c.moveTo(0.28,-0.95); c.lineTo(0.28,-0.62); c.lineTo(0.62,-0.62);
+          c.stroke();
+          c.fillStyle = "#9effd6"; c.globalAlpha = 0.82;
+          [[0.45,-0.32],[0.85,0.48],[0.62,-0.62],[-0.48,-0.55]].forEach(([cx,cy]) => {
+            c.beginPath(); c.arc(cx, cy, 0.065, 0, Math.PI * 2); c.fill();
+          });
+        } else if (p === "prism") {
+          const g = c.createLinearGradient(-1.0, -1.0, 1.0, 1.0);
+          g.addColorStop(0, "rgba(255,140,210,0.48)");
+          g.addColorStop(0.25, "rgba(255,220,130,0.42)");
+          g.addColorStop(0.5, "rgba(130,255,215,0.44)");
+          g.addColorStop(0.75, "rgba(130,190,255,0.46)");
+          g.addColorStop(1, "rgba(205,150,255,0.5)");
+          c.fillStyle = g; c.fillRect(-1.1, -1.1, 2.2, 2.2);
+          c.rotate(-0.55); c.fillStyle = "rgba(255,255,255,0.34)";
+          c.fillRect(-0.18, -1.5, 0.28, 3.0);
+        }
+        c.restore();
+      }
+
       function drawFaceMotif(c, motif, accent) {
         if (!motif) return;
         c.save(); c.strokeStyle = accent; c.fillStyle = accent; c.lineWidth = 0.055;
@@ -1891,7 +2377,7 @@
 
       function drawDie3D(c, x, y, size, q, zHeight, style, opts = {}) {
         const ds = style || DICE_CATALOG[0];
-        const { held = false, highlighted = false } = opts;
+        const { held = false, highlighted = false, silhouette = false } = opts;
         const r = size * 0.48, perspScale = 1 + zHeight * 0.0044;
         const sx = x, sy = y - zHeight * 0.72;
 
@@ -1942,11 +2428,12 @@
         }
 
         const baseStroke = Math.max(2, size * 0.08);
+        const bodyBase = silhouette ? "#060607" : ds.sideColor;
         for (let i = 0; i < visible.length; i++) {
           traceRoundedQuad(c, visible[i].pts, 0.24);
-          c.fillStyle = ds.sideColor;
+          c.fillStyle = bodyBase;
           c.fill();
-          c.strokeStyle = ds.sideColor;
+          c.strokeStyle = bodyBase;
           c.lineWidth = baseStroke;
           c.lineJoin = "round";
           c.stroke();
@@ -1955,7 +2442,16 @@
         for (let i = 0; i < visible.length; i++) {
           const { f, n, u, v, pts } = visible[i];
           const grad = c.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
-          if (n.z > 0.65) {
+          if (silhouette) {
+            if (n.z > 0.65) {
+              grad.addColorStop(0, "#19191d");
+              grad.addColorStop(0.55, "#0d0d10");
+              grad.addColorStop(1, "#050507");
+            } else {
+              grad.addColorStop(0, "#0b0b0d");
+              grad.addColorStop(1, "#040405");
+            }
+          } else if (n.z > 0.65) {
             grad.addColorStop(0, ds.faceTop);
             grad.addColorStop(0.55, ds.faceMid);
             grad.addColorStop(1, ds.faceBottom);
@@ -1968,12 +2464,25 @@
           c.fillStyle = grad;
           c.fill();
 
-          c.strokeStyle = n.z > 0.5 ? ds.bevelLight : ds.bevelDark;
+          if (!silhouette && ds.pattern) {
+            c.save();
+            traceRoundedQuad(c, pts, 0.26);
+            c.clip();
+            const scP = r * perspScale;
+            c.transform(u.x * scP, u.y * scP, v.x * scP, v.y * scP, sx + n.x * scP, sy + n.y * scP);
+            drawFacePattern(c, ds, f.val);
+            c.restore();
+          }
+
+          traceRoundedQuad(c, pts, 0.26);
+          c.strokeStyle = silhouette
+            ? (n.z > 0.5 ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.06)")
+            : (n.z > 0.5 ? ds.bevelLight : ds.bevelDark);
           c.lineWidth = Math.max(1.2, size * 0.032);
           c.lineJoin = "round";
           c.stroke();
 
-          if (n.z > 0.65) {
+          if (!silhouette && n.z > 0.65) {
             const cx = (pts[0].x + pts[2].x) * 0.5;
             const cy = (pts[0].y + pts[2].y) * 0.5;
             const innerPts = pts.map((p) => ({ x: cx + (p.x - cx) * 0.88, y: cy + (p.y - cy) * 0.88 }));
@@ -1984,7 +2493,7 @@
           }
 
           const hl = Math.hypot(lx, ly, lz + 1) || 1;
-          const specBase = ds.material === "metal" ? 0.42 : ds.material === "gem" ? 0.36 : 0.22;
+          const specBase = silhouette ? 0.06 : (ds.material === "metal" ? 0.42 : ds.material === "gem" ? 0.36 : 0.22);
           const spec = Math.pow(Math.max(0, (n.x*lx + n.y*ly + n.z*(lz+1)) / hl), 12) * specBase;
           if (spec > 0.04) {
             traceRoundedQuad(c, pts, 0.26);
@@ -1996,21 +2505,39 @@
           const sc = r * perspScale;
           c.transform(u.x * sc, u.y * sc, v.x * sc, v.y * sc, sx + n.x * sc, sy + n.y * sc);
 
-          if (ds.motif) drawFaceMotif(c, ds.motif, ds.accentColor);
-
-          if (state.faceMode === "cards") {
-            c.fillStyle = f.val >= 5 ? ds.pipHighlight : ds.pipColor;
-            c.textAlign = "center"; c.textBaseline = "middle";
-            c.font = "800 0.9px Georgia, serif"; c.fillText(CARD_LABELS[f.val], 0, -0.08);
-            c.font = "700 0.45px sans-serif"; c.fillText(CARD_SUITS[f.val], 0, 0.52);
+          if (silhouette) {
+            if (n.z > 0.55) {
+              c.fillStyle = "rgba(235,224,200,0.34)";
+              c.textAlign = "center"; c.textBaseline = "middle";
+              c.font = "800 0.92px Georgia, serif";
+              c.fillText("?", 0, 0.04);
+            }
           } else {
-            (PIP_MAP[f.val] || PIP_MAP[1]).forEach(([px, py]) => {
-              c.beginPath(); c.arc(px + 0.025, py + 0.025, 0.185, 0, Math.PI * 2);
-              c.fillStyle = "rgba(0,0,0,0.28)"; c.fill();
-              c.beginPath(); c.arc(px, py, 0.175, 0, Math.PI * 2);
-              c.fillStyle = f.val === 1 ? ds.pipHighlight : ds.pipColor;
-              c.fill();
-            });
+            if (ds.motif) drawFaceMotif(c, ds.motif, ds.accentColor);
+
+            if (state.faceMode === "cards") {
+              c.textAlign = "center"; c.textBaseline = "middle";
+              if (ds.pipHalo) {
+                c.strokeStyle = ds.pipHalo; c.lineWidth = 0.14; c.lineJoin = "round";
+                c.font = "800 0.9px Georgia, serif"; c.strokeText(CARD_LABELS[f.val], 0, -0.08);
+              }
+              c.fillStyle = f.val >= 5 ? ds.pipHighlight : ds.pipColor;
+              c.font = "800 0.9px Georgia, serif"; c.fillText(CARD_LABELS[f.val], 0, -0.08);
+              c.font = "700 0.45px sans-serif"; c.fillText(CARD_SUITS[f.val], 0, 0.52);
+            } else {
+              (PIP_MAP[f.val] || PIP_MAP[1]).forEach(([px, py]) => {
+                if (ds.pipHalo) {
+                  c.beginPath(); c.arc(px, py, 0.215, 0, Math.PI * 2);
+                  c.fillStyle = ds.pipHalo; c.fill();
+                } else {
+                  c.beginPath(); c.arc(px + 0.025, py + 0.025, 0.185, 0, Math.PI * 2);
+                  c.fillStyle = "rgba(0,0,0,0.28)"; c.fill();
+                }
+                c.beginPath(); c.arc(px, py, 0.175, 0, Math.PI * 2);
+                c.fillStyle = f.val === 1 ? ds.pipHighlight : ds.pipColor;
+                c.fill();
+              });
+            }
           }
           c.restore();
         }
@@ -2475,7 +3002,9 @@
         if (document.getElementById("mapModal").classList.contains("open")) {
           const cv = document.getElementById("wdDieCanvas"), c = cv.getContext("2d");
           c.clearRect(0,0,112,112);
-          drawDie3D(c, 56, 56, 54, qMul(qFromAxisAngle(0,1,0,previewAngle), qFromAxisAngle(1,0,0,0.5)), 0, getWorld(storySelectedWorld).exclusiveDice, {});
+          const wSel = getWorld(storySelectedWorld);
+          const exLocked = !state.unlockedDiceIds.includes(wSel.exclusiveDice.id);
+          drawDie3D(c, 56, 56, 54, qMul(qFromAxisAngle(0,1,0,previewAngle), qFromAxisAngle(1,0,0,0.5)), 0, wSel.exclusiveDice, { silhouette: exLocked });
         }
         if (document.getElementById("unlockModal").classList.contains("open") && window._unlockDie) {
           const cv = document.getElementById("unlockDieCanvas"), c = cv.getContext("2d");
@@ -2528,13 +3057,12 @@
         combosList: document.getElementById("combosList"),
         soundBtn: document.getElementById("soundBtn"),
         soundIconSvg: document.getElementById("soundIconSvg"),
-        dicePopover: document.getElementById("dicePopover"),
-        dicePopoverBtn: document.getElementById("dicePopoverBtn"),
-        storyDicePopoverBtn: document.getElementById("storyDicePopoverBtn"),
-        swatchTriggerDot: document.getElementById("swatchTriggerDot"),
-        storySwatchDot: document.getElementById("storySwatchDot"),
-        activeDiceLbl: document.getElementById("activeDiceLbl"),
-        quickSwatches: document.getElementById("quickSwatches"),
+        myDiceBtn: document.getElementById("myDiceBtn"),
+        storyMyDiceBtn: document.getElementById("storyMyDiceBtn"),
+        libCounter: document.getElementById("libCounter"),
+        libFilters: document.getElementById("libFilters"),
+        libStoryBanner: document.getElementById("libStoryBanner"),
+        libStoryTxt: document.getElementById("libStoryTxt"),
         betPopover: document.getElementById("betPopover"),
         betTriggerBtn: document.getElementById("betTriggerBtn"),
         resultBar: document.getElementById("resultBar"),
@@ -2554,26 +3082,19 @@
       const openModal = (id) => { closePopovers(); document.getElementById(id).classList.add("open"); };
       const closeModal = (id) => document.getElementById(id).classList.remove("open");
 
+      let libTab = "all";
+      let libFilter = "all";
+
       function closePopovers() {
-        ui.dicePopover.classList.remove("open");
-        ui.dicePopoverBtn.classList.remove("open");
-        ui.dicePopoverBtn.setAttribute("aria-expanded", "false");
-        ui.storyDicePopoverBtn.classList.remove("open");
         ui.betPopover.classList.remove("open");
         ui.betTriggerBtn.setAttribute("aria-expanded", "false");
       }
 
-      function toggleDicePopover() {
-        const opening = !ui.dicePopover.classList.contains("open");
+      function openDiceLibrary(tab = "all") {
         closePopovers();
-        if (opening) {
-          if (state.showCombosHelp) { state.showCombosHelp = false; persist(); syncSettings(); }
-          ui.dicePopover.classList.add("open");
-          ui.dicePopoverBtn.classList.add("open");
-          ui.dicePopoverBtn.setAttribute("aria-expanded", "true");
-          ui.storyDicePopoverBtn.classList.add("open");
-          renderQuickSwatches();
-        }
+        setColTab(tab);
+        renderCollection();
+        openModal("collectionModal");
       }
 
       function toggleBetPopover() {
@@ -2597,20 +3118,12 @@
       }
 
       function renderQuickSwatches() {
-        const cur = getActiveDiceStyle();
-        const grad = `linear-gradient(135deg, ${cur.faceTop}, ${cur.faceMid} 60%, ${cur.faceBottom})`;
-        ui.swatchTriggerDot.style.background = grad;
-        ui.storySwatchDot.style.background = grad;
-        ui.activeDiceLbl.textContent = cur.name;
-        const unlockedList = ALL_DICE.filter((d) => state.unlockedDiceIds.includes(d.id));
-        ui.quickSwatches.innerHTML = unlockedList.map((d) => `
-          <button class="swatch-dot ${cur.id === d.id ? "active" : ""}" data-sw="${d.id}" title="${d.name}" type="button"
-            style="background:linear-gradient(135deg, ${d.faceTop}, ${d.faceMid} 60%, ${d.faceBottom});"></button>
-        `).join("");
-        ui.quickSwatches.querySelectorAll("[data-sw]").forEach((b) => {
-          b.onclick = () => selectDiceInstant(b.dataset.sw);
-        });
-        ui.storyDiceModeBtn.style.display = mode === "story" ? "inline-flex" : "none";
+        const isStory = mode === "story";
+        ui.libStoryBanner.classList.toggle("open", isStory);
+        if (isStory) {
+          const w = getWorld(storyWorldId);
+          ui.libStoryTxt.textContent = `Monde actif : ${w.icon} ${w.name}`;
+        }
         ui.storyDiceModeBtn.classList.toggle("active", state.useWorldDiceInStory);
         ui.storyDiceModeBtn.textContent = state.useWorldDiceInStory ? "Dés du monde ✓" : "Dés du monde";
       }
@@ -3402,7 +3915,7 @@
         document.getElementById("wdName").textContent = `${w.icon} ${w.name}`;
         document.getElementById("wdSub").textContent = `${w.sub} · Boss : ${w.boss}`;
         const unlocked = state.unlockedDiceIds.includes(w.exclusiveDice.id);
-        document.getElementById("wdDieName").textContent = w.exclusiveDice.name;
+        document.getElementById("wdDieName").textContent = unlocked ? w.exclusiveDice.name : "Dé mystère";
         document.getElementById("wdDieState").textContent = unlocked ? "✓ Débloqué" : `🔒 ${getWorldDoneCount(w.id)}/10`;
 
         const eq = document.getElementById("wdEquipBtn");
@@ -3437,7 +3950,8 @@
         q: qMul(qFromAxisAngle(0, 1, 0, 0.55), qFromAxisAngle(1, 0, 0, 0.42)),
         targetQ: null, autoSpin: true, dragging: false, lastX: 0, lastY: 0, activeFace: 5
       };
-      const inspMatLabels = { ivory: "Ivoire", gem: "Gemme", metal: "Métal", wood: "Bois" };
+      const inspMatLabels = { ivory: "Ivoire", gem: "Gemme", metal: "Métal", wood: "Bois", stone: "Pierre", carbon: "Carbone" };
+      const inspSeriesLabels = { wood: "Bois", metal: "Métal", harlequin: "Arlequin", bicolor: "Bicolore", prestige: "Prestige" };
 
       function openDiceInspector(list, startIdx = 0, opts = {}) {
         insp.list = list && list.length ? list : ALL_DICE;
@@ -3452,7 +3966,8 @@
       function renderInspectorUI() {
         const ds = insp.list[insp.idx];
         if (!ds) return;
-        document.getElementById("inspTitle").textContent = ds.name;
+        const _inspUnlockedTitle = ds.category === "world" || state.unlockedDiceIds.includes(ds.id);
+        document.getElementById("inspTitle").textContent = (!_inspUnlockedTitle && ds.category === "exclusive") ? "Dé mystère" : ds.name;
         const navShow = insp.list.length > 1;
         document.getElementById("inspPrevBtn").style.visibility = navShow ? "visible" : "hidden";
         document.getElementById("inspNextBtn").style.visibility = navShow ? "visible" : "hidden";
@@ -3463,7 +3978,7 @@
           tabsEl.style.display = "flex";
           tabsEl.innerHTML = `
             <button class="subtab ${ds.id === wp.worldDice.id ? "active" : ""}" id="inspTabWorld" type="button">Dé du monde (${wp.worldDice.name})</button>
-            <button class="subtab ${ds.id === wp.exclusiveDice.id ? "active" : ""}" id="inspTabEx" type="button">Exclusif 10/10 (${wp.exclusiveDice.name})</button>
+            <button class="subtab ${ds.id === wp.exclusiveDice.id ? "active" : ""}" id="inspTabEx" type="button">Exclusif 10/10 (${state.unlockedDiceIds.includes(wp.exclusiveDice.id) ? wp.exclusiveDice.name : "???"})</button>
           `;
           document.getElementById("inspTabWorld").onclick = () => { insp.list = [wp.worldDice, wp.exclusiveDice]; insp.idx = 0; renderInspectorUI(); };
           document.getElementById("inspTabEx").onclick = () => { insp.list = [wp.worldDice, wp.exclusiveDice]; insp.idx = 1; renderInspectorUI(); };
@@ -3490,7 +4005,7 @@
         const equipped = isWorldBase
           ? (mode === "story" && state.useWorldDiceInStory && storyWorldId === insp.worldPair?.id)
           : (state.selectedDiceId === ds.id && !(mode === "story" && state.useWorldDiceInStory));
-        const catLbl = isEx ? "Exclusif Histoire" : (isWorldBase ? "Dé du thème" : "Classique");
+        const catLbl = isEx ? "Exclusif Histoire" : (isWorldBase ? "Dé du thème" : (inspSeriesLabels[ds.series] || "Classique"));
         const w = ds.worldId ? getWorld(ds.worldId) : insp.worldPair;
 
         let stateChip = "";
@@ -3531,6 +4046,8 @@
           act.onclick = () => {
             if (state.chips >= ds.cost) {
               state.chips -= ds.cost; state.unlockedDiceIds.push(ds.id);
+              audio.fanfare("good");
+              insp.autoSpin = true; insp.targetQ = null;
               selectDiceInstant(ds.id); renderInspectorUI();
               if (document.getElementById("collectionModal").classList.contains("open")) renderCollection();
             }
@@ -3554,40 +4071,106 @@
         }
         const cv = document.getElementById("previewDieCanvas"), c = cv.getContext("2d");
         c.clearRect(0, 0, 520, 520);
-        drawDie3D(c, 260, 264, 244, insp.q, 0, ds, {});
+        const isLockedInsp = ds.category !== "world" && !state.unlockedDiceIds.includes(ds.id);
+        drawDie3D(c, 260, 264, 244, insp.q, 0, ds, { silhouette: isLockedInsp });
       };
 
-      function renderCollection() {
-        const cg = document.getElementById("diceGridClassic"); cg.innerHTML = "";
-        const zoomSvg = `<span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span>`;
-        DICE_CATALOG.forEach((ds, idx) => {
-          const unlocked = state.unlockedDiceIds.includes(ds.id), equipped = state.selectedDiceId === ds.id && !state.useWorldDiceInStory;
-          const card = document.createElement("div"); card.className = `dice-card ${unlocked?"unlocked":""} ${equipped?"equipped":""}`;
-          card.innerHTML = `<div class="dice-card-top"><div class="dice-thumb-wrap" title="Voir en grand"><canvas width="88" height="88" style="width:44px;height:44px;display:block;"></canvas>${zoomSvg}</div><div><strong style="font-size:0.84rem;">${ds.name}</strong><div>${equipped?'<span class="eq-badge">Équipé</span>':`<span style="font-size:0.64rem;color:var(--muted);">${unlocked?"Cliquer pour équiper":ds.unlockText}</span>`}</div></div></div>${!unlocked?`<button class="buy-btn" type="button" ${state.chips<ds.cost?"disabled":""}>Débloquer (${ds.cost} 🪙)</button>`:""}`;
-          drawDie3D(card.querySelector("canvas").getContext("2d"), 44, 44, 38, targetQuatForValue(5, -0.25), 0, ds, {});
-          card.querySelector(".dice-thumb-wrap").onclick = (e) => { e.stopPropagation(); openDiceInspector(DICE_CATALOG, idx); };
-          if (unlocked) card.onclick = () => { selectDiceInstant(ds.id); renderCollection(); };
-          else {
-            card.onclick = () => openDiceInspector(DICE_CATALOG, idx);
-            card.querySelector(".buy-btn").onclick = (e) => {
-              e.stopPropagation();
-              if (state.chips >= ds.cost) { state.chips -= ds.cost; state.unlockedDiceIds.push(ds.id); selectDiceInstant(ds.id); renderCollection(); }
-            };
-          }
-          cg.appendChild(card);
-        });
+      const THUMB_QUAT = qNorm(qMul(qFromAxisAngle(0, 1, 0, -0.34), qMul(qFromAxisAngle(1, 0, 0, 0.30), targetQuatForValue(5, 0))));
 
-        const eg = document.getElementById("diceGridExclusive"); eg.innerHTML = "";
-        ALL_EXCLUSIVE_DICE.forEach((ds, idx) => {
-          const w = getWorld(ds.worldId), unlocked = state.unlockedDiceIds.includes(ds.id), equipped = state.selectedDiceId === ds.id;
-          const card = document.createElement("div"); card.className = `dice-card ${unlocked?"unlocked":""} ${equipped?"equipped":""}`;
-          card.innerHTML = `<div class="dice-card-top"><div class="dice-thumb-wrap" title="Voir en grand"><canvas width="88" height="88" style="width:44px;height:44px;display:block;"></canvas>${zoomSvg}</div><div><strong style="font-size:0.84rem;">${ds.name}</strong><div>${equipped?'<span class="eq-badge">Équipé</span>':`<span style="font-size:0.64rem;color:var(--muted);">${w.icon} ${w.name} · ${unlocked?"Débloqué":`${getWorldDoneCount(w.id)}/10`}</span>`}</div></div></div>`;
-          drawDie3D(card.querySelector("canvas").getContext("2d"), 44, 44, 38, targetQuatForValue(5, -0.25), 0, ds, {});
-          card.querySelector(".dice-thumb-wrap").onclick = (e) => { e.stopPropagation(); openDiceInspector(ALL_EXCLUSIVE_DICE, idx, { worldPair: w }); };
-          if (unlocked) card.onclick = () => { selectDiceInstant(ds.id); renderCollection(); };
-          else card.onclick = () => openDiceInspector(ALL_EXCLUSIVE_DICE, idx, { worldPair: w });
-          eg.appendChild(card);
-        });
+      function getFilteredLibraryDice() {
+        let base;
+        if (libTab === "classic") base = DICE_CATALOG.slice();
+        else if (libTab === "exclusive") base = ALL_EXCLUSIVE_DICE.slice();
+        else base = ALL_DICE.slice();
+
+        if (libFilter === "unlocked") return base.filter((d) => state.unlockedDiceIds.includes(d.id));
+        if (libFilter === "classic") return base.filter((d) => d.category === "classic" && !d.series);
+        if (["wood", "metal", "harlequin", "bicolor", "prestige"].includes(libFilter)) {
+          return base.filter((d) => d.series === libFilter);
+        }
+        return base;
+      }
+
+      function renderCollection() {
+        const unlockedTotal = ALL_DICE.filter((d) => state.unlockedDiceIds.includes(d.id)).length;
+        ui.libCounter.textContent = `${unlockedTotal} / ${ALL_DICE.length}`;
+        renderQuickSwatches();
+
+        // Sync tab labels dynamically
+        const setTabLbl = (tab, txt) => {
+          const el = document.querySelector(`[data-coltab="${tab}"]`);
+          if (el) el.textContent = txt;
+        };
+        setTabLbl("all", `Tous (${ALL_DICE.length})`);
+        setTabLbl("classic", `Collection (${DICE_CATALOG.length})`);
+        setTabLbl("exclusive", `Histoire (${ALL_EXCLUSIVE_DICE.length})`);
+        setTabLbl("felts", `Tapis (${ALL_FELTS.length})`);
+
+        if (libTab !== "felts") {
+          const grid = document.getElementById("diceGridLib");
+          grid.innerHTML = "";
+          const list = getFilteredLibraryDice();
+          const zoomSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>`;
+
+          if (!list.length) {
+            grid.innerHTML = `<div class="dice-lib-empty">Aucun dé ne correspond à ce filtre.</div>`;
+          } else {
+            list.forEach((ds, idx) => {
+              const unlocked = state.unlockedDiceIds.includes(ds.id);
+              const equipped = unlocked && state.selectedDiceId === ds.id && !(mode === "story" && state.useWorldDiceInStory);
+              const isEx = ds.category === "exclusive";
+              const w = isEx && ds.worldId ? getWorld(ds.worldId) : null;
+
+              const tile = document.createElement("div");
+              tile.className = `dice-tile ${unlocked ? "unlocked" : "locked"} ${equipped ? "equipped" : ""}`;
+              const displayName = (!unlocked && isEx) ? "???" : ds.name;
+
+              let statusHtml = "";
+              if (equipped) {
+                statusHtml = `<span class="eq-badge">Équipé</span>`;
+              } else if (unlocked) {
+                const sub = isEx && w ? `${w.icon} ${w.name}` : (inspSeriesLabels[ds.series] || inspMatLabels[ds.material] || "Débloqué");
+                statusHtml = `<span class="dice-tile-status">${sub}</span>`;
+              } else if (isEx && w) {
+                statusHtml = `<span class="price-pill secret">🔒 ${getWorldDoneCount(w.id)}/10 · ${w.name}</span>`;
+              } else {
+                statusHtml = `<span class="price-pill">${ds.unlockText || (ds.cost + " 🪙")}</span>`;
+              }
+
+              tile.innerHTML = `
+                ${unlocked ? `<button class="tile-zoom-btn" type="button" title="Aperçu 3D en grand" aria-label="Aperçu 3D">${zoomSvg}</button>` : ""}
+                <div class="dice-tile-stage">
+                  <canvas class="dice-tile-cv" width="128" height="128"></canvas>
+                </div>
+                <div class="dice-tile-name">${displayName}</div>
+                ${statusHtml}
+              `;
+
+              const cv = tile.querySelector("canvas");
+              drawDie3D(cv.getContext("2d"), 64, 64, 66, THUMB_QUAT, 0, ds, { silhouette: !unlocked });
+
+              if (unlocked) {
+                const zb = tile.querySelector(".tile-zoom-btn");
+                if (zb) {
+                  zb.onclick = (e) => {
+                    e.stopPropagation();
+                    openDiceInspector(list, idx, w ? { worldPair: w } : {});
+                  };
+                }
+                tile.onclick = () => {
+                  selectDiceInstant(ds.id);
+                  renderCollection();
+                };
+              } else {
+                tile.onclick = () => {
+                  openDiceInspector(list, idx, w ? { worldPair: w } : {});
+                };
+              }
+
+              grid.appendChild(tile);
+            });
+          }
+        }
 
         document.getElementById("feltGrid").innerHTML = ALL_FELTS.map((f) => {
           const unlocked = !f.worldId || getWorldDoneCount(f.worldId) >= 1;
@@ -3602,10 +4185,14 @@
       }
 
       function setColTab(t) {
+        libTab = t;
         document.querySelectorAll("[data-coltab]").forEach((x) => x.classList.toggle("active", x.dataset.coltab === t));
-        document.getElementById("colClassicPane").style.display = t === "classic" ? "block" : "none";
-        document.getElementById("colExclusivePane").style.display = t === "exclusive" ? "block" : "none";
-        document.getElementById("colFeltsPane").style.display = t === "felts" ? "block" : "none";
+        const isFelts = t === "felts";
+        document.getElementById("colDicePane").style.display = isFelts ? "none" : "block";
+        document.getElementById("colFeltsPane").style.display = isFelts ? "block" : "none";
+        ui.libFilters.style.display = (isFelts || t === "exclusive") ? "none" : "flex";
+        document.getElementById("libScrollBody").scrollTop = 0;
+        renderCollection();
       }
 
       function renderStats() {
@@ -3667,7 +4254,7 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v6';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v7';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
         document.getElementById("pwaStatus").textContent = "sw.js téléchargé !";
       };
@@ -3706,7 +4293,7 @@
       });
 
       document.addEventListener("click", (e) => {
-        if (!e.target.closest("#dicePopover, #dicePopoverBtn, #storyDicePopoverBtn, #betPopover, #betTriggerBtn")) {
+        if (!e.target.closest("#betPopover, #betTriggerBtn")) {
           closePopovers();
         }
       });
@@ -3715,7 +4302,7 @@
         if (e.key === "Escape") {
           const openModals = document.querySelectorAll(".modal-backdrop.open");
           if (openModals.length) { openModals.forEach((m) => closeModal(m.id)); return; }
-          if (ui.dicePopover.classList.contains("open") || ui.betPopover.classList.contains("open")) { closePopovers(); return; }
+          if (ui.betPopover.classList.contains("open")) { closePopovers(); return; }
           if (state.showCombosHelp) { state.showCombosHelp = false; persist(); syncSettings(); updateUI(); }
           return;
         }
@@ -3736,9 +4323,16 @@
       });
       document.querySelectorAll("[data-coltab]").forEach((b) => b.onclick = () => setColTab(b.dataset.coltab));
 
-      ui.dicePopoverBtn.onclick = (e) => { e.stopPropagation(); toggleDicePopover(); };
-      ui.storyDicePopoverBtn.onclick = (e) => { e.stopPropagation(); toggleDicePopover(); };
-      document.getElementById("dicePopoverClose").onclick = () => closePopovers();
+      ui.myDiceBtn.onclick = () => openDiceLibrary("all");
+      ui.storyMyDiceBtn.onclick = () => openDiceLibrary("all");
+      document.querySelectorAll("[data-df]").forEach((b) => {
+        b.onclick = () => {
+          libFilter = b.dataset.df;
+          document.querySelectorAll("[data-df]").forEach((x) => x.classList.toggle("active", x === b));
+          document.getElementById("libScrollBody").scrollTop = 0;
+          renderCollection();
+        };
+      });
       ui.betTriggerBtn.onclick = (e) => { e.stopPropagation(); toggleBetPopover(); };
 
       document.getElementById("openMapBtn").onclick = () => openWorldMap(storyWorldId);
@@ -3758,12 +4352,6 @@
       document.getElementById("mapViewToggleBtn").onclick = () => {
         storyMapViewMode = storyMapViewMode === "carousel" ? "grid" : "carousel";
         renderWorldMap();
-      };
-      document.getElementById("dpZoomBtn").onclick = () => {
-        const cur = getActiveDiceStyle();
-        const wp = cur.worldId ? getWorld(cur.worldId) : (mode === "story" ? getWorld(storyWorldId) : null);
-        closePopovers();
-        openDiceInspector(ALL_DICE, Math.max(0, ALL_DICE.findIndex((x) => x.id === cur.id)), wp && cur.worldId ? { worldPair: wp } : {});
       };
       ui.giantToggleBtn.onclick = () => {
         if (mode === "giant") return;
@@ -3810,9 +4398,9 @@
         document.getElementById("inspSpinBtn").textContent = insp.autoSpin ? "Pause" : "Tourner";
       };
       document.getElementById("endMapBtn").onclick = () => { closeModal("endModal"); openWorldMap(storyWorldId); };
-      ui.storyDiceModeBtn.onclick = () => { state.useWorldDiceInStory = !state.useWorldDiceInStory; persist(); updateUI(); render(); };
+      ui.storyDiceModeBtn.onclick = () => { state.useWorldDiceInStory = !state.useWorldDiceInStory; persist(); updateUI(); renderCollection(); render(); };
       document.getElementById("unlockEquipBtn").onclick = () => { if (window._unlockDie) selectDiceInstant(window._unlockDie.id); closeModal("unlockModal"); };
-      document.getElementById("unlockColBtn").onclick = () => { closeModal("unlockModal"); renderCollection(); setColTab("exclusive"); openModal("collectionModal"); };
+      document.getElementById("unlockColBtn").onclick = () => { closeModal("unlockModal"); openDiceLibrary("exclusive"); };
 
       ui.rollBtn.onclick = () => rollDice();
       ui.validateBtn.onclick = () => onValidateOrNext();
@@ -3826,11 +4414,10 @@
       };
       ui.autoSortToggle.onclick = () => { state.autoSort = !state.autoSort; persist(); updateUI(); };
 
-      document.getElementById("collectionBtn").onclick = () => { renderCollection(); setColTab("classic"); openModal("collectionModal"); };
-      document.getElementById("feltsBtn").onclick = () => { renderCollection(); setColTab("felts"); openModal("collectionModal"); };
+
       document.getElementById("statsBtn").onclick = () => { renderStats(); openModal("statsModal"); };
       document.getElementById("settingsBtn").onclick = () => { syncSettings(); openModal("settingsModal"); };
-      document.getElementById("menuColBtn").onclick = () => { closeModal("settingsModal"); renderCollection(); setColTab("classic"); openModal("collectionModal"); };
+      document.getElementById("menuColBtn").onclick = () => { closeModal("settingsModal"); openDiceLibrary("all"); };
       document.getElementById("menuStatsBtn").onclick = () => { closeModal("settingsModal"); renderStats(); openModal("statsModal"); };
 
       const dqCtx = document.getElementById("dqCanvas").getContext("2d");
