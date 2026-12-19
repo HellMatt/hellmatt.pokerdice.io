@@ -1111,6 +1111,7 @@
         </div>
         <div class="lib-filters" id="libFilters">
           <button class="lib-filter-pill active" data-df="all" type="button">Tout</button>
+          <button class="lib-filter-pill" data-df="fancy" type="button">✨ Fantaisie</button>
           <button class="lib-filter-pill" data-df="unlocked" type="button">Débloqués</button>
           <button class="lib-filter-pill" data-df="xmas" type="button">❄ Noël</button>
           <button class="lib-filter-pill" data-df="wood" type="button">Bois</button>
@@ -1144,7 +1145,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v18</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v19</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -1848,7 +1849,18 @@
           sideColor: "#42040c", bevelLight: "#fff6eb", bevelDark: "#d4a238", patternColor: "#ffe066",
           pipColor: "#fffaf0", pipHighlight: "#ffe066", pipHalo: "rgba(65,5,12,0.58)", borderColor: "#f5d470", accentColor: "#ffe066",
           motif: "xmas_santa", cost: 0, unlockText: "Spécial Noël", unlockedByDefault: true
-        }
+        },
+        { id: "fancy_football", name: "Dés Football", category: "classic", series: "fancy", material: "ivory", pattern: "fancy_football", faceTop: "#f8fafc", faceMid: "#e2e8f0", faceBottom: "#cbd5e1", sideColor: "#1e293b", bevelLight: "#ffffff", bevelDark: "#0f172a", pipColor: "#38bdf8", pipHighlight: "#0f172a", borderColor: "#0f172a", accentColor: "#0f172a", motif: null, cost: 300, unlockText: "300 🪙", unlockedByDefault: false },
+        { id: "fancy_mahjong", name: "Dés Mahjong", category: "classic", series: "fancy", material: "ivory", pattern: "fancy_mahjong", faceTop: "#fffdf5", faceMid: "#f2e7cf", faceBottom: "#d6c39c", sideColor: "#1b5e34", bevelLight: "#ffffff", bevelDark: "#8f6d2c", pipColor: "#c91e34", pipHighlight: "#1b5e34", borderColor: "#1b5e34", accentColor: "#1b5e34", motif: null, cost: 350, unlockText: "350 🪙", unlockedByDefault: false },
+        { id: "fancy_fruits", name: "Dés Fruits", category: "classic", series: "fancy", material: "ivory", pattern: "fancy_fruits", faceTop: "#fff9ed", faceMid: "#fce7c7", faceBottom: "#f2c68d", sideColor: "#c2410c", bevelLight: "#ffffff", bevelDark: "#9a3412", pipColor: "#e11d48", pipHighlight: "#16a34a", borderColor: "#16a34a", accentColor: "#16a34a", motif: null, cost: 350, unlockText: "350 🪙", unlockedByDefault: false },
+        { id: "fancy_dice_in_dice", name: "Dés avec Dés", category: "classic", series: "fancy", material: "ivory", pattern: "fancy_dice", faceTop: "#faf5e8", faceMid: "#e8dcc2", faceBottom: "#cbb892", sideColor: "#2b1d12", bevelLight: "#fffdf7", bevelDark: "#7c5c28", pipColor: "#d4af37", pipHighlight: "#d4af37", borderColor: "#d4af37", accentColor: "#d4af37", motif: null, cost: 450, unlockText: "450 🪙", unlockedByDefault: false },
+        { id: "fancy_animals", name: "Dés Animaux", category: "classic", series: "fancy", material: "wood", pattern: "fancy_animals", faceTop: "#fdf6e7", faceMid: "#edd9b4", faceBottom: "#cfa972", sideColor: "#4a2c18", bevelLight: "#fffdf8", bevelDark: "#3b2212", pipColor: "#d97706", pipHighlight: "#2f6f4e", borderColor: "#2f6f4e", accentColor: "#2f6f4e", motif: null, cost: 400, unlockText: "400 🪙", unlockedByDefault: false },
+        { id: "fancy_fish", name: "Dés Poissons", category: "classic", series: "fancy", material: "gem", pattern: "fancy_fish", faceTop: "#e0f7fa", faceMid: "#80deea", faceBottom: "#00838f", sideColor: "#004d40", bevelLight: "#e0ffff", bevelDark: "#00363a", pipColor: "#fb7185", pipHighlight: "#0284c7", borderColor: "#0284c7", accentColor: "#0284c7", motif: null, cost: 400, unlockText: "400 🪙", unlockedByDefault: false },
+        { id: "fancy_vehicles", name: "Dés Véhicules", category: "classic", series: "fancy", material: "metal", pattern: "fancy_vehicles", faceTop: "#f1f5f9", faceMid: "#cbd5e1", faceBottom: "#64748b", sideColor: "#0f172a", bevelLight: "#ffffff", bevelDark: "#334155", pipColor: "#ef4444", pipHighlight: "#eab308", borderColor: "#eab308", accentColor: "#eab308", motif: null, cost: 400, unlockText: "400 🪙", unlockedByDefault: false },
+        { id: "fancy_hats", name: "Dés Chapeaux", category: "classic", series: "fancy", material: "ivory", pattern: "fancy_hats", faceTop: "#fdf2f8", faceMid: "#f3d5e6", faceBottom: "#d49ec0", sideColor: "#4a1936", bevelLight: "#fffaff", bevelDark: "#702459", pipColor: "#eab308", pipHighlight: "#be185d", borderColor: "#be185d", accentColor: "#be185d", motif: null, cost: 380, unlockText: "380 🪙", unlockedByDefault: false },
+        { id: "fancy_shoes", name: "Dés Chaussures", category: "classic", series: "fancy", material: "ivory", pattern: "fancy_shoes", faceTop: "#fefce8", faceMid: "#fef08a", faceBottom: "#eab308", sideColor: "#3f2e18", bevelLight: "#fffff0", bevelDark: "#713f12", pipColor: "#dc2626", pipHighlight: "#2563eb", borderColor: "#2563eb", accentColor: "#2563eb", motif: null, cost: 380, unlockText: "380 🪙", unlockedByDefault: false },
+        { id: "fancy_roman", name: "Dés Chiffres Romains", category: "classic", series: "fancy", material: "stone", pattern: "fancy_roman", faceTop: "#faf5eb", faceMid: "#e6d8be", faceBottom: "#bfa882", sideColor: "#291d12", bevelLight: "#fffdf7", bevelDark: "#5c4328", pipColor: "#b45309", pipHighlight: "#d4af37", borderColor: "#d4af37", accentColor: "#d4af37", motif: null, cost: 320, unlockText: "320 🪙", unlockedByDefault: false },
+        { id: "fancy_rings", name: "Dés Anneaux Couleurs", category: "classic", series: "fancy", material: "gem", pattern: "fancy_rings", faceTop: "#171923", faceMid: "#0f111a", faceBottom: "#07080d", sideColor: "#f8fafc", bevelLight: "#cbd5e1", bevelDark: "#050608", pipColor: "#f5d470", pipHighlight: "#38bdf8", borderColor: "#38bdf8", accentColor: "#38bdf8", motif: null, cost: 550, unlockText: "550 🪙", unlockedByDefault: false }
       ];
 
       const WORLDS = [
@@ -4239,16 +4251,165 @@
         c.restore();
       }
 
+
+      function drawFancyUniqueFace(c, ds, fVal) {
+        const p = ds.pattern;
+        c.save();
+        const bg = c.createRadialGradient(0, -0.1, 0.08, 0, 0.05, 1.15);
+        bg.addColorStop(0, ds.faceTop); bg.addColorStop(1, ds.faceBottom);
+        c.fillStyle = bg; c.fillRect(-1.05, -1.05, 2.1, 2.1);
+        _rr(c, -0.84, -0.84, 1.68, 1.68, 0.20);
+        c.strokeStyle = p === "fancy_rings" ? "rgba(245,212,112,0.55)" : "rgba(35,22,16,0.28)";
+        c.lineWidth = 0.032; c.stroke();
+
+        const drawBadge = () => {
+          c.save();
+          c.fillStyle = p === "fancy_rings" ? "rgba(15,17,26,0.85)" : "rgba(255,253,246,0.88)";
+          c.beginPath(); c.arc(-0.62, -0.62, 0.16, 0, Math.PI * 2); c.fill();
+          c.fillStyle = p === "fancy_rings" ? "#f4d87c" : "#1e130b";
+          c.font = "900 0.22px Georgia, serif"; c.textAlign = "center"; c.textBaseline = "middle";
+          c.fillText(String(fVal), -0.62, -0.61);
+          c.restore();
+        };
+
+        if (p === "fancy_football") {
+          c.fillStyle = "#ffffff"; c.beginPath(); c.arc(0, 0, 0.72, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#0f172a"; c.lineWidth = 0.03; c.stroke();
+          const drawPoly = (cx, cy, r, n, rot) => {
+            c.beginPath();
+            for (let i = 0; i < n; i++) {
+              const a = rot + (i * Math.PI * 2) / n;
+              if (i === 0) c.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+              else c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            }
+            c.closePath(); c.fill();
+          };
+          c.fillStyle = "#0f172a";
+          drawPoly(0, 0, 0.24 + fVal * 0.015, 5, -Math.PI / 2);
+          for (let i = 0; i < 5; i++) {
+            const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+            c.beginPath(); c.moveTo(Math.cos(a - 0.22) * 0.26, Math.sin(a - 0.22) * 0.26);
+            c.lineTo(Math.cos(a) * 0.70, Math.sin(a) * 0.70);
+            c.lineTo(Math.cos(a + 0.22) * 0.26, Math.sin(a + 0.22) * 0.26);
+            c.stroke();
+          }
+          drawBadge();
+        } else if (p === "fancy_mahjong") {
+          const tiles = [
+            { lbl: "一", col: "#b91c1c", sub: "BAM" },
+            { lbl: "二", col: "#15803d", sub: "SOU" },
+            { lbl: "三", col: "#1d4ed8", sub: "PIN" },
+            { lbl: "中", col: "#dc2626", sub: "RED" },
+            { lbl: "發", col: "#16a34a", sub: "GRN" },
+            { lbl: "北", col: "#1e293b", sub: "NRD" }
+          ][fVal - 1];
+          _rr(c, -0.58, -0.68, 1.16, 1.36, 0.12);
+          c.fillStyle = "#fffdf7"; c.fill();
+          c.strokeStyle = tiles.col; c.lineWidth = 0.04; c.stroke();
+          c.fillStyle = tiles.col; c.font = "900 0.72px serif"; c.textAlign = "center"; c.textBaseline = "middle";
+          c.fillText(tiles.lbl, 0, -0.04);
+          c.font = "800 0.18px sans-serif"; c.fillText(tiles.sub, 0, 0.48);
+          drawBadge();
+        } else if (p === "fancy_fruits") {
+          const fruits = [
+            ["#e11d48", "#16a34a"], ["#eab308", "#84cc16"], ["#f97316", "#22c55e"],
+            ["#ef4444", "#15803d"], ["#7e22ce", "#a855f7"], ["#d97706", "#65a30d"]
+          ][fVal - 1];
+          c.fillStyle = fruits[1]; c.fillRect(-0.04, -0.54, 0.08, 0.22);
+          c.fillStyle = fruits[0]; c.beginPath(); c.arc(0, 0.04, 0.44, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#231610"; c.lineWidth = 0.03; c.stroke();
+          c.fillStyle = "rgba(255,255,255,0.45)"; c.beginPath(); c.arc(-0.15, -0.14, 0.11, 0, Math.PI * 2); c.fill();
+          drawBadge();
+        } else if (p === "fancy_dice") {
+          _rr(c, -0.48, -0.48, 0.96, 0.96, 0.18);
+          c.fillStyle = "#fffdf6"; c.fill();
+          c.strokeStyle = "#d4af37"; c.lineWidth = 0.05; c.stroke();
+          (PIP_MAP[fVal] || PIP_MAP[1]).forEach(([px, py]) => {
+            c.beginPath(); c.arc(px * 0.62, py * 0.62, 0.105, 0, Math.PI * 2);
+            c.fillStyle = fVal === 1 ? "#b91c1c" : "#1e130b"; c.fill();
+          });
+        } else if (p === "fancy_animals") {
+          const cols = ["#d97706", "#64748b", "#92400e", "#475569", "#b45309", "#334155"];
+          const col = cols[fVal - 1];
+          c.fillStyle = col; c.strokeStyle = "#231610"; c.lineWidth = 0.03;
+          c.beginPath(); c.arc(0, 0.06, 0.40, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.beginPath(); c.moveTo(-0.34, -0.18); c.lineTo(-0.22, -0.56); c.lineTo(-0.02, -0.30); c.closePath(); c.fill(); c.stroke();
+          c.beginPath(); c.moveTo(0.34, -0.18); c.lineTo(0.22, -0.56); c.lineTo(0.02, -0.30); c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = "#fff"; c.beginPath(); c.arc(-0.14, -0.02, 0.06, 0, Math.PI * 2); c.arc(0.14, -0.02, 0.06, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#111"; c.beginPath(); c.arc(-0.14, -0.02, 0.03, 0, Math.PI * 2); c.arc(0.14, -0.02, 0.03, 0, Math.PI * 2); c.fill();
+          drawBadge();
+        } else if (p === "fancy_fish") {
+          const fCols = ["#0284c7", "#fb7185", "#14b8a6", "#f59e0b", "#6366f1", "#ec4899"];
+          const col = fCols[fVal - 1];
+          c.fillStyle = col; c.strokeStyle = "#083344"; c.lineWidth = 0.028;
+          c.beginPath(); c.ellipse(-0.06, 0, 0.42, 0.24, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.beginPath(); c.moveTo(0.32, 0); c.lineTo(0.64, -0.24); c.lineTo(0.64, 0.24); c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = "#fff"; c.beginPath(); c.arc(-0.28, -0.05, 0.055, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0f172a"; c.beginPath(); c.arc(-0.29, -0.05, 0.026, 0, Math.PI * 2); c.fill();
+          drawBadge();
+        } else if (p === "fancy_vehicles") {
+          const vCols = ["#ef4444", "#3b82f6", "#eab308", "#22c55e", "#a855f7", "#f97316"];
+          const col = vCols[fVal - 1];
+          _rr(c, -0.56, -0.04, 1.12, 0.34, 0.10); c.fillStyle = col; c.fill();
+          _rr(c, -0.34, -0.32, 0.62, 0.30, 0.08); c.fill();
+          c.fillStyle = "#0f172a";
+          c.beginPath(); c.arc(-0.30, 0.32, 0.15, 0, Math.PI * 2); c.arc(0.30, 0.32, 0.15, 0, Math.PI * 2); c.fill();
+          drawBadge();
+        } else if (p === "fancy_hats") {
+          const hCols = ["#be185d", "#1d4ed8", "#15803d", "#b45309", "#6d28d9", "#dc2626"];
+          const col = hCols[fVal - 1];
+          c.fillStyle = col; c.strokeStyle = "#231610"; c.lineWidth = 0.028;
+          _rr(c, -0.56, 0.16, 1.12, 0.14, 0.06); c.fill(); c.stroke();
+          _rr(c, -0.32, -0.38, 0.64, 0.56, 0.10); c.fill(); c.stroke();
+          c.fillStyle = "#f4d87c"; c.fillRect(-0.32, 0.04, 0.64, 0.12);
+          drawBadge();
+        } else if (p === "fancy_shoes") {
+          const sCols = ["#dc2626", "#2563eb", "#16a34a", "#eab308", "#9333ea", "#ea580c"];
+          const col = sCols[fVal - 1];
+          c.fillStyle = col; c.strokeStyle = "#1e130b"; c.lineWidth = 0.028;
+          c.beginPath();
+          c.moveTo(-0.46, -0.22); c.lineTo(-0.14, -0.22); c.lineTo(-0.04, 0.12);
+          c.lineTo(0.56, 0.18); c.lineTo(0.56, 0.38); c.lineTo(-0.46, 0.38);
+          c.closePath(); c.fill(); c.stroke();
+          drawBadge();
+        } else if (p === "fancy_roman") {
+          const rom = ["I", "II", "III", "IV", "V", "VI"][fVal - 1];
+          c.fillStyle = "#291d12"; c.font = "900 0.78px Georgia, serif";
+          c.textAlign = "center"; c.textBaseline = "middle";
+          c.fillText(rom, 0, 0.03);
+        } else if (p === "fancy_rings") {
+          const ringCols = ["#ef4444", "#38bdf8", "#22c55e", "#f59e0b", "#c084fc", "#f472b6"];
+          const col = ringCols[fVal - 1];
+          c.save();
+          c.beginPath(); c.arc(0, 0, 0.56, 0, Math.PI * 2);
+          c.strokeStyle = col; c.lineWidth = 0.14; c.stroke();
+          c.beginPath(); c.arc(0, 0, 0.42, 0, Math.PI * 2);
+          c.strokeStyle = "#fff8dc"; c.lineWidth = 0.025; c.stroke();
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            const dx = Math.cos(a) * 0.56, dy = Math.sin(a) * 0.56;
+            c.fillStyle = "#ffffff";
+            c.beginPath(); c.moveTo(dx, dy - 0.08); c.lineTo(dx + 0.065, dy); c.lineTo(dx, dy + 0.08); c.lineTo(dx - 0.065, dy); c.closePath(); c.fill();
+          }
+          c.restore();
+          drawBadge();
+        }
+        c.restore();
+      }
+
       function getCachedFaceCanvas(ds, fVal, themeId, silhouette, showSilQ, texSize) {
-        const isCards = state.faceMode === "cards";
+        const isFancyUnique = ds.series === "fancy";
+        const isCards = !isFancyUnique && state.faceMode === "cards";
         const isCourt = isCards && (fVal === 3 || fVal === 4 || fVal === 5);
         const key = silhouette
           ? `sil|${showSilQ ? 1 : 0}|${texSize}`
-          : (isCourt
-              ? `${ds.id}|${fVal}|court|${themeId}|${texSize}`
-              : (isCards
-                  ? `${ds.id}|${fVal}|cnum|${texSize}`
-                  : `${ds.id}|${fVal}|pips|${texSize}`));
+          : (isFancyUnique
+              ? `${ds.id}|${fVal}|fancy_unique|${texSize}`
+              : (isCourt
+                  ? `${ds.id}|${fVal}|court|${themeId}|${texSize}`
+                  : (isCards
+                      ? `${ds.id}|${fVal}|cnum|${texSize}`
+                      : `${ds.id}|${fVal}|pips|${texSize}`)));
 
         if (FACE_TEX_CACHE.has(key)) {
           const hit = FACE_TEX_CACHE.get(key);
@@ -4297,7 +4458,9 @@
           fc.stroke();
           fc.restore();
 
-          if (isCourt) {
+          if (isFancyUnique) {
+            drawFancyUniqueFace(fc, ds, fVal);
+          } else if (isCourt) {
             // Vraies figures illustrées (Valet, Dame, Roi) dans un cadre carte de cour
             drawCourtPortrait(fc, fVal, themeId, ds);
           } else {
@@ -6792,7 +6955,8 @@
         else if (libTab === "exclusive") base = ALL_EXCLUSIVE_DICE.slice();
         else base = ALL_DICE.slice();
 
-        if (libFilter === "unlocked") return base.filter((d) => isDiceUnlocked(d));
+        if (libFilter === "fancy") return d.series === "fancy";
+          if (libFilter === "unlocked") return base.filter((d) => isDiceUnlocked(d));
         if (libFilter === "classic") return base.filter((d) => d.category === "classic" && !d.series);
         if (["xmas", "wood", "metal", "harlequin", "bicolor", "prestige"].includes(libFilter)) {
           return base.filter((d) => d.series === libFilter);
@@ -6982,9 +7146,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v18';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v19';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js (v18 network-first) téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v19 network-first) téléchargé !";
       };
 
       let ptr = null;
