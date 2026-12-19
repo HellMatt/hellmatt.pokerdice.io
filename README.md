@@ -1,1 +1,1 @@
-# hellmatt.pokerdice.io
+https://hellmatt.github.io/hellmatt.pokerdice.io/
