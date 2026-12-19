@@ -792,6 +792,24 @@
     .insp-chip.gold { color: var(--brass-bright); border-color: rgba(244, 216, 124, 0.42); }
     .insp-hint { font-size: 0.64rem; color: var(--muted); text-align: center; }
     .insp-tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .insp-faces-bar { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .insp-mode-pill {
+      height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(244, 216, 124, 0.42);
+      background: rgba(212, 175, 55, 0.14); color: var(--brass-bright); font-size: 0.66rem; font-weight: 800; cursor: pointer;
+      white-space: nowrap;
+    }
+    .insp-mode-pill.active { background: linear-gradient(180deg, #f1d474, #bd8d21); color: #1c1008; border-color: #fff0a8; }
+    .insp-fig-lbl {
+      min-height: 16px; text-align: center; font-size: 0.72rem; font-weight: 700;
+      color: var(--brass-bright); letter-spacing: 0.01em;
+    }
+    .insp-fig-lbl span { color: var(--muted); font-weight: 600; }
+    .combos-theme-bar {
+      display: none; padding: 5px 10px; border-bottom: 1px solid var(--line-soft);
+      background: rgba(212, 175, 55, 0.08); font-size: 0.63rem; color: var(--ivory); text-align: center;
+    }
+    .combos-theme-bar.open { display: block; }
+    .combos-theme-bar strong { color: var(--brass-bright); }
 
     @media (max-width: 480px) {
       .world-strip.carousel .world-card { flex: 0 0 132px; }
@@ -914,6 +932,7 @@
           </div>
           <button class="combos-hide-btn" id="combosCloseBtn" type="button">Masquer ×</button>
         </div>
+        <div class="combos-theme-bar" id="combosThemeBar"></div>
         <div class="combos-list" id="combosList"></div>
         <div class="combos-foot">
           <strong>Bonus Parité (+15 pts)</strong> : cumulé automatiquement sur un Full, Carré ou Poker dont les 5 dés sont tous pairs ou tous impairs. <strong>Série</strong> (×1.2 → ×3) dès la Double Paire.
@@ -1116,7 +1135,8 @@
               <span>Secouer : ON</span>
             </button>
           </div>
-          <div id="shakeStatus" style="font-size:0.65rem;color:var(--muted);margin-top:5px;min-height:14px;"></div>
+          <div id="settingsFacesNote" style="font-size:0.66rem;color:var(--brass-bright);margin-top:5px;display:none;"></div>
+          <div id="shakeStatus" style="font-size:0.65rem;color:var(--muted);margin-top:4px;min-height:14px;"></div>
         </div>
 
         <div class="shortcut-row">
@@ -1243,7 +1263,11 @@
           <button class="insp-nav next" id="inspNextBtn" type="button" aria-label="Dé suivant">›</button>
         </div>
         <div class="insp-hint">Glissez sur le dé pour le faire tourner en 3D · Touchez une face ci-dessous</div>
-        <div class="insp-faces" id="inspFaces"></div>
+        <div class="insp-faces-bar">
+          <div class="insp-faces" id="inspFaces"></div>
+          <button class="insp-mode-pill" id="inspModeBtn" type="button" title="Basculer Points / Cartes">Cartes</button>
+        </div>
+        <div class="insp-fig-lbl" id="inspFigureLbl"></div>
         <div class="insp-meta" id="inspMeta"></div>
         <div style="display:flex;gap:8px;align-items:center;">
           <button class="btn-secondary" id="inspSpinBtn" type="button" style="flex:0.75;min-height:42px;font-size:0.8rem;">Pause</button>
@@ -1839,6 +1863,679 @@
       const CARD_LABELS = { 1: "9", 2: "10", 3: "V", 4: "D", 5: "R", 6: "A" };
       const CARD_SUITS = { 1: "♣", 2: "♦", 3: "♠", 4: "♥", 5: "♛", 6: "★" };
 
+      const CARD_THEMES = {
+        classic:   { label: "Royal Classique", V: "Valet",          D: "Dame",               R: "Roi" },
+        egypt:     { label: "Égypte",          V: "Scribe",         D: "Cléopâtre",          R: "Pharaon" },
+        france:    { label: "France",          V: "Mousquetaire",   D: "Marquise",           R: "Roi-Soleil" },
+        rome:      { label: "Empire Romain",   V: "Centurion",      D: "Impératrice",        R: "César" },
+        space:     { label: "Espace",          V: "Astronaute",     D: "Reine Stellaire",    R: "Empereur Galactique" },
+        usa:       { label: "États-Unis",      V: "Cowboy",         D: "Liberté",            R: "Roi de Vegas" },
+        australia: { label: "Australie",       V: "Explorateur",    D: "Reine du Récif",     R: "Roi de l'Outback" },
+        japan:     { label: "Japon",           V: "Samouraï",       D: "Geisha",             R: "Shogun" },
+        nordic:    { label: "Nordique",        V: "Viking",         D: "Valkyrie",           R: "Jarl Boréal" },
+        brazil:    { label: "Brésil",          V: "Danseur Rio",    D: "Reine de Carnaval",  R: "Roi Momo" },
+        mexico:    { label: "Mexique",         V: "Mariachi",       D: "Catrina",            R: "Empereur Aztèque" },
+        greece:    { label: "Grèce",           V: "Hoplite",        D: "Athéna",             R: "Zeus" },
+        india:     { label: "Inde",            V: "Prince",         D: "Maharani",           R: "Maharaja" },
+        uk:        { label: "Royaume-Uni",     V: "Garde Royal",    D: "Reine Tudor",        R: "Roi d'Angleterre" },
+        canada:    { label: "Canada",          V: "Ranger",         D: "Reine d'Érable",     R: "Seigneur du Nord" },
+        pirate:    { label: "Île aux Pirates", V: "Corsaire",       D: "Reine des Pirates",  R: "Capitaine" },
+        atlantis:  { label: "Atlantide",       V: "Triton",         D: "Sirène Royale",      R: "Poséidon" },
+        wood:      { label: "Bois & Forêt",    V: "Forestier",      D: "Dryade",             R: "Esprit Cerf" },
+        metal:     { label: "Métal & Forge",   V: "Chevalier",      D: "Dame de Fer",        R: "Roi de Forge" },
+        harlequin: { label: "Arlequin",        V: "Bouffon",        D: "Colombine",          R: "Roi du Carnaval" },
+        bicolor:   { label: "Bicolore",        V: "Duelliste",      D: "Reine Échiquier",    R: "Roi Échiquier" },
+        prestige:  { label: "Prestige",        V: "Paladin",        D: "Impératrice",        R: "Souverain" }
+      };
+
+      function getCardThemeMeta(themeId) {
+        return CARD_THEMES[themeId] || CARD_THEMES.classic;
+      }
+
+      function resolveCardTheme(ds, opts = {}) {
+        if (opts && opts.themeId && CARD_THEMES[opts.themeId]) return opts.themeId;
+        if (ds && ds.worldId && CARD_THEMES[ds.worldId]) return ds.worldId;
+        if (opts && opts.catalog) {
+          if (ds && ds.series && CARD_THEMES[ds.series]) return ds.series;
+          if (mode === "story" && CARD_THEMES[storyWorldId]) return storyWorldId;
+          const fw = getCurrentFelt().worldId;
+          if (fw && CARD_THEMES[fw]) return fw;
+          return "classic";
+        }
+        if (mode === "story" && CARD_THEMES[storyWorldId]) return storyWorldId;
+        const feltW = getCurrentFelt().worldId;
+        if (feltW && CARD_THEMES[feltW]) return feltW;
+        if (ds && ds.series && CARD_THEMES[ds.series]) return ds.series;
+        return "classic";
+      }
+
+      function _hexLum(h) {
+        if (!h || h[0] !== "#" || h.length !== 7) return 0.5;
+        const ch = (i) => {
+          const v = parseInt(h.slice(i, i + 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * ch(1) + 0.7152 * ch(3) + 0.0722 * ch(5);
+      }
+      function _contrast(a, b) {
+        const la = _hexLum(a), lb = _hexLum(b);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+      }
+      function pickCardColors(ds) {
+        const bg = ds.faceMid || "#888888";
+        let main = ds.pipColor || "#1e130b";
+        let hi = ds.pipHighlight || main;
+        if (_contrast(bg, main) < 2.2) {
+          main = _hexLum(bg) > 0.45 ? "#17110b" : "#fff8eb";
+        }
+        if (_contrast(bg, hi) < 2.15) {
+          hi = main;
+        }
+        const halo = ds.pipHalo || (_contrast(bg, main) < 3.4 ? (_hexLum(bg) > 0.45 ? "rgba(255,255,255,0.58)" : "rgba(0,0,0,0.48)") : null);
+        return { main, hi, halo };
+      }
+
+      function drawMiniCardPip(c, val, x, y, s, col) {
+        c.save();
+        c.translate(x, y);
+        c.fillStyle = col;
+        if (val === 3) {
+          c.beginPath(); c.moveTo(0, -s); c.lineTo(s * 0.78, 0); c.lineTo(0, s); c.lineTo(-s * 0.78, 0); c.closePath(); c.fill();
+        } else if (val === 4) {
+          c.beginPath();
+          c.moveTo(0, s * 0.85);
+          c.bezierCurveTo(-s * 1.15, s * 0.05, -s * 0.9, -s * 0.95, 0, -s * 0.25);
+          c.bezierCurveTo(s * 0.9, -s * 0.95, s * 1.15, s * 0.05, 0, s * 0.85);
+          c.fill();
+        } else {
+          c.beginPath();
+          c.moveTo(-s * 0.88, s * 0.55); c.lineTo(-s * 0.96, -s * 0.35);
+          c.lineTo(-s * 0.36, s * 0.05); c.lineTo(0, -s * 0.72);
+          c.lineTo(s * 0.36, s * 0.05); c.lineTo(s * 0.96, -s * 0.35);
+          c.lineTo(s * 0.88, s * 0.55); c.closePath(); c.fill();
+        }
+        c.restore();
+      }
+
+      function drawThemedFigureShape(c, themeId, val, mainCol, accCol, bgCol, isShadow = false) {
+        // Safe local hero coordinate space: roughly [-0.90, +0.90] x [-0.90, +0.90]
+        c.fillStyle = mainCol;
+        c.strokeStyle = mainCol;
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        c.lineWidth = 0.095;
+
+        const key = `${themeId}_${val}`;
+        const acc = accCol || mainCol;
+        const cut = (fn) => {
+          if (isShadow) return;
+          c.save(); c.fillStyle = bgCol; c.strokeStyle = bgCol; c.globalAlpha = 0.92; fn(c); c.restore();
+        };
+        const dot = (x, y, r, col = acc) => {
+          c.save(); c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore();
+        };
+        const star = (x, y, pts, ro, ri, col = acc) => {
+          c.save(); c.fillStyle = col; c.beginPath();
+          for (let i = 0; i < pts * 2; i++) {
+            const rr = i % 2 === 0 ? ro : ri, aa = -Math.PI / 2 + i * Math.PI / pts;
+            const px = x + Math.cos(aa) * rr, py = y + Math.sin(aa) * rr;
+            if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+          }
+          c.closePath(); c.fill(); c.restore();
+        };
+        const crownBase = (y, w = 1.24, h = 0.20) => {
+          c.fillRect(-w * 0.5, y, w, h);
+        };
+
+        switch (key) {
+          /* ---- CLASSIC ROYAL ---- */
+          case "classic_3": // Valet : toque à plume & hallebarde
+            c.beginPath(); c.moveTo(-0.58, 0.28); c.lineTo(0.46, -0.58); c.stroke();
+            c.beginPath(); c.moveTo(0.42, -0.78); c.lineTo(0.68, -0.52); c.lineTo(0.40, -0.32); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(-0.52, 0.22); c.quadraticCurveTo(-0.10, -0.22, 0.34, 0.22); c.closePath(); c.fill();
+            c.fillRect(-0.62, 0.22, 1.04, 0.16);
+            c.beginPath(); c.moveTo(-0.46, 0.42); c.lineTo(0.24, 0.42); c.lineTo(0.32, 0.78); c.lineTo(-0.54, 0.78); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(-0.24, -0.02); c.quadraticCurveTo(-0.58, -0.58, -0.08, -0.68); c.quadraticCurveTo(-0.24, -0.28, -0.06, -0.02); c.closePath(); c.fill(); c.restore();
+            break;
+          case "classic_4": // Dame : diadème de perles & rose
+            c.beginPath(); c.moveTo(-0.62, 0.28); c.lineTo(-0.70, -0.14); c.lineTo(-0.34, 0.04); c.lineTo(0, -0.52); c.lineTo(0.34, 0.04); c.lineTo(0.70, -0.14); c.lineTo(0.62, 0.28); c.closePath(); c.fill();
+            dot(0, -0.58, 0.12); dot(-0.70, -0.22, 0.085); dot(0.70, -0.22, 0.085);
+            crownBase(0.30, 1.24, 0.18);
+            dot(0, 0.64, 0.17, acc);
+            [-0.24, 0.24].forEach((lx) => { c.beginPath(); c.ellipse(lx, 0.66, 0.14, 0.075, lx < 0 ? -0.35 : 0.35, 0, Math.PI * 2); c.fill(); });
+            break;
+          case "classic_5": // Roi : grande couronne fleurdelisée
+            c.beginPath(); c.moveTo(-0.68, 0.30); c.lineTo(-0.74, -0.34); c.lineTo(-0.32, 0.02); c.lineTo(0, -0.58); c.lineTo(0.32, 0.02); c.lineTo(0.74, -0.34); c.lineTo(0.68, 0.30); c.closePath(); c.fill();
+            crownBase(0.32, 1.38, 0.24);
+            c.beginPath(); c.moveTo(0, -0.84); c.lineTo(0, -0.52); c.moveTo(-0.14, -0.70); c.lineTo(0.14, -0.70); c.stroke();
+            dot(-0.74, -0.38, 0.09); dot(0.74, -0.38, 0.09);
+            [-0.36, 0, 0.36].forEach((jx) => dot(jx, 0.44, 0.07, bgCol));
+            c.fillRect(-0.56, 0.64, 1.12, 0.12);
+            break;
+
+          /* ---- ÉGYPTE ---- */
+          case "egypt_3": // Scribe : croix Ânkh & coiffe némès simple
+            c.beginPath(); c.ellipse(0, -0.34, 0.28, 0.36, 0, 0, Math.PI * 2); c.stroke();
+            c.beginPath(); c.moveTo(0, 0.02); c.lineTo(0, 0.78); c.moveTo(-0.50, 0.22); c.lineTo(0.50, 0.22); c.stroke();
+            dot(0, -0.34, 0.11, acc);
+            break;
+          case "egypt_4": // Cléopâtre : coiffe Isis, ailes & disque solaire
+            dot(0, -0.46, 0.24, acc);
+            c.beginPath(); c.moveTo(-0.22, -0.76); c.quadraticCurveTo(-0.46, -0.28, 0, -0.18); c.quadraticCurveTo(0.46, -0.28, 0.22, -0.76); c.quadraticCurveTo(0.30, -0.36, 0, -0.26); c.quadraticCurveTo(-0.30, -0.36, -0.22, -0.76); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(-0.28, 0.08); c.lineTo(-0.78, -0.12); c.lineTo(-0.62, 0.46); c.lineTo(-0.18, 0.36); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(0.28, 0.08); c.lineTo(0.78, -0.12); c.lineTo(0.62, 0.46); c.lineTo(0.18, 0.36); c.closePath(); c.fill();
+            c.beginPath(); c.arc(0, 0.22, 0.24, 0, Math.PI * 2); c.fill();
+            c.fillRect(-0.24, 0.50, 0.48, 0.18);
+            cut((p) => { p.fillRect(-0.18, 0.57, 0.36, 0.05); });
+            break;
+          case "egypt_5": // Pharaon : masque némès rayé + double couronne & barbe postiche
+            c.beginPath(); c.moveTo(-0.36, -0.18); c.quadraticCurveTo(-0.78, 0.10, -0.70, 0.66); c.lineTo(-0.26, 0.66); c.lineTo(-0.22, 0.34); c.lineTo(0.22, 0.34); c.lineTo(0.26, 0.66); c.lineTo(0.70, 0.66); c.quadraticCurveTo(0.78, 0.10, 0.36, -0.18); c.closePath(); c.fill();
+            c.beginPath(); c.arc(0, -0.26, 0.32, Math.PI, 0); c.lineTo(0.32, 0.10); c.quadraticCurveTo(0, 0.38, -0.32, 0.10); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(-0.14, -0.54); c.lineTo(0, -0.86); c.lineTo(0.14, -0.54); c.closePath(); c.fill();
+            c.fillRect(-0.08, 0.36, 0.16, 0.42);
+            cut((p) => {
+              p.beginPath(); p.ellipse(-0.12, -0.08, 0.075, 0.04, 0, 0, Math.PI * 2); p.ellipse(0.12, -0.08, 0.075, 0.04, 0, 0, Math.PI * 2); p.fill();
+              p.lineWidth = 0.06; p.beginPath(); p.moveTo(-0.62, 0.22); p.lineTo(-0.32, 0.22); p.moveTo(-0.64, 0.42); p.lineTo(-0.30, 0.42); p.moveTo(0.32, 0.22); p.lineTo(0.62, 0.22); p.moveTo(0.30, 0.42); p.lineTo(0.64, 0.42); p.stroke();
+            });
+            dot(0, -0.50, 0.08, acc);
+            break;
+
+          /* ---- FRANCE ---- */
+          case "france_3": // Mousquetaire : chapeau à plume & fleuret croisé
+            c.beginPath(); c.moveTo(-0.74, 0.62); c.lineTo(0.66, -0.56); c.stroke();
+            c.save(); c.strokeStyle = acc; c.lineWidth = 0.085; c.beginPath(); c.moveTo(-0.56, 0.24); c.lineTo(-0.36, 0.48); c.stroke(); c.restore();
+            c.beginPath(); c.ellipse(0, 0.18, 0.72, 0.16, -0.10, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.moveTo(-0.34, 0.16); c.lineTo(-0.24, -0.34); c.lineTo(0.30, -0.30); c.lineTo(0.36, 0.14); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0.16, -0.26); c.quadraticCurveTo(0.76, -0.78, 0.72, -0.10); c.quadraticCurveTo(0.46, -0.28, 0.24, -0.02); c.closePath(); c.fill(); c.restore();
+            break;
+          case "france_4": // Marquise : Fleur de Lys royale stylisée
+            c.beginPath(); c.moveTo(0, -0.82); c.bezierCurveTo(0.24, -0.44, 0.24, 0.02, 0, 0.26); c.bezierCurveTo(-0.24, 0.02, -0.24, -0.44, 0, -0.82); c.fill();
+            c.beginPath(); c.moveTo(-0.08, 0.20); c.bezierCurveTo(-0.62, 0.10, -0.78, -0.38, -0.42, -0.48); c.bezierCurveTo(-0.28, -0.52, -0.18, -0.18, -0.06, 0.16); c.fill();
+            c.beginPath(); c.moveTo(0.08, 0.20); c.bezierCurveTo(0.62, 0.10, 0.78, -0.38, 0.42, -0.48); c.bezierCurveTo(0.28, -0.52, 0.18, -0.18, 0.06, 0.16); c.fill();
+            c.fillRect(-0.46, 0.18, 0.92, 0.16);
+            c.beginPath(); c.moveTo(-0.28, 0.34); c.quadraticCurveTo(-0.36, 0.70, -0.06, 0.78); c.lineTo(0.06, 0.78); c.quadraticCurveTo(0.36, 0.70, 0.28, 0.34); c.closePath(); c.fill();
+            dot(0, 0.26, 0.08, acc);
+            break;
+          case "france_5": // Roi-Soleil : couronne royale + rayons solaires
+            for (let i = -3; i <= 3; i++) {
+              const a = -Math.PI / 2 + i * 0.40;
+              c.save(); c.strokeStyle = acc; c.lineWidth = 0.07;
+              c.beginPath(); c.moveTo(Math.cos(a) * 0.36, 0.04 + Math.sin(a) * 0.36); c.lineTo(Math.cos(a) * 0.80, 0.04 + Math.sin(a) * 0.80); c.stroke(); c.restore();
+            }
+            c.beginPath(); c.moveTo(-0.62, 0.38); c.lineTo(-0.66, -0.16); c.lineTo(-0.28, 0.10); c.lineTo(0, -0.42); c.lineTo(0.28, 0.10); c.lineTo(0.66, -0.16); c.lineTo(0.62, 0.38); c.closePath(); c.fill();
+            crownBase(0.40, 1.24, 0.22);
+            dot(0, 0.51, 0.08, bgCol);
+            break;
+
+          /* ---- EMPIRE ROMAIN ---- */
+          case "rome_3": // Centurion : casque romain galeus avec cimier transversal
+            c.beginPath(); c.arc(0, -0.04, 0.42, Math.PI, 0); c.lineTo(0.48, 0.62); c.lineTo(0.18, 0.62); c.lineTo(0.18, 0.16); c.lineTo(-0.18, 0.16); c.lineTo(-0.18, 0.62); c.lineTo(-0.48, 0.62); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(-0.56, -0.20); c.quadraticCurveTo(0, -0.96, 0.62, -0.22); c.lineTo(0.42, -0.20); c.quadraticCurveTo(0, -0.60, -0.38, -0.20); c.closePath(); c.fill(); c.restore();
+            c.fillRect(-0.50, -0.02, 1.0, 0.13);
+            break;
+          case "rome_4": // Impératrice : couronne de laurier fermée + étoile frontale
+            [-1, 1].forEach((dir) => {
+              for (let i = 0; i < 4; i++) {
+                const ang = -Math.PI * 0.12 - i * 0.42;
+                const x = dir * Math.cos(ang) * 0.56, y = 0.08 + Math.sin(ang) * 0.52;
+                c.save(); c.translate(x, y); c.rotate(dir * (0.55 - i * 0.28));
+                c.beginPath(); c.ellipse(0, 0, 0.14, 0.26, 0, 0, Math.PI * 2); c.fill(); c.restore();
+              }
+            });
+            c.beginPath(); c.arc(0, 0.12, 0.22, 0, Math.PI * 2); c.fill();
+            star(0, -0.58, 4, 0.22, 0.08, acc);
+            break;
+          case "rome_5": // César : aigle impérial romain + couronne de laurier
+            c.beginPath(); c.moveTo(-0.80, -0.32); c.lineTo(-0.18, -0.02); c.lineTo(-0.12, 0.40); c.lineTo(-0.56, 0.08); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(0.80, -0.32); c.lineTo(0.18, -0.02); c.lineTo(0.12, 0.40); c.lineTo(0.56, 0.08); c.closePath(); c.fill();
+            c.beginPath(); c.ellipse(0, 0.04, 0.22, 0.42, 0, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(0.02, -0.44, 0.18, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.moveTo(0.18, -0.46); c.lineTo(0.36, -0.38); c.lineTo(0.16, -0.34); c.closePath(); c.fill();
+            c.save(); c.strokeStyle = acc; c.lineWidth = 0.09; c.beginPath(); c.arc(0, 0.12, 0.56, Math.PI * 0.18, Math.PI * 0.82); c.stroke(); c.restore();
+            break;
+
+          /* ---- ESPACE ---- */
+          case "space_3": // Astronaute : casque spatial + visière
+            c.beginPath(); c.arc(0, 0.02, 0.56, 0, Math.PI * 2); c.fill();
+            cut((p) => { p.beginPath(); p.ellipse(0, -0.02, 0.39, 0.28, 0, 0, Math.PI * 2); p.fill(); });
+            c.save(); c.fillStyle = acc; c.globalAlpha = 0.85; c.beginPath(); c.ellipse(-0.12, -0.10, 0.16, 0.08, -0.4, 0, Math.PI * 2); c.fill(); c.restore();
+            c.fillRect(-0.46, 0.54, 0.92, 0.18);
+            c.beginPath(); c.moveTo(0.46, -0.26); c.lineTo(0.62, -0.68); c.stroke();
+            dot(0.62, -0.72, 0.09, acc);
+            break;
+          case "space_4": // Reine Stellaire : étoile croissante & anneau orbital
+            star(0, -0.06, 4, 0.62, 0.19, mainCol);
+            c.save(); c.strokeStyle = acc; c.lineWidth = 0.09; c.rotate(-0.38);
+            c.beginPath(); c.ellipse(0, 0.06, 0.78, 0.24, 0, 0, Math.PI * 2); c.stroke(); c.restore();
+            star(-0.56, -0.52, 4, 0.16, 0.06, acc);
+            star(0.58, 0.50, 4, 0.14, 0.05, acc);
+            break;
+          case "space_5": // Empereur Galactique : couronne orbitale + fusée/astre
+            c.save(); c.strokeStyle = acc; c.lineWidth = 0.085; c.rotate(-0.28);
+            c.beginPath(); c.ellipse(0, 0.28, 0.78, 0.22, 0, 0, Math.PI * 2); c.stroke(); c.restore();
+            c.beginPath(); c.moveTo(-0.56, 0.22); c.lineTo(-0.62, -0.34); c.lineTo(-0.24, -0.02); c.lineTo(0, -0.66); c.lineTo(0.24, -0.02); c.lineTo(0.62, -0.34); c.lineTo(0.56, 0.22); c.closePath(); c.fill();
+            dot(0, -0.72, 0.12, acc);
+            crownBase(0.26, 1.12, 0.18);
+            break;
+
+          /* ---- ÉTATS-UNIS / VEGAS ---- */
+          case "usa_3": // Cowboy : chapeau stetson & étoile shérif
+            c.beginPath(); c.moveTo(-0.78, 0.06); c.quadraticCurveTo(0, 0.34, 0.78, 0.06); c.quadraticCurveTo(0.56, -0.06, 0.36, -0.02); c.lineTo(0.26, -0.50); c.quadraticCurveTo(0, -0.30, -0.26, -0.50); c.lineTo(-0.36, -0.02); c.quadraticCurveTo(-0.56, -0.06, -0.78, 0.06); c.closePath(); c.fill();
+            star(0, 0.56, 5, 0.28, 0.12, acc);
+            break;
+          case "usa_4": // Liberté : couronne 7 rayons & flamme
+            for (let i = -3; i <= 3; i++) {
+              const a = -Math.PI / 2 + i * 0.36;
+              c.beginPath(); c.moveTo(Math.cos(a - 0.12) * 0.24, 0.30 + Math.sin(a - 0.12) * 0.24); c.lineTo(Math.cos(a) * 0.80, 0.30 + Math.sin(a) * 0.80); c.lineTo(Math.cos(a + 0.12) * 0.24, 0.30 + Math.sin(a + 0.12) * 0.24); c.closePath(); c.fill();
+            }
+            c.beginPath(); c.arc(0, 0.30, 0.36, Math.PI, 0); c.closePath(); c.fill();
+            c.fillRect(-0.38, 0.30, 0.76, 0.20);
+            star(0, 0.68, 5, 0.14, 0.06, acc);
+            break;
+          case "usa_5": // Roi de Vegas : couronne 5 pointes étoilées
+            c.beginPath(); c.moveTo(-0.66, 0.34); c.lineTo(-0.70, -0.28); c.lineTo(-0.32, 0.04); c.lineTo(0, -0.54); c.lineTo(0.32, 0.04); c.lineTo(0.70, -0.28); c.lineTo(0.66, 0.34); c.closePath(); c.fill();
+            crownBase(0.36, 1.32, 0.24);
+            star(0, -0.62, 5, 0.22, 0.09, acc);
+            star(-0.70, -0.34, 5, 0.14, 0.06, acc);
+            star(0.70, -0.34, 5, 0.14, 0.06, acc);
+            break;
+
+          /* ---- AUSTRALIE ---- */
+          case "australia_3": // Explorateur : boomerang + chapeau outback
+            c.beginPath(); c.moveTo(-0.68, 0.22); c.quadraticCurveTo(0, -0.62, 0.70, 0.22); c.quadraticCurveTo(0, -0.14, -0.68, 0.22); c.closePath(); c.fill();
+            c.save(); c.strokeStyle = acc; c.lineWidth = 0.08;
+            c.beginPath(); c.arc(0, -0.46, 0.20, 0, Math.PI * 2); c.stroke(); c.restore();
+            c.beginPath(); c.ellipse(0, 0.56, 0.70, 0.14, 0, 0, Math.PI * 2); c.fill();
+            c.fillRect(-0.30, 0.34, 0.60, 0.22);
+            break;
+          case "australia_4": // Reine du Récif : coquillage étoilé / vagues
+            c.beginPath(); c.arc(0, 0.24, 0.56, Math.PI, 0); c.lineTo(0.34, 0.66); c.lineTo(-0.34, 0.66); c.closePath(); c.fill();
+            cut((p) => {
+              p.lineWidth = 0.065;
+              [-0.30, -0.10, 0.10, 0.30].forEach((dx) => { p.beginPath(); p.moveTo(0, 0.62); p.lineTo(dx * 1.45, -0.18); p.stroke(); });
+            });
+            star(0, -0.52, 5, 0.20, 0.08, acc);
+            break;
+          case "australia_5": // Roi de l'Outback : soleil levant + Croix du Sud
+            for (let i = -4; i <= 4; i++) {
+              const a = -Math.PI / 2 + i * 0.34;
+              c.save(); c.strokeStyle = acc; c.lineWidth = 0.075;
+              c.beginPath(); c.moveTo(Math.cos(a) * 0.30, 0.18 + Math.sin(a) * 0.30); c.lineTo(Math.cos(a) * 0.76, 0.18 + Math.sin(a) * 0.76); c.stroke(); c.restore();
+            }
+            c.beginPath(); c.moveTo(-0.56, 0.36); c.lineTo(-0.62, -0.10); c.lineTo(-0.26, 0.14); c.lineTo(0, -0.34); c.lineTo(0.26, 0.14); c.lineTo(0.62, -0.10); c.lineTo(0.56, 0.36); c.closePath(); c.fill();
+            crownBase(0.38, 1.12, 0.22);
+            break;
+
+          /* ---- JAPON ---- */
+          case "japan_3": // Samouraï : casque kabuto + croissant cornu
+            c.beginPath(); c.arc(0, 0.18, 0.46, Math.PI, 0); c.lineTo(0.68, 0.56); c.lineTo(-0.68, 0.56); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(-0.58, -0.44); c.quadraticCurveTo(0, 0.18, 0.58, -0.44); c.quadraticCurveTo(0, -0.02, -0.58, -0.44); c.closePath(); c.fill(); c.restore();
+            c.fillRect(-0.52, 0.24, 1.04, 0.16);
+            break;
+          case "japan_4": // Geisha : éventail plié + fleur de sakura
+            c.beginPath(); c.moveTo(0, 0.56); c.arc(0, 0.56, 0.80, -Math.PI * 0.86, -Math.PI * 0.14); c.closePath(); c.fill();
+            cut((p) => {
+              p.lineWidth = 0.05;
+              [-0.48, -0.24, 0, 0.24, 0.48].forEach((a) => { p.beginPath(); p.moveTo(0, 0.52); p.lineTo(Math.sin(a) * 0.72, 0.52 - Math.cos(a) * 0.72); p.stroke(); });
+            });
+            dot(0, 0.04, 0.16, acc);
+            break;
+          case "japan_5": // Shogun : grand kabuto impérial + soleil levant
+            dot(0, -0.42, 0.24, acc);
+            c.beginPath(); c.moveTo(-0.72, -0.56); c.quadraticCurveTo(-0.18, -0.10, 0, -0.22); c.quadraticCurveTo(0.18, -0.10, 0.72, -0.56); c.lineTo(0.46, 0.02); c.lineTo(-0.46, 0.02); c.closePath(); c.fill();
+            c.beginPath(); c.arc(0, 0.20, 0.46, Math.PI, 0); c.lineTo(0.76, 0.62); c.lineTo(-0.76, 0.62); c.closePath(); c.fill();
+            cut((p) => { p.fillRect(-0.58, 0.34, 1.16, 0.08); });
+            break;
+
+          /* ---- NORDIQUE ---- */
+          case "nordic_3": // Viking : casque à cornes
+            c.beginPath(); c.arc(0, 0.18, 0.46, Math.PI, 0); c.lineTo(0.46, 0.52); c.lineTo(-0.46, 0.52); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(-0.38, 0.02); c.quadraticCurveTo(-0.88, -0.12, -0.70, -0.68); c.quadraticCurveTo(-0.52, -0.22, -0.28, -0.14); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(0.38, 0.02); c.quadraticCurveTo(0.88, -0.12, 0.70, -0.68); c.quadraticCurveTo(0.52, -0.22, 0.28, -0.14); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.fillRect(-0.08, -0.28, 0.16, 0.80); c.fillRect(-0.48, 0.34, 0.96, 0.14); c.restore();
+            break;
+          case "nordic_4": // Valkyrie : diadème ailé
+            c.beginPath(); c.moveTo(-0.18, 0.20); c.lineTo(-0.78, -0.44); c.lineTo(-0.62, 0.26); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(0.18, 0.20); c.lineTo(0.78, -0.44); c.lineTo(0.62, 0.26); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(-0.46, 0.42); c.lineTo(0, -0.34); c.lineTo(0.46, 0.42); c.closePath(); c.fill();
+            star(0, 0.16, 4, 0.18, 0.07, bgCol);
+            crownBase(0.46, 1.04, 0.18);
+            break;
+          case "nordic_5": // Jarl Boréal : couronne de glace runique
+            c.beginPath(); c.moveTo(-0.68, 0.36); c.lineTo(-0.72, -0.36); c.lineTo(-0.34, 0.02); c.lineTo(0, -0.74); c.lineTo(0.34, 0.02); c.lineTo(0.72, -0.36); c.lineTo(0.68, 0.36); c.closePath(); c.fill();
+            crownBase(0.38, 1.36, 0.22);
+            c.save(); c.strokeStyle = acc; c.lineWidth = 0.07; c.beginPath(); c.moveTo(0, -0.44); c.lineTo(0, 0.24); c.moveTo(-0.20, -0.14); c.lineTo(0, -0.36); c.lineTo(0.20, -0.14); c.stroke(); c.restore();
+            break;
+
+          /* ---- BRÉSIL ---- */
+          case "brazil_3": // Danseur Rio : chapeau plumes de carnaval
+            c.beginPath(); c.moveTo(-0.42, 0.22); c.quadraticCurveTo(-0.74, -0.48, -0.18, -0.68); c.quadraticCurveTo(-0.14, -0.18, -0.08, 0.22); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(0.42, 0.22); c.quadraticCurveTo(0.74, -0.48, 0.18, -0.68); c.quadraticCurveTo(0.14, -0.18, 0.08, 0.22); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.beginPath(); c.ellipse(0, -0.24, 0.16, 0.48, 0, 0, Math.PI * 2); c.fill(); c.restore();
+            crownBase(0.24, 1.12, 0.22);
+            star(0, 0.62, 4, 0.16, 0.07, acc);
+            break;
+          case "brazil_4": // Reine de Carnaval : grande coiffe rayonnante
+            for (let i = -3; i <= 3; i++) {
+              const a = -Math.PI / 2 + i * 0.34;
+              c.save(); c.translate(Math.cos(a) * 0.56, 0.28 + Math.sin(a) * 0.56); c.rotate(a + Math.PI / 2);
+              c.fillStyle = i % 2 === 0 ? mainCol : acc;
+              c.beginPath(); c.ellipse(0, 0, 0.12, 0.32, 0, 0, Math.PI * 2); c.fill(); c.restore();
+            }
+            c.beginPath(); c.arc(0, 0.34, 0.32, Math.PI, 0); c.closePath(); c.fill();
+            crownBase(0.34, 0.96, 0.22);
+            break;
+          case "brazil_5": // Roi Momo : couronne festive à losanges
+            c.beginPath(); c.moveTo(-0.68, 0.32); c.lineTo(-0.70, -0.26); c.lineTo(-0.34, 0.02); c.lineTo(0, -0.58); c.lineTo(0.34, 0.02); c.lineTo(0.70, -0.26); c.lineTo(0.68, 0.32); c.closePath(); c.fill();
+            crownBase(0.34, 1.36, 0.24);
+            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0, -0.34); c.lineTo(0.18, -0.06); c.lineTo(0, 0.22); c.lineTo(-0.18, -0.06); c.closePath(); c.fill(); c.restore();
+            star(-0.52, -0.52, 4, 0.14, 0.05, acc); star(0.52, -0.52, 4, 0.14, 0.05, acc);
+            break;
+
+          /* ---- MEXIQUE ---- */
+          case "mexico_3": // Mariachi : grand sombrero mexicain
+            c.beginPath(); c.ellipse(0, 0.22, 0.84, 0.24, 0, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.moveTo(-0.36, 0.18); c.quadraticCurveTo(0, -0.78, 0.36, 0.18); c.closePath(); c.fill();
+            c.save(); c.strokeStyle = acc; c.lineWidth = 0.065;
+            c.beginPath(); c.ellipse(0, 0.24, 0.66, 0.12, 0, 0.15, Math.PI - 0.15); c.stroke(); c.restore();
+            [-0.46, 0, 0.46].forEach((bx) => dot(bx, 0.56, 0.08, acc));
+            break;
+          case "mexico_4": // Catrina : chapeau fleuri & rose
+            c.beginPath(); c.ellipse(0, 0.26, 0.80, 0.20, 0, 0, Math.PI * 2); c.fill();
+            c.fillRect(-0.38, -0.24, 0.76, 0.48);
+            dot(-0.28, -0.18, 0.20, acc); dot(0.28, -0.18, 0.20, acc); dot(0, -0.32, 0.24, mainCol);
+            dot(0, -0.32, 0.09, acc);
+            break;
+          case "mexico_5": // Empereur Aztèque : coiffe de plumes quetzal & soleil
+            for (let i = -4; i <= 4; i++) {
+              const a = -Math.PI / 2 + i * 0.28;
+              c.save(); c.fillStyle = i % 2 === 0 ? mainCol : acc;
+              c.beginPath(); c.moveTo(0, 0.26); c.lineTo(Math.cos(a - 0.08) * 0.76, 0.26 + Math.sin(a - 0.08) * 0.76); c.lineTo(Math.cos(a + 0.08) * 0.76, 0.26 + Math.sin(a + 0.08) * 0.76); c.closePath(); c.fill(); c.restore();
+            }
+            c.beginPath(); c.arc(0, 0.30, 0.34, Math.PI, 0); c.closePath(); c.fill();
+            crownBase(0.32, 0.96, 0.24);
+            dot(0, 0.44, 0.09, bgCol);
+            break;
+
+          /* ---- GRÈCE ---- */
+          case "greece_3": // Hoplite : casque corinthien à crête
+            c.beginPath(); c.moveTo(-0.32, -0.58); c.quadraticCurveTo(0.64, -0.78, 0.68, 0.38); c.lineTo(0.38, 0.14); c.quadraticCurveTo(0.30, -0.38, -0.22, -0.36); c.closePath(); c.fill();
+            c.beginPath(); c.arc(-0.04, 0.04, 0.38, Math.PI * 0.9, Math.PI * 0.1); c.lineTo(0.34, 0.62); c.lineTo(-0.42, 0.62); c.closePath(); c.fill();
+            cut((p) => { p.fillRect(-0.32, 0.10, 0.56, 0.14); p.fillRect(-0.08, 0.24, 0.10, 0.38); });
+            break;
+          case "greece_4": // Athéna : diadème olive & fronton
+            c.beginPath(); c.arc(0, 0.06, 0.56, Math.PI * 0.18, Math.PI * 0.82, true); c.lineWidth = 0.13; c.stroke();
+            c.beginPath(); c.moveTo(-0.44, 0.14); c.lineTo(0, -0.46); c.lineTo(0.44, 0.14); c.closePath(); c.fill();
+            dot(0, -0.52, 0.11, acc);
+            crownBase(0.46, 0.88, 0.16);
+            break;
+          case "greece_5": // Zeus : couronne de laurier + éclair
+            c.save(); c.fillStyle = acc;
+            c.beginPath(); c.moveTo(0.14, -0.80); c.lineTo(-0.34, -0.02); c.lineTo(0.06, -0.02); c.lineTo(-0.18, 0.78); c.lineTo(0.40, -0.18); c.lineTo(0.02, -0.18); c.closePath(); c.fill(); c.restore();
+            [-1, 1].forEach((dir) => {
+              c.beginPath(); c.arc(dir * 0.10, 0.02, 0.64, dir < 0 ? Math.PI * 0.68 : -Math.PI * 0.28, dir < 0 ? Math.PI * 1.28 : Math.PI * 0.32); c.lineWidth = 0.11; c.stroke();
+            });
+            break;
+
+          /* ---- INDE ---- */
+          case "india_3": // Prince : turban royal à plume
+            c.beginPath(); c.ellipse(0, 0.18, 0.62, 0.38, 0, 0, Math.PI * 2); c.fill();
+            cut((p) => { p.lineWidth = 0.06; p.beginPath(); p.moveTo(-0.56, 0.24); p.quadraticCurveTo(0, -0.16, 0.56, 0.24); p.stroke(); });
+            c.save(); c.fillStyle = acc; c.beginPath(); c.ellipse(0, -0.42, 0.14, 0.32, 0.18, 0, Math.PI * 2); c.fill(); c.restore();
+            dot(0, -0.06, 0.12, acc);
+            break;
+          case "india_4": // Maharani : lotus impérial
+            c.beginPath(); c.ellipse(0, -0.06, 0.20, 0.56, 0, 0, Math.PI * 2); c.fill();
+            [-0.48, 0.48].forEach((ang) => {
+              c.save(); c.translate(0, 0.30); c.rotate(ang); c.beginPath(); c.ellipse(0, -0.34, 0.16, 0.44, 0, 0, Math.PI * 2); c.fill(); c.restore();
+            });
+            [-0.92, 0.92].forEach((ang) => {
+              c.save(); c.translate(0, 0.40); c.rotate(ang); c.beginPath(); c.ellipse(0, -0.28, 0.13, 0.36, 0, 0, Math.PI * 2); c.fill(); c.restore();
+            });
+            dot(0, 0.42, 0.14, acc);
+            break;
+          case "india_5": // Maharaja : grand turban impérial + aigrette & joyau
+            c.beginPath(); c.arc(0, 0.10, 0.56, 0, Math.PI * 2); c.fill();
+            c.fillRect(-0.58, 0.32, 1.16, 0.24);
+            cut((p) => { p.lineWidth = 0.065; p.beginPath(); p.moveTo(-0.52, 0.06); p.quadraticCurveTo(0, -0.36, 0.52, 0.06); p.stroke(); });
+            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0, -0.14); c.quadraticCurveTo(-0.32, -0.68, 0, -0.82); c.quadraticCurveTo(0.32, -0.68, 0, -0.14); c.closePath(); c.fill(); c.restore();
+            dot(0, 0.04, 0.15, acc);
+            break;
+
+          /* ---- ROYAUME-UNI ---- */
+          case "uk_3": // Garde Royal : bonnet à poils Bearskin & jugulaire
+            c.beginPath(); c.moveTo(-0.40, 0.40); c.lineTo(-0.40, -0.30); c.arc(0, -0.30, 0.40, Math.PI, 0); c.lineTo(0.40, 0.40); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.fillRect(-0.42, 0.32, 0.84, 0.12); c.restore();
+            c.beginPath(); c.arc(0, 0.46, 0.26, 0, Math.PI); c.lineWidth = 0.065; c.stroke();
+            break;
+          case "uk_4": // Reine Tudor : couronne de perles & rose
+            c.beginPath(); c.moveTo(-0.58, 0.30); c.lineTo(-0.62, -0.18); c.lineTo(-0.28, 0.08); c.lineTo(0, -0.38); c.lineTo(0.28, 0.08); c.lineTo(0.62, -0.18); c.lineTo(0.58, 0.30); c.closePath(); c.fill();
+            dot(-0.62, -0.26, 0.085, acc); dot(0, -0.46, 0.10, acc); dot(0.62, -0.26, 0.085, acc);
+            crownBase(0.32, 1.16, 0.22);
+            dot(0, 0.43, 0.08, bgCol);
+            break;
+          case "uk_5": // Roi d'Angleterre : couronne de Saint-Édouard (dômes & croix)
+            c.beginPath(); c.moveTo(-0.66, 0.32); c.arc(-0.26, 0.06, 0.40, Math.PI, -0.25); c.arc(0.26, 0.06, 0.40, Math.PI + 0.25, 0); c.lineTo(0.66, 0.32); c.closePath(); c.fill();
+            cut((p) => { p.beginPath(); p.ellipse(-0.28, 0.04, 0.16, 0.12, 0, 0, Math.PI * 2); p.ellipse(0.28, 0.04, 0.16, 0.12, 0, 0, Math.PI * 2); p.fill(); });
+            c.save(); c.fillStyle = acc; c.fillRect(-0.06, -0.78, 0.12, 0.42); c.fillRect(-0.20, -0.66, 0.40, 0.12); c.restore();
+            crownBase(0.34, 1.32, 0.26);
+            break;
+
+          /* ---- CANADA ---- */
+          case "canada_3": // Ranger / Mountie : chapeau large à 4 bosses
+            c.beginPath(); c.ellipse(0, 0.26, 0.80, 0.16, 0, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.moveTo(-0.38, 0.24); c.lineTo(-0.24, -0.32); c.lineTo(0, -0.56); c.lineTo(0.24, -0.32); c.lineTo(0.38, 0.24); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.fillRect(-0.38, 0.06, 0.76, 0.12); c.restore();
+            break;
+          case "canada_4": // Reine d'Érable : flocon / feuille d'érable couronnée
+            c.beginPath();
+            c.moveTo(0, -0.72); c.lineTo(0.18, -0.24); c.lineTo(0.56, -0.34); c.lineTo(0.36, 0.06);
+            c.lineTo(0.68, 0.20); c.lineTo(0.16, 0.46); c.lineTo(0.06, 0.46); c.lineTo(0.06, 0.76);
+            c.lineTo(-0.06, 0.76); c.lineTo(-0.06, 0.46); c.lineTo(-0.16, 0.46); c.lineTo(-0.68, 0.20);
+            c.lineTo(-0.36, 0.06); c.lineTo(-0.56, -0.34); c.lineTo(-0.18, -0.24); c.closePath(); c.fill();
+            dot(0, -0.02, 0.11, acc);
+            break;
+          case "canada_5": // Seigneur du Nord : couronne à pointes d'érable
+            c.beginPath(); c.moveTo(-0.64, 0.34); c.lineTo(-0.74, -0.24); c.lineTo(-0.34, 0.04); c.lineTo(-0.22, -0.36); c.lineTo(0, -0.68); c.lineTo(0.22, -0.36); c.lineTo(0.34, 0.04); c.lineTo(0.74, -0.24); c.lineTo(0.64, 0.34); c.closePath(); c.fill();
+            crownBase(0.36, 1.28, 0.24);
+            dot(0, 0.48, 0.08, acc);
+            break;
+
+          /* ---- ÎLE AUX PIRATES ---- */
+          case "pirate_3": // Corsaire : sabre courbé + bandana noué
+            c.beginPath(); c.moveTo(-0.68, 0.62); c.quadraticCurveTo(0.12, 0.08, 0.64, -0.68); c.lineTo(0.50, -0.68); c.quadraticCurveTo(-0.04, 0.02, -0.68, 0.46); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.fillRect(-0.58, 0.34, 0.42, 0.12); c.restore();
+            c.beginPath(); c.arc(-0.10, -0.14, 0.36, Math.PI, 0); c.lineTo(0.26, 0.02); c.lineTo(-0.46, 0.02); c.closePath(); c.fill();
+            dot(-0.48, 0.08, 0.12); dot(-0.56, 0.20, 0.08);
+            break;
+          case "pirate_4": // Reine des Pirates : tricorne élégant à plume
+            c.beginPath(); c.moveTo(-0.78, 0.32); c.quadraticCurveTo(0, -0.58, 0.78, 0.32); c.quadraticCurveTo(0, 0.08, -0.78, 0.32); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0.16, -0.16); c.quadraticCurveTo(0.76, -0.74, 0.56, 0.02); c.quadraticCurveTo(0.42, -0.18, 0.16, -0.02); c.closePath(); c.fill(); c.restore();
+            dot(0, -0.06, 0.11, acc);
+            break;
+          case "pirate_5": // Capitaine : grand tricorne + tête de pirate
+            c.beginPath(); c.moveTo(-0.82, -0.06); c.quadraticCurveTo(0, -0.82, 0.82, -0.06); c.quadraticCurveTo(0, -0.22, -0.82, -0.06); c.closePath(); c.fill();
+            c.beginPath(); c.arc(0, 0.18, 0.36, Math.PI * 0.82, Math.PI * 0.18); c.lineTo(0.20, 0.62); c.lineTo(-0.20, 0.62); c.closePath(); c.fill();
+            cut((p) => {
+              p.beginPath(); p.ellipse(-0.13, 0.20, 0.09, 0.10, 0, 0, Math.PI * 2); p.ellipse(0.13, 0.20, 0.09, 0.10, 0, 0, Math.PI * 2); p.fill();
+              p.fillRect(-0.04, 0.44, 0.08, 0.16);
+            });
+            dot(0, -0.32, 0.09, bgCol);
+            break;
+
+          /* ---- ATLANTIDE ---- */
+          case "atlantis_3": // Triton : harpon marin croisé
+            c.beginPath(); c.moveTo(-0.62, 0.64); c.lineTo(0.56, -0.54); c.stroke();
+            c.beginPath(); c.moveTo(0.68, -0.66); c.lineTo(0.22, -0.56); c.lineTo(0.56, -0.22); c.closePath(); c.fill();
+            c.save(); c.strokeStyle = acc; c.lineWidth = 0.08; c.beginPath(); c.arc(-0.18, 0.18, 0.26, 0, Math.PI * 2); c.stroke(); c.restore();
+            break;
+          case "atlantis_4": // Sirène Royale : nageoire caudale + perle
+            dot(0, -0.34, 0.26, acc);
+            c.beginPath(); c.moveTo(0, 0.36); c.quadraticCurveTo(-0.74, -0.02, -0.62, 0.56); c.quadraticCurveTo(-0.22, 0.72, 0, 0.46); c.quadraticCurveTo(0.22, 0.72, 0.62, 0.56); c.quadraticCurveTo(0.74, -0.02, 0, 0.36); c.closePath(); c.fill();
+            c.fillRect(-0.07, -0.04, 0.14, 0.42);
+            break;
+          case "atlantis_5": // Poséidon : trident royal
+            c.fillRect(-0.07, -0.44, 0.14, 1.24);
+            c.beginPath(); c.moveTo(0, -0.82); c.lineTo(0.18, -0.40); c.lineTo(-0.18, -0.40); c.closePath(); c.fill();
+            c.lineWidth = 0.12;
+            c.beginPath(); c.moveTo(-0.48, -0.38); c.lineTo(-0.48, 0.04); c.quadraticCurveTo(0, 0.32, 0.48, 0.04); c.lineTo(0.48, -0.38); c.stroke();
+            [-0.48, 0.48].forEach((tx) => {
+              c.beginPath(); c.moveTo(tx, -0.68); c.lineTo(tx + 0.13, -0.34); c.lineTo(tx - 0.13, -0.34); c.closePath(); c.fill();
+            });
+            dot(0, 0.20, 0.09, acc);
+            break;
+
+          /* ---- SÉRIES BOUTIQUE : BOIS ---- */
+          case "wood_3": // Forestier : arc & flèche
+            c.beginPath(); c.arc(-0.22, 0.06, 0.56, -Math.PI * 0.42, Math.PI * 0.42); c.stroke();
+            c.lineWidth = 0.05; c.beginPath(); c.moveTo(0.06, -0.48); c.lineTo(0.06, 0.60); c.stroke();
+            c.lineWidth = 0.085; c.beginPath(); c.moveTo(-0.56, 0.06); c.lineTo(0.58, 0.06); c.stroke();
+            c.beginPath(); c.moveTo(0.74, 0.06); c.lineTo(0.42, -0.14); c.lineTo(0.42, 0.26); c.closePath(); c.fill();
+            break;
+          case "wood_4": // Dryade : couronne de feuillage
+            [-0.56, -0.28, 0, 0.28, 0.56].forEach((lx, i) => {
+              c.save(); c.translate(lx, -0.02 + Math.abs(i - 2) * 0.10); c.rotate((i - 2) * 0.36);
+              c.beginPath(); c.ellipse(0, -0.14, 0.14, 0.34, 0, 0, Math.PI * 2); c.fill(); c.restore();
+            });
+            dot(0, 0.06, 0.13, acc);
+            crownBase(0.38, 1.18, 0.18);
+            break;
+          case "wood_5": // Esprit Cerf : ramure majestueuse
+            [-1, 1].forEach((dir) => {
+              c.lineWidth = 0.10;
+              c.beginPath(); c.moveTo(dir * 0.10, 0.24); c.quadraticCurveTo(dir * 0.54, 0.06, dir * 0.66, -0.60); c.stroke();
+              c.beginPath(); c.moveTo(dir * 0.38, 0.04); c.lineTo(dir * 0.26, -0.46); c.moveTo(dir * 0.54, -0.18); c.lineTo(dir * 0.78, -0.28); c.stroke();
+            });
+            c.beginPath(); c.moveTo(-0.24, 0.16); c.lineTo(0.24, 0.16); c.lineTo(0, 0.72); c.closePath(); c.fill();
+            dot(0, -0.10, 0.12, acc);
+            break;
+
+          /* ---- SÉRIES BOUTIQUE : MÉTAL ---- */
+          case "metal_3": // Chevalier : heaume clos à visière
+            c.beginPath(); c.arc(0, -0.06, 0.48, Math.PI, 0); c.lineTo(0.48, 0.44); c.lineTo(0, 0.72); c.lineTo(-0.48, 0.44); c.closePath(); c.fill();
+            cut((p) => { p.fillRect(-0.34, 0.04, 0.68, 0.11); p.fillRect(-0.05, 0.15, 0.10, 0.42); });
+            break;
+          case "metal_4": // Dame de Fer : bouclier héraldique couronné
+            c.beginPath(); c.moveTo(-0.56, -0.34); c.lineTo(0.56, -0.34); c.lineTo(0.50, 0.22); c.lineTo(0, 0.74); c.lineTo(-0.50, 0.22); c.closePath(); c.fill();
+            cut((p) => { p.fillRect(-0.06, -0.22, 0.12, 0.78); p.fillRect(-0.38, 0.02, 0.76, 0.12); });
+            dot(0, 0.08, 0.11, acc);
+            break;
+          case "metal_5": // Roi de Forge : couronne acérée à rivets
+            c.beginPath(); c.moveTo(-0.68, 0.36); c.lineTo(-0.72, -0.36); c.lineTo(-0.30, -0.06); c.lineTo(0, -0.68); c.lineTo(0.30, -0.06); c.lineTo(0.72, -0.36); c.lineTo(0.68, 0.36); c.closePath(); c.fill();
+            crownBase(0.38, 1.36, 0.24);
+            [-0.44, 0, 0.44].forEach((rx) => dot(rx, 0.50, 0.065, bgCol));
+            break;
+
+          /* ---- SÉRIES BOUTIQUE : ARLEQUIN ---- */
+          case "harlequin_3": // Bouffon : bonnet à 3 pointes & grelots
+            c.beginPath(); c.moveTo(-0.18, 0.32); c.quadraticCurveTo(-0.72, 0.20, -0.68, -0.46); c.quadraticCurveTo(-0.36, -0.10, -0.08, 0.26); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(0.18, 0.32); c.quadraticCurveTo(0.72, 0.20, 0.68, -0.46); c.quadraticCurveTo(0.36, -0.10, 0.08, 0.26); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(-0.22, 0.28); c.quadraticCurveTo(0, -0.58, 0.22, 0.28); c.closePath(); c.fill();
+            crownBase(0.30, 0.96, 0.20);
+            dot(-0.68, -0.50, 0.13, acc); dot(0.68, -0.50, 0.13, acc); dot(0, -0.32, 0.12, acc);
+            break;
+          case "harlequin_4": // Colombine : masque vénitien festif
+            c.beginPath(); c.moveTo(-0.76, -0.12); c.quadraticCurveTo(-0.34, -0.52, 0, -0.16); c.quadraticCurveTo(0.34, -0.52, 0.76, -0.12); c.quadraticCurveTo(0.56, 0.46, 0, 0.26); c.quadraticCurveTo(-0.56, 0.46, -0.76, -0.12); c.closePath(); c.fill();
+            cut((p) => { p.beginPath(); p.ellipse(-0.30, 0.02, 0.19, 0.11, -0.18, 0, Math.PI * 2); p.ellipse(0.30, 0.02, 0.19, 0.11, 0.18, 0, Math.PI * 2); p.fill(); });
+            star(0, -0.50, 4, 0.20, 0.08, acc);
+            break;
+          case "harlequin_5": // Roi du Carnaval : losange arlequin + couronne
+            c.beginPath(); c.moveTo(-0.62, 0.20); c.lineTo(-0.68, -0.44); c.lineTo(-0.28, -0.10); c.lineTo(0, -0.68); c.lineTo(0.28, -0.10); c.lineTo(0.68, -0.44); c.lineTo(0.62, 0.20); c.closePath(); c.fill();
+            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0, 0.14); c.lineTo(0.34, 0.46); c.lineTo(0, 0.78); c.lineTo(-0.34, 0.46); c.closePath(); c.fill(); c.restore();
+            dot(-0.68, -0.50, 0.10, acc); dot(0, -0.74, 0.10, acc); dot(0.68, -0.50, 0.10, acc);
+            break;
+
+          /* ---- SÉRIES BOUTIQUE : BICOLORE ---- */
+          case "bicolor_3": // Duelliste : 2 épées croisées
+            [-1, 1].forEach((dir) => {
+              c.save(); c.rotate(dir * 0.72);
+              c.fillRect(-0.06, -0.72, 0.12, 1.06);
+              c.fillRect(-0.28, 0.22, 0.56, 0.11);
+              c.fillRect(-0.07, 0.32, 0.14, 0.30);
+              dot(0, 0.68, 0.09, acc);
+              c.restore();
+            });
+            break;
+          case "bicolor_4": // Reine d'Échecs
+            c.beginPath(); c.moveTo(-0.56, 0.24); c.lineTo(-0.66, -0.34); c.lineTo(-0.30, -0.02); c.lineTo(0, -0.58); c.lineTo(0.30, -0.02); c.lineTo(0.66, -0.34); c.lineTo(0.56, 0.24); c.closePath(); c.fill();
+            dot(-0.66, -0.40, 0.10, acc); dot(0, -0.66, 0.12, acc); dot(0.66, -0.40, 0.10, acc);
+            c.fillRect(-0.44, 0.28, 0.88, 0.22); c.fillRect(-0.60, 0.54, 1.20, 0.20);
+            break;
+          case "bicolor_5": // Roi d'Échecs
+            c.fillRect(-0.08, -0.78, 0.16, 0.52); c.fillRect(-0.28, -0.62, 0.56, 0.16);
+            c.beginPath(); c.moveTo(-0.44, 0.28); c.lineTo(-0.58, -0.18); c.quadraticCurveTo(0, -0.38, 0.58, -0.18); c.lineTo(0.44, 0.28); c.closePath(); c.fill();
+            c.fillRect(-0.58, 0.32, 1.16, 0.18); c.fillRect(-0.68, 0.54, 1.36, 0.20);
+            break;
+
+          /* ---- SÉRIES BOUTIQUE : PRESTIGE ---- */
+          case "prestige_3": // Paladin : cristal losange tranché
+            c.beginPath(); c.moveTo(0, -0.74); c.lineTo(0.52, -0.06); c.lineTo(0, 0.72); c.lineTo(-0.52, -0.06); c.closePath(); c.fill();
+            cut((p) => { p.lineWidth = 0.065; p.beginPath(); p.moveTo(0, -0.56); p.lineTo(0, 0.56); p.moveTo(-0.36, -0.06); p.lineTo(0.36, -0.06); p.stroke(); });
+            break;
+          case "prestige_4": // Impératrice Astrale : étoile gemme à 8 branches
+            star(0, 0, 8, 0.72, 0.26, mainCol);
+            star(0, 0, 4, 0.34, 0.12, acc);
+            break;
+          case "prestige_5": // Souverain Suprême : couronne prismatique radiante
+            star(0, -0.46, 4, 0.34, 0.11, acc);
+            c.beginPath(); c.moveTo(-0.66, 0.32); c.lineTo(-0.74, -0.24); c.lineTo(-0.34, 0.06); c.lineTo(0, -0.26); c.lineTo(0.34, 0.06); c.lineTo(0.74, -0.24); c.lineTo(0.66, 0.32); c.closePath(); c.fill();
+            crownBase(0.36, 1.32, 0.24);
+            break;
+
+          default:
+            drawMiniCardPip(c, val, 0, 0, 0.62, mainCol);
+        }
+      }
+
+      function drawCardFigure(c, fVal, themeId, ds) {
+        const { main, hi, halo } = pickCardColors(ds);
+        const letter = CARD_LABELS[fVal] || String(fVal);
+        const primary = fVal === 5 ? ( _contrast(ds.faceMid || "#888", hi) >= 2.8 ? hi : main ) : main;
+        const accent = (fVal === 5 ? main : hi);
+        const bg = ds.faceMid || "#222222";
+
+        // Subtle inner card frame ticks
+        c.save();
+        c.strokeStyle = primary; c.globalAlpha = 0.22; c.lineWidth = 0.032;
+        c.beginPath();
+        c.moveTo(0.38, -0.74); c.lineTo(0.74, -0.74); c.lineTo(0.74, -0.38);
+        c.moveTo(-0.38, 0.74); c.lineTo(-0.74, 0.74); c.lineTo(-0.74, 0.38);
+        c.stroke();
+        c.restore();
+
+        // Top-left crisp corner rank letter (V / D / R)
+        c.save();
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.font = "900 0.48px Georgia, serif";
+        if (halo) {
+          c.strokeStyle = halo; c.lineWidth = 0.13; c.lineJoin = "round";
+          c.strokeText(letter, -0.52, -0.50);
+        }
+        c.fillStyle = primary;
+        c.fillText(letter, -0.52, -0.50);
+        c.restore();
+
+        // Bottom-right tiny rank pip (diamond / heart / mini-crown)
+        drawMiniCardPip(c, fVal, 0.57, 0.57, 0.145, accent);
+
+        // Hero themed figure illustration centered in the main body of the die face
+        c.save();
+        c.translate(0.03, 0.12);
+        c.scale(0.58, 0.58);
+        if (halo) {
+          // Soft backing pass for effortless legibility on wood / harlequin / busy dice
+          c.save();
+          c.translate(0.04, 0.05);
+          c.globalAlpha = 0.55;
+          drawThemedFigureShape(c, themeId, fVal, halo, halo, halo, true);
+          c.restore();
+        }
+        drawThemedFigureShape(c, themeId, fVal, primary, accent, bg);
+        c.restore();
+      }
+
+
+
       const HAND_KEYS = [
         { key: "high_card", name: "Carte Haute" },
         { key: "pair", name: "Paire" },
@@ -2407,7 +3104,7 @@
 
       function drawDie3D(c, x, y, size, q, zHeight, style, opts = {}) {
         const ds = style || DICE_CATALOG[0];
-        const { held = false, highlighted = false, silhouette = false } = opts;
+        const { held = false, highlighted = false, silhouette = false, themeId = null } = opts;
         const r = size * 0.48, perspScale = 1 + zHeight * 0.0044;
         const sx = x, sy = y - zHeight * 0.72;
 
@@ -2546,14 +3243,19 @@
             if (ds.motif) drawFaceMotif(c, ds.motif, ds.accentColor);
 
             if (state.faceMode === "cards") {
-              c.textAlign = "center"; c.textBaseline = "middle";
-              if (ds.pipHalo) {
-                c.strokeStyle = ds.pipHalo; c.lineWidth = 0.14; c.lineJoin = "round";
-                c.font = "800 0.9px Georgia, serif"; c.strokeText(CARD_LABELS[f.val], 0, -0.08);
+              if (f.val === 3 || f.val === 4 || f.val === 5) {
+                drawCardFigure(c, f.val, resolveCardTheme(ds, { themeId }), ds);
+              } else {
+                const _cc = pickCardColors(ds);
+                c.textAlign = "center"; c.textBaseline = "middle";
+                if (_cc.halo) {
+                  c.strokeStyle = _cc.halo; c.lineWidth = 0.14; c.lineJoin = "round";
+                  c.font = "800 0.9px Georgia, serif"; c.strokeText(CARD_LABELS[f.val], 0, -0.08);
+                }
+                c.fillStyle = f.val === 6 ? _cc.hi : _cc.main;
+                c.font = "800 0.9px Georgia, serif"; c.fillText(CARD_LABELS[f.val], 0, -0.08);
+                c.font = "700 0.45px sans-serif"; c.fillText(CARD_SUITS[f.val], 0, 0.52);
               }
-              c.fillStyle = f.val >= 5 ? ds.pipHighlight : ds.pipColor;
-              c.font = "800 0.9px Georgia, serif"; c.fillText(CARD_LABELS[f.val], 0, -0.08);
-              c.font = "700 0.45px sans-serif"; c.fillText(CARD_SUITS[f.val], 0, 0.52);
             } else {
               (PIP_MAP[f.val] || PIP_MAP[1]).forEach(([px, py]) => {
                 if (ds.pipHalo) {
@@ -3530,12 +4232,12 @@
           c.clearRect(0,0,112,112);
           const wSel = getWorld(storySelectedWorld);
           const exLocked = !state.unlockedDiceIds.includes(wSel.exclusiveDice.id);
-          drawDie3D(c, 56, 56, 54, qMul(qFromAxisAngle(0,1,0,previewAngle), qFromAxisAngle(1,0,0,0.5)), 0, wSel.exclusiveDice, { silhouette: exLocked });
+          drawDie3D(c, 56, 56, 54, qMul(qFromAxisAngle(0,1,0,previewAngle), qFromAxisAngle(1,0,0,0.5)), 0, wSel.exclusiveDice, { silhouette: exLocked, themeId: wSel.id });
         }
         if (document.getElementById("unlockModal").classList.contains("open") && window._unlockDie) {
           const cv = document.getElementById("unlockDieCanvas"), c = cv.getContext("2d");
           c.clearRect(0,0,220,220);
-          drawDie3D(c, 110, 110, 102, qMul(qFromAxisAngle(0,1,0,previewAngle*1.2), qFromAxisAngle(1,0,0,0.48)), 0, window._unlockDie, {});
+          drawDie3D(c, 110, 110, 102, qMul(qFromAxisAngle(0,1,0,previewAngle*1.2), qFromAxisAngle(1,0,0,0.48)), 0, window._unlockDie, { themeId: window._unlockDie.worldId || storyWorldId });
         }
         if (document.getElementById("dicePreviewModal").classList.contains("open") && typeof window._renderInspectorFrame === "function") {
           window._renderInspectorFrame(dt);
@@ -3663,6 +4365,14 @@
         const curKey = (hasRolled && currentEval) ? currentEval.key : null;
         const bonusKey = (hasRolled && currentEval) ? currentEval.parityBonusKey : null;
         const isCards = state.faceMode === "cards";
+        const _ctb = document.getElementById("combosThemeBar");
+        if (_ctb) {
+          _ctb.classList.toggle("open", isCards);
+          if (isCards) {
+            const _ctm = getCardThemeMeta(resolveCardTheme(getActiveDiceStyle()));
+            _ctb.innerHTML = `Figures <strong>${_ctm.label}</strong> — <strong>V</strong> ${_ctm.V} · <strong>D</strong> ${_ctm.D} · <strong>R</strong> ${_ctm.R}`;
+          }
+        }
 
         ui.combosList.innerHTML = COMBO_GUIDE.map((c) => {
           const isCur = curKey === c.key;
@@ -4512,6 +5222,34 @@
           tabsEl.style.display = "none";
         }
 
+        const _tId = insp.worldPair ? insp.worldPair.id : resolveCardTheme(ds, { catalog: true });
+        const _tm = getCardThemeMeta(_tId);
+        const _figLbl = document.getElementById("inspFigureLbl");
+        const _modeBtn = document.getElementById("inspModeBtn");
+        _modeBtn.classList.toggle("active", state.faceMode === "cards");
+        _modeBtn.textContent = state.faceMode === "cards" ? "Cartes ✓" : "Points";
+        _modeBtn.onclick = () => {
+          state.faceMode = state.faceMode === "pips" ? "cards" : "pips";
+          persist(); syncSettings(); updateUI(); render();
+          renderInspectorUI();
+          if (document.getElementById("collectionModal").classList.contains("open")) renderCollection();
+        };
+
+        const _updateFigCaption = (v) => {
+          if (state.faceMode !== "cards") {
+            _figLbl.innerHTML = `<span>Thème cartes (${_tm.label}) : V ${_tm.V} · D ${_tm.D} · R ${_tm.R}</span>`;
+          } else if (v === 3) {
+            _figLbl.innerHTML = `V · Valet — ${_tm.V} <span>(${_tm.label})</span>`;
+          } else if (v === 4) {
+            _figLbl.innerHTML = `D · Dame — ${_tm.D} <span>(${_tm.label})</span>`;
+          } else if (v === 5) {
+            _figLbl.innerHTML = `R · Roi — ${_tm.R} <span>(${_tm.label})</span>`;
+          } else {
+            _figLbl.innerHTML = `<span>${_tm.label} : V ${_tm.V} · D ${_tm.D} · R ${_tm.R}</span>`;
+          }
+        };
+        _updateFigCaption(insp.activeFace);
+
         document.getElementById("inspFaces").innerHTML = [1,2,3,4,5,6].map((v) =>
           `<button class="insp-face-btn ${insp.activeFace === v ? "active" : ""}" data-iface="${v}" type="button">${formatVal(v)}</button>`
         ).join("");
@@ -4522,6 +5260,7 @@
             insp.targetQ = targetQuatForValue(v, 0);
             document.getElementById("inspSpinBtn").textContent = "Tourner";
             document.querySelectorAll("[data-iface]").forEach((x) => x.classList.toggle("active", x === b));
+            _updateFigCaption(v);
           };
         });
 
@@ -4598,7 +5337,8 @@
         const cv = document.getElementById("previewDieCanvas"), c = cv.getContext("2d");
         c.clearRect(0, 0, 520, 520);
         const isLockedInsp = ds.category !== "world" && !state.unlockedDiceIds.includes(ds.id);
-        drawDie3D(c, 260, 264, 244, insp.q, 0, ds, { silhouette: isLockedInsp });
+        const _inspTheme = insp.worldPair ? insp.worldPair.id : resolveCardTheme(ds, { catalog: true });
+        drawDie3D(c, 260, 264, 244, insp.q, 0, ds, { silhouette: isLockedInsp, themeId: _inspTheme });
       };
 
       const THUMB_QUAT = qNorm(qMul(qFromAxisAngle(0, 1, 0, -0.34), qMul(qFromAxisAngle(1, 0, 0, 0.30), targetQuatForValue(5, 0))));
@@ -4673,7 +5413,7 @@
               `;
 
               const cv = tile.querySelector("canvas");
-              drawDie3D(cv.getContext("2d"), 64, 64, 66, THUMB_QUAT, 0, ds, { silhouette: !unlocked });
+              drawDie3D(cv.getContext("2d"), 64, 64, 66, THUMB_QUAT, 0, ds, { silhouette: !unlocked, themeId: resolveCardTheme(ds, { catalog: true }) });
 
               if (unlocked) {
                 const zb = tile.querySelector(".tile-zoom-btn");
@@ -4720,7 +5460,7 @@
           drawFeltEmblem(fc, f, 108, 72, { mini: true, dpr: 1 });
           if (unlocked) {
             btn.onclick = () => {
-              state.activeFelt = f.id; feltPatternId = null; feltArtKey = null; persist(); renderCollection(); render();
+              state.activeFelt = f.id; feltPatternId = null; feltArtKey = null; persist(); renderCollection(); syncSettings(); updateUI(); render();
             };
           }
           fg.appendChild(btn);
@@ -4797,7 +5537,7 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v8';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v9';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
         document.getElementById("pwaStatus").textContent = "sw.js téléchargé !";
       };
@@ -5103,6 +5843,16 @@
         tgTile("setCombosBtn", state.showCombosHelp, state.showCombosHelp ? "Combos : ON" : "Combos : OFF");
         tgTile("setProbsBtn", state.showProbs, state.showProbs ? "Probas : ON" : "Probas : OFF");
         tgTile("setFacesBtn", state.faceMode === "cards", state.faceMode === "cards" ? "Faces : Cartes" : "Faces : Points");
+        const _fn = document.getElementById("settingsFacesNote");
+        if (_fn) {
+          if (state.faceMode === "cards") {
+            const _stm = getCardThemeMeta(resolveCardTheme(getActiveDiceStyle()));
+            _fn.style.display = "block";
+            _fn.textContent = `Figures cartes (${_stm.label}) : V ${_stm.V} · D ${_stm.D} · R ${_stm.R}`;
+          } else {
+            _fn.style.display = "none";
+          }
+        }
         const gb = document.getElementById("setGiantBtn");
         gb.disabled = mode === "giant";
         tgTile("setGiantBtn", isGiantDice(), mode === "giant" ? "Gros Dés (XL)" : (state.giantDiceEnabled ? "Gros Dés : ON" : "Gros Dés : OFF"));
@@ -5118,7 +5868,7 @@
       document.getElementById("setHapticBtn").onclick = () => { state.hapticsEnabled=!state.hapticsEnabled; persist(); syncSettings(); updateUI(); };
       document.getElementById("setCombosBtn").onclick = () => { state.showCombosHelp=!state.showCombosHelp; persist(); syncSettings(); updateUI(); };
       document.getElementById("setProbsBtn").onclick = () => { state.showProbs=!state.showProbs; persist(); syncSettings(); updateUI(); };
-      document.getElementById("setFacesBtn").onclick = () => { state.faceMode=state.faceMode==="pips"?"cards":"pips"; persist(); syncSettings(); updateUI(); render(); };
+      document.getElementById("setFacesBtn").onclick = () => { state.faceMode=state.faceMode==="pips"?"cards":"pips"; persist(); syncSettings(); updateUI(); if (document.getElementById("collectionModal").classList.contains("open")) renderCollection(); render(); };
       document.getElementById("setGiantBtn").onclick = () => { if (mode === "giant") return; state.giantDiceEnabled=!state.giantDiceEnabled; persist(); refreshDiceScale(); syncSettings(); updateUI(); render(); };
       document.getElementById("setShakeBtn").onclick = async () => {
         state.shakeEnabled = !state.shakeEnabled;
