@@ -811,6 +811,47 @@
     .combos-theme-bar.open { display: block; }
     .combos-theme-bar strong { color: var(--brass-bright); }
 
+
+    /* v15 : Historique des 5 dernières mains, Trophées, Tutoriel, Duel local & Yams */
+    .history-strip {
+      display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none;
+      padding: 2px 2px 0; min-height: 22px; flex-shrink: 0;
+    }
+    .history-strip::-webkit-scrollbar { display: none; }
+    .hist-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 244, 224, 0.05); border: 1px solid var(--line-soft);
+      font-size: 0.61rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
+    }
+    .hist-pill strong { color: var(--brass-bright); }
+    .local2p-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 5px 10px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(28, 72, 108, 0.72), rgba(78, 36, 56, 0.72));
+      border: 1px solid rgba(244, 216, 124, 0.34); font-size: 0.74rem; font-weight: 700; color: var(--ivory);
+    }
+    .local2p-banner.open { display: flex; }
+    .local2p-banner strong { color: var(--brass-bright); }
+    .trophies-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 7px; }
+    .trophy-card {
+      padding: 8px 10px; border-radius: 11px; border: 1px solid var(--line-soft);
+      background: rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; gap: 3px;
+    }
+    .trophy-card.unlocked { border-color: rgba(244, 216, 124, 0.55); background: rgba(112, 82, 20, 0.22); }
+    .trophy-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 800; color: var(--brass-bright); }
+    .trophy-desc { font-size: 0.63rem; color: var(--muted); }
+    .trophy-reward { font-size: 0.62rem; font-weight: 700; color: var(--ok); }
+    .yams-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 6px; }
+    .yams-cell {
+      padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line-soft);
+      background: rgba(255, 244, 224, 0.04); display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; cursor: pointer; color: var(--ivory);
+    }
+    .yams-cell.used { opacity: 0.62; cursor: default; border-color: rgba(123, 224, 162, 0.35); background: rgba(28, 72, 46, 0.22); }
+    .yams-cell strong { color: var(--brass-bright); font-variant-numeric: tabular-nums; }
+    .tutorial-steps { display: flex; flex-direction: column; gap: 8px; }
+    .tut-step { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.32); font-size: 0.78rem; line-height: 1.45; }
+    .tut-step strong { color: var(--brass-bright); }
     @media (max-width: 480px) {
       .world-strip.carousel .world-card { flex: 0 0 132px; }
       .carousel-arrow { width: 26px; height: 58px; }
@@ -845,6 +886,8 @@
         <button class="mode-btn" data-mode="giant" type="button">Gros Dés</button>
         <button class="mode-btn" data-mode="tournament" type="button">Tournoi</button>
         <button class="mode-btn" data-mode="duel" type="button">Duel IA</button>
+        <button class="mode-btn" data-mode="local2p" type="button">Duel 2J</button>
+        <button class="mode-btn" data-mode="yams" type="button">Yams</button>
         <button class="mode-btn" data-mode="quest" type="button">Défis</button>
         <button class="mode-btn" data-mode="story" type="button">Histoire</button>
       </nav>
@@ -909,6 +952,7 @@
       </div>
     </div>
 
+    <div class="local2p-banner" id="local2pBanner"><span id="local2pTurnTxt">Tour de <strong>Joueur 1</strong></span><span id="local2pScoresTxt">J1: 0 · J2: 0</span></div>
     <!-- Plateau 3D -->
     <div class="board-wrap">
       <canvas id="gameCanvas" aria-label="Plateau MotionX Poker 3D"></canvas>
@@ -949,12 +993,14 @@
       <div class="result-sub">
         <div class="result-hint" id="resultHint">Glissez sur le tapis ou appuyez sur Lancer</div>
         <div class="result-meta">
+          <button class="btn-dq" id="jokerBtn" type="button" title="Joker : +1 lancer ou relancer 1 dé (75 🪙)">Joker</button>
           <button class="btn-dq" id="dqOpenBtn" type="button" style="display:none;">2× / Quitte</button>
           <div class="rolls-dots" id="rollsDots"><span class="roll-dot"></span><span class="roll-dot"></span><span class="roll-dot"></span></div>
         </div>
       </div>
     </div>
 
+    <div class="history-strip" id="historyStrip" aria-label="Historique des 5 dernières mains"></div>
     <!-- Contrôles bas allégés -->
     <div class="bottom-controls">
       <div class="bet-popover" id="betPopover" aria-label="Choisir la mise">
@@ -1096,7 +1142,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v14</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v15</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -1150,7 +1196,19 @@
             <span>Statistiques</span>
           </button>
         </div>
+        <div class="shortcut-row">
+          <button class="shortcut-btn" id="menuTrophiesBtn" type="button"><span>🏆 Trophées</span></button>
+          <button class="shortcut-btn" id="menuTutBtn" type="button"><span>💡 Tutoriel</span></button>
+        </div>
 
+        <div class="setting-row">
+          <div><strong>Grelots de Noël (lancer)</strong></div>
+          <button class="chip-btn active" id="setXmasBellsBtn" type="button"><span class="toggle-dot"></span>Actif</button>
+        </div>
+        <div class="setting-row">
+          <div><strong>Particules de fête (Noël)</strong></div>
+          <button class="chip-btn active" id="setXmasFxBtn" type="button"><span class="toggle-dot"></span>Actif</button>
+        </div>
         <div class="setting-row">
           <div><strong>Difficulté IA (Duel)</strong></div>
           <div style="display:flex;gap:4px;">
@@ -1235,7 +1293,8 @@
         <div id="endDetails" style="font-size:0.84rem;line-height:1.5;"></div>
         <div style="display:flex;gap:8px;">
           <button class="btn-secondary" id="endMapBtn" type="button" style="flex:1;display:none;">Carte</button>
-          <button class="btn-primary" id="endReplayBtn" type="button" style="flex:1.4;">Rejouer</button>
+          <button class="btn-secondary" id="endShareBtn" type="button" style="flex:0.7;">Partager</button>
+          <button class="btn-primary" id="endReplayBtn" type="button" style="flex:1.3;">Rejouer</button>
         </div>
       </div>
     </div>
@@ -1278,6 +1337,35 @@
     </div>
   </div>
 
+
+  <div class="modal-backdrop" id="trophiesModal">
+    <div class="modal-card">
+      <div class="modal-header"><h2 class="modal-title">Trophées &amp; Succès</h2><button class="modal-close" data-close="trophiesModal" type="button">×</button></div>
+      <div class="modal-body"><div class="trophies-grid" id="trophiesGrid"></div></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="yamsModal">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header"><h2 class="modal-title">Feuille de score Yams</h2><button class="modal-close" data-close="yamsModal" type="button">×</button></div>
+      <div class="modal-body">
+        <div style="font-size:0.75rem;color:var(--muted);">Lance tes dés puis clique sur une case libre pour inscrire ta main (12 cases).</div>
+        <div class="yams-grid" id="yamsGrid"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="tutorialModal">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header"><h2 class="modal-title">Guide rapide — MotionX Poker</h2><button class="modal-close" data-close="tutorialModal" type="button">×</button></div>
+      <div class="modal-body">
+        <div class="tutorial-steps">
+          <div class="tut-step"><strong>1. Lancer :</strong> Appuie sur <em>Lancer</em>, glisse sur le tapis ou secoue ton téléphone.</div>
+          <div class="tut-step"><strong>2. Garder :</strong> Touche un dé pour le verrouiller dans le rail du bas.</div>
+          <div class="tut-step"><strong>3. Combos &amp; Joker :</strong> Le bouton <strong>?</strong> affiche la hiérarchie des mains ; <strong>Joker</strong> (75 🪙) ajoute +1 lancer ou relance un dé.</div>
+          <div class="tut-step"><strong>4. Modes :</strong> 10 Manches, Libre, Gros Dés, Tournoi, Duel IA, <strong>Duel 2J</strong>, <strong>Yams</strong>, Défis &amp; Histoire.</div>
+        </div>
+      </div>
+    </div>
+  </div>
   <script>
     (() => {
       "use strict";
@@ -1874,7 +1962,9 @@
         { id: "emerald", emblem: "emerald", motifLbl: "Classique", name: "Vert Émeraude", mid: "#155132", trim: "#d4af37", woodA: "#723a21", woodB: "#241008", swatch: "radial-gradient(circle at 30% 30%, #248050, #0d3620)" },
         { id: "navy", emblem: "navy", motifLbl: "Classique", name: "Bleu Minuit", mid: "#13304f", trim: "#d4af37", woodA: "#3c281c", woodB: "#120c08", swatch: "radial-gradient(circle at 30% 30%, #255b8f, #0b1d30)" },
         { id: "burgundy", emblem: "burgundy", motifLbl: "Classique", name: "Bordeaux Casino", mid: "#521623", trim: "#f5db84", woodA: "#5c2519", woodB: "#1e0906", swatch: "radial-gradient(circle at 30% 30%, #8f293e, #330c14)" },
-        { id: "felt_xmas", emblem: "felt_xmas", motifLbl: "Spécial Noël", name: "Tapis Noël", mid: "#3e111b", trim: "#f5d470", woodA: "#174d31", woodB: "#071f13", swatch: "radial-gradient(circle at 30% 30%, #7d2236, #290910)", ambient: { color: "#eef8ff", count: 24, mode: "snow" } }
+        { id: "felt_xmas", emblem: "felt_xmas", motifLbl: "Spécial Noël", name: "Tapis Noël", mid: "#3e111b", trim: "#f5d470", woodA: "#174d31", woodB: "#071f13", swatch: "radial-gradient(circle at 30% 30%, #7d2236, #290910)", ambient: { color: "#eef8ff", count: 24, mode: "snow" } },
+        { id: "felt_banquise", emblem: "felt_nordic", motifLbl: "Boutique · 400 🪙", name: "Banquise Dorée", mid: "#12344a", trim: "#ffe28a", woodA: "#2a4f66", woodB: "#0a1924", swatch: "radial-gradient(circle at 30% 30%, #24688c, #0c2230)", cost: 400, ambient: { color: "#e8fbff", count: 22, mode: "snow" } },
+        { id: "felt_velours_noir", emblem: "emerald", motifLbl: "Boutique · 700 🪙", name: "Velours Noir & Or", mid: "#191614", trim: "#f5db84", woodA: "#4a3816", woodB: "#120d05", swatch: "radial-gradient(circle at 30% 30%, #3b332c, #0e0c0a)" }
       ];
 
       const ALL_FELTS = [...FELTS_CLASSIC, ...WORLDS.map((w) => ({ ...w.felt, worldId: w.id }))];
@@ -3208,7 +3298,10 @@
         { id: "q9", title: "Sommet Royal", desc: "600 pts en 4 manches", rounds: 4, maxRolls: 3, type: "score_target", target: 600, reward: 500 },
         { id: "q10", title: "Le Graal Poker", desc: "Réaliser un Poker (5 identiques)", rounds: 5, maxRolls: 3, type: "hand_set", set: ["five_kind"], reward: 800 },
         { id: "q11", title: "Harmonie Paire", desc: "5 dés pairs (2, 4, 6)", rounds: 2, maxRolls: 3, type: "hand_set", set: ["all_even"], reward: 260 },
-        { id: "q12", title: "Équilibre Impair", desc: "5 dés impairs (1, 3, 5)", rounds: 2, maxRolls: 3, type: "hand_set", set: ["all_odd"], reward: 260 }
+        { id: "q12", title: "Équilibre Impair", desc: "5 dés impairs (1, 3, 5)", rounds: 2, maxRolls: 3, type: "hand_set", set: ["all_odd"], reward: 260 },
+        { id: "q13", title: "Nuit de Noël", desc: "Full ou mieux en 2 manches", rounds: 2, maxRolls: 3, type: "hand_set", set: ["full_house", "four_kind", "five_kind"], reward: 320 },
+        { id: "q14", title: "Traîneau Rapide", desc: "Suite en 1 lancer max", rounds: 2, maxRolls: 1, type: "hand_set", set: ["small_straight", "big_straight"], reward: 360 },
+        { id: "q15", title: "Renne Étoilé", desc: "300 pts en 2 manches", rounds: 2, maxRolls: 3, type: "score_target", target: 300, reward: 400 }
       ];
 
       const TOURNEY_TIERS = [
@@ -3243,7 +3336,10 @@
           story: defaultStory(), lastStoryWorld: "egypt",
           faceMode: "pips", soundEnabled: true, cupEnabled: true, hapticsEnabled: true,
           autoSort: false, iaLevel: "clever", duelRounds: 5, showProbs: false, showCombosHelp: false,
-          shakeEnabled: true, shakeSensitivity: "medium"
+          shakeEnabled: true, shakeSensitivity: "medium",
+          xmasBellsEnabled: true, xmasFxEnabled: true,
+          unlockedFelts: ["emerald", "navy", "burgundy", "felt_xmas"],
+          unlockedTrophies: [], handHistory: []
         };
       }
 
@@ -3266,6 +3362,9 @@
           handCounts: { ...b.handCounts, ...((p && p.handCounts) || {}) },
           unlockedDiceIds: [...new Set([...baseUnlocked, ...((p && Array.isArray(p.unlockedDiceIds)) ? p.unlockedDiceIds : [])])],
           completedQuests: (p && Array.isArray(p.completedQuests)) ? p.completedQuests : [],
+          unlockedFelts: [...new Set(["emerald", "navy", "burgundy", "felt_xmas", ...((p && Array.isArray(p.unlockedFelts)) ? p.unlockedFelts : [])])],
+          unlockedTrophies: (p && Array.isArray(p.unlockedTrophies)) ? p.unlockedTrophies : [],
+          handHistory: (p && Array.isArray(p.handHistory)) ? p.handHistory.slice(-5) : [],
           activeTournament: (p && p.activeTournament && p.activeTournament.bracket && p.activeTournament.tierId) ? p.activeTournament : null
         };
       }
@@ -5151,7 +5250,8 @@
           screenShake = Math.max(screenShake, tier === "great" ? 9 : 4.5);
         }
         const n = tier === "great" ? 48 : tier === "good" ? 22 : 0;
-        const cols = tier === "great" ? ["#fff","#85e9ff","#f5db84","#ff91b4"] : ["#f5db84","#82e0a5"];
+        const isXmasFelt = getCurrentFelt().id === "felt_xmas" && state.xmasFxEnabled;
+        const cols = isXmasFelt ? ["#fff8e6","#ffe066","#ff4757","#4be89c"] : (tier === "great" ? ["#fff","#85e9ff","#f5db84","#ff91b4"] : ["#f5db84","#82e0a5"]);
         for (let i = 0; i < n; i++) {
           const a = Math.random() * Math.PI * 2, spd = 110 + Math.random() * 240;
           particles.push({ x: cx, y: cy, vx: Math.cos(a)*spd, vy: Math.sin(a)*spd - 60, size: 3+Math.random()*4, life: 1.2, color: cols[i % cols.length] });
@@ -5223,7 +5323,7 @@
 
         if (cupAnim.active) {
           ctx.save(); ctx.translate(cupAnim.x, cupAnim.y); ctx.rotate(cupAnim.angle);
-          const g = ctx.createLinearGradient(-32,-40,32,40); g.addColorStop(0,"#753c1e"); g.addColorStop(1,"#2a1106");
+          const isXmasCup = felt.id === "felt_xmas"; const g = ctx.createLinearGradient(-32,-40,32,40); if (isXmasCup) { g.addColorStop(0,"#e6293d"); g.addColorStop(1,"#780b18"); } else { g.addColorStop(0,"#753c1e"); g.addColorStop(1,"#2a1106"); }
           ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-34,-38); ctx.lineTo(34,-38); ctx.lineTo(26,36); ctx.quadraticCurveTo(0,44,-26,36); ctx.closePath(); ctx.fill();
           ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
         }
@@ -5348,6 +5448,87 @@
         if (document.getElementById("dicePreviewModal").classList.contains("open") && typeof window._renderInspectorFrame === "function") {
           window._renderInspectorFrame(dt);
         }
+      }
+
+
+      const TROPHIES = [
+        { id: "t_rolls_100", title: "Lanceur Assidu", desc: "100 lancers effectués", check: () => state.totalRolls >= 100, reward: 150 },
+        { id: "t_poker_1", title: "Main de Maître", desc: "Obtenir 1 Poker (5 identiques)", check: () => (state.handCounts?.five_kind || 0) >= 1, reward: 250 },
+        { id: "t_duel_3", title: "Rival Redoutable", desc: "3 victoires en Duel IA", check: () => (state.duelWins || 0) >= 3, reward: 200 },
+        { id: "t_tourney_1", title: "Champion", desc: "Remporter 1 Tournoi", check: () => (state.tourneyWins || 0) >= 1, reward: 400 },
+        { id: "t_world_1", title: "Explorateur", desc: "Terminer 1 monde Histoire (10/10)", check: () => WORLDS.some((w) => getWorldDoneCount(w.id) >= 10), reward: 300 },
+        { id: "t_chips_5000", title: "Coffre Plein", desc: "Atteindre 5 000 jetons", check: () => state.chips >= 5000, reward: 250 }
+      ];
+      let local2pTurn = 1, local2pScores = [0, 0], yamsScores = {};
+
+      function checkTrophies() {
+        let newly = 0;
+        TROPHIES.forEach((tr) => { if (!state.unlockedTrophies.includes(tr.id) && tr.check()) { state.unlockedTrophies.push(tr.id); state.chips += tr.reward; newly++; } });
+        if (newly > 0) persist();
+      }
+      function renderTrophies() {
+        checkTrophies();
+        const g = document.getElementById("trophiesGrid"); if (!g) return;
+        g.innerHTML = TROPHIES.map((tr) => {
+          const ok = state.unlockedTrophies.includes(tr.id);
+          return `<div class="trophy-card ${ok ? "unlocked" : ""}"><div class="trophy-top"><span>${ok ? "🏆" : "🔒"} ${tr.title}</span><span>${ok ? "OK" : ""}</span></div><div class="trophy-desc">${tr.desc}</div><div class="trophy-reward">+${tr.reward} 🪙</div></div>`;
+        }).join("");
+      }
+      function pushHandHistory(label, pts) { state.handHistory = [...(state.handHistory || []), { label, pts }].slice(-5); renderHistoryStrip(); }
+      function renderHistoryStrip() {
+        const el = document.getElementById("historyStrip"); if (!el) return;
+        const list = state.handHistory || [];
+        el.innerHTML = list.length ? list.map((h) => `<span class="hist-pill">${h.label} <strong>+${h.pts}</strong></span>`).join("") : `<span class="hist-pill">Historique : aucune main validée</span>`;
+      }
+      function playXmasBells() {
+        if (!state.soundEnabled || !state.xmasBellsEnabled) return;
+        const c = audio.ensure(); if (!c) return;
+        const t0 = c.currentTime;
+        [1046.5, 1318.5, 1567.98].forEach((freq, i) => {
+          const t = t0 + i * 0.055, o = c.createOscillator(), g = c.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+          o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.24);
+        });
+      }
+      function renderYamsModal() {
+        const g = document.getElementById("yamsGrid"); if (!g) return;
+        const ev = hasRolled ? evaluateValues(dice.map((d) => d.value)) : null;
+        const rows = [
+          ["pair", "Paire", ev && ev.rank >= 1 ? ev.score : 0],
+          ["two_pair", "Double Paire", ev && ev.rank >= 2 ? ev.score : 0],
+          ["three_kind", "Brelan", ev && ev.rank >= 3 ? ev.score : 0],
+          ["all_odd", "Tous Impairs", ev && ev.key === "all_odd" ? ev.score : 0],
+          ["all_even", "Tous Pairs", ev && ev.key === "all_even" ? ev.score : 0],
+          ["small_straight", "Petite Suite", ev && ev.key === "small_straight" ? 80 : 0],
+          ["big_straight", "Grande Suite", ev && ev.key === "big_straight" ? 100 : 0],
+          ["full_house", "Full", ev && ev.key === "full_house" ? ev.score : 0],
+          ["four_kind", "Carré", ev && ev.key === "four_kind" ? ev.score : 0],
+          ["five_kind", "Poker", ev && ev.key === "five_kind" ? ev.score : 0],
+          ["chance", "Chance (Σ)", dice.reduce((a, d) => a + d.value, 0) * 3],
+          ["bonus_xmas", "Bonus Noël", 45]
+        ];
+        g.innerHTML = rows.map(([k, lbl, pot]) => {
+          const used = Object.prototype.hasOwnProperty.call(yamsScores, k);
+          return `<button class="yams-cell ${used ? "used" : ""}" data-yk="${k}" data-yp="${pot}" type="button"><span>${lbl}</span><strong>${used ? yamsScores[k] : pot}</strong></button>`;
+        }).join("");
+        g.querySelectorAll("[data-yk]").forEach((btn) => {
+          const k = btn.dataset.yk, pot = parseInt(btn.dataset.yp, 10);
+          if (Object.prototype.hasOwnProperty.call(yamsScores, k)) return;
+          btn.onclick = () => {
+            yamsScores[k] = pot; gameScore += pot; pushHandHistory(`Yams:${k}`, pot);
+            closeModal("yamsModal");
+            if (Object.keys(yamsScores).length >= 12) {
+              state.chips += Math.round(gameScore / 8); persist(); checkTrophies();
+              document.getElementById("endTitle").textContent = "Feuille Yams complète !";
+              document.getElementById("endScore").textContent = `${gameScore} pts`;
+              document.getElementById("endDetails").textContent = "12 cases remplies.";
+              document.getElementById("endReplayBtn").textContent = "Nouvelle feuille";
+              document.getElementById("endReplayBtn").onclick = () => { closeModal("endModal"); yamsScores = {}; gameScore = 0; resetRound(); updateUI(); };
+              openModal("endModal");
+            } else { round += 1; resetRound(); updateUI(); }
+          };
+        });
       }
 
       function loop(now) { const dt = Math.min(0.035, (now - lastT) / 1000); lastT = now; step(dt); render(); requestAnimationFrame(loop); }
@@ -5641,7 +5822,7 @@
         free.forEach((d) => { d.targetValue = randomDieValue(); d.targetQ = targetQuatForValue(d.targetValue, (Math.random()-0.5)*0.42); });
         isRolling = true; rollElapsed = 0; hasRolled = true; rollsLeft -= 1; state.totalRolls += 1; persist();
         ui.resultBar.classList.remove("strong"); ui.resultHand.textContent = "Lancer en cours..."; ui.resultHint.textContent = "Les dés 3D roulent..."; ui.resultPts.textContent = "—";
-        audio.cup();
+        audio.cup(); if (getCurrentFelt().id === "felt_xmas") playXmasBells();
         if (state.cupEnabled) cupAnim = { active: true, t: 0, x: (playBounds.left+playBounds.right)/2, y: playBounds.top+48, angle: 0, released: false, impulse: { x: ix, y: iy } };
         else launchDicePhysics(ix, iy);
         updateUI();
@@ -6109,7 +6290,7 @@
         else { streakCount = 0; questStreak = 0; }
         const mult = (mode === "story" || mode === "tournament") ? 1 : STREAK_MULTS[streakCount];
         const pts = Math.round(currentEval.score * mult);
-        gameScore += pts; state.totalScore += pts;
+        gameScore += pts; state.totalScore += pts; pushHandHistory(currentEval.name, pts); checkTrophies();
         state.handCounts[currentEval.key] = (state.handCounts[currentEval.key] || 0) + 1;
         if (mode === "free" && gameScore > state.bestScoreFree) state.bestScoreFree = gameScore;
         if (mode !== "story" && mode !== "tournament" && currentBet > 0) {
@@ -6550,7 +6731,7 @@
 
         const fg = document.getElementById("feltGrid"); fg.innerHTML = "";
         ALL_FELTS.forEach((f) => {
-          const unlocked = !f.worldId || getWorldDoneCount(f.worldId) >= 1;
+          const unlocked = (!f.worldId || getWorldDoneCount(f.worldId) >= 1) && (!f.cost || (state.unlockedFelts || []).includes(f.id));
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = `felt-card ${state.activeFelt === f.id ? "active" : ""} ${unlocked ? "" : "locked"}`;
@@ -6559,7 +6740,7 @@
             <canvas class="felt-thumb" width="108" height="72"></canvas>
             <div class="felt-card-info">
               <span class="felt-card-name">${f.name}${unlocked ? "" : " 🔒"}</span>
-              <span class="felt-card-sub">${f.motifLbl || "Classique"}${unlocked ? "" : " · Niv. 1"}</span>
+              <span class="felt-card-sub">${f.motifLbl || "Classique"}${unlocked ? "" : (f.cost ? " · Toucher pour acheter" : " · Niv. 1")}</span>
             </div>
           `;
           const fc = btn.querySelector("canvas").getContext("2d");
@@ -6568,11 +6749,13 @@
           rg.addColorStop(0, "rgba(255,244,210,0.18)"); rg.addColorStop(1, "rgba(0,0,0,0.45)");
           fc.fillStyle = rg; fc.fillRect(0, 0, 108, 72);
           drawFeltEmblem(fc, f, 108, 72, { mini: true, dpr: 1 });
-          if (unlocked) {
-            btn.onclick = () => {
-              state.activeFelt = f.id; feltPatternId = null; feltArtKey = null; rebuildAmbient(); persist(); renderCollection(); syncSettings(); updateUI(); render();
-            };
-          }
+          btn.onclick = () => {
+            if (!unlocked && f.cost && state.chips >= f.cost) {
+              state.chips -= f.cost; state.unlockedFelts = [...new Set([...(state.unlockedFelts || []), f.id])];
+              audio.fanfare("good");
+            } else if (!unlocked) return;
+            state.activeFelt = f.id; feltPatternId = null; feltArtKey = null; rebuildAmbient(); persist(); renderCollection(); syncSettings(); updateUI(); render();
+          };
           fg.appendChild(btn);
         });
       }
@@ -6647,9 +6830,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v14';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v15';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js (v14 network-first) téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v15 network-first) téléchargé !";
       };
 
       let ptr = null;
@@ -7010,6 +7193,38 @@
         else { state=defaultState(); feltPatternId=null; persist(); resetArmed=false; rWarn.style.display="none"; rCan.style.display="none"; rBtn.textContent="Réinitialiser"; refreshDiceScale(); switchMode("10"); }
       };
       rCan.onclick = () => { resetArmed=false; rWarn.style.display="none"; rCan.style.display="none"; rBtn.textContent="Réinitialiser"; };
+
+
+      renderHistoryStrip();
+      document.getElementById("jokerBtn").onclick = () => {
+        if (isRolling || cupAnim.active || iaBusy || state.chips < 75) return;
+        state.chips -= 75;
+        if (rollsLeft < 3) rollsLeft += 1;
+        else { const free = dice.filter((d) => !d.held); if (free.length) { free[0].targetValue = randomDieValue(); free[0].targetQ = targetQuatForValue(free[0].targetValue, 0); isRolling = true; rollElapsed = 0; } }
+        persist(); updateUI();
+      };
+      document.getElementById("endShareBtn").onclick = () => {
+        const txt = `MotionX Poker 3D — ${document.getElementById("endTitle").textContent} : ${document.getElementById("endScore").textContent}`;
+        if (navigator.share) navigator.share({ title: "MotionX Poker 3D", text: txt }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      };
+      document.getElementById("menuTrophiesBtn").onclick = () => { closeModal("settingsModal"); renderTrophies(); openModal("trophiesModal"); };
+      document.getElementById("menuTutBtn").onclick = () => { closeModal("settingsModal"); openModal("tutorialModal"); };
+      const bellsBtn = document.getElementById("setXmasBellsBtn");
+      bellsBtn.onclick = () => { state.xmasBellsEnabled = !state.xmasBellsEnabled; bellsBtn.classList.toggle("active", state.xmasBellsEnabled); bellsBtn.innerHTML = `<span class="toggle-dot"></span>${state.xmasBellsEnabled ? "Actif" : "OFF"}`; persist(); };
+      const fxBtn = document.getElementById("setXmasFxBtn");
+      fxBtn.onclick = () => { state.xmasFxEnabled = !state.xmasFxEnabled; fxBtn.classList.toggle("active", state.xmasFxEnabled); fxBtn.innerHTML = `<span class="toggle-dot"></span>${state.xmasFxEnabled ? "Actif" : "OFF"}`; persist(); };
+      document.getElementById("validateBtn").onclick = async () => {
+        if (mode === "yams" && hasRolled && !lastRoundValidated) { renderYamsModal(); openModal("yamsModal"); return; }
+        await onValidateOrNext();
+        if (mode === "local2p" && lastRoundValidated && currentEval) {
+          local2pScores[local2pTurn - 1] += currentEval.score;
+          local2pTurn = local2pTurn === 1 ? 2 : 1;
+          const bTxt = document.getElementById("local2pTurnTxt"); const bSc = document.getElementById("local2pScoresTxt");
+          if (bTxt) bTxt.innerHTML = `Tour de <strong>Joueur ${local2pTurn}</strong>`;
+          if (bSc) bSc.textContent = `J1: ${local2pScores[0]} · J2: ${local2pScores[1]}`;
+        }
+      };
 
       window.addEventListener("resize", resizeCanvas);
       window.addEventListener("load", () => { resizeCanvas(); rebuildAmbient(); syncSettings(); updateUI(); if (!hasRolled) ui.resultHint.textContent = idleHintText(); requestAnimationFrame(loop); });
