@@ -1144,7 +1144,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v17</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v18</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -4108,6 +4108,137 @@
       const FACE_TEX_CACHE = new Map();
       const FACE_TEX_MAX = 180;
 
+
+      /* Faces 9 (1), 10 (2) et As (6) façon vraies cartes de poker + variante Noël (xmas_*) */
+      function drawCardNumeralFace(c, fVal, ds) {
+        const isXmas = ds.series === "xmas";
+        const label = CARD_LABELS[fVal] || String(fVal);
+        const frameCol = isXmas ? "#c99b32" : (ds.borderColor || ds.accentColor || "#d4af37");
+        const rankInk = isXmas
+          ? (fVal === 1 ? "#1b5e34" : (fVal === 2 ? "#c98b18" : "#8f6510"))
+          : (fVal === 1 ? "#1e1b18" : (fVal === 2 ? "#a81d2d" : "#152b54"));
+        const pipCol = isXmas
+          ? (fVal === 1 ? "#b81c2e" : (fVal === 2 ? "#c98b18" : "#d4a22c"))
+          : (fVal === 1 ? "#1e1b18" : (fVal === 2 ? "#b51e2e" : "#d4af37"));
+
+        c.save();
+        // Plaque parchemin ivoire identique aux figures V / D / R
+        _rr(c, -0.83, -0.83, 1.66, 1.66, 0.21);
+        const bgGrad = c.createRadialGradient(0, -0.08, 0.08, 0, 0.04, 1.05);
+        bgGrad.addColorStop(0, "#fffdf5");
+        bgGrad.addColorStop(1, isXmas ? "#f2e5c9" : "#ede0c4");
+        c.fillStyle = bgGrad;
+        c.fill();
+
+        // Double cadre intérieur fin
+        _rr(c, -0.83, -0.83, 1.66, 1.66, 0.21);
+        c.strokeStyle = frameCol; c.lineWidth = 0.055; c.stroke();
+        _rr(c, -0.77, -0.77, 1.54, 1.54, 0.17);
+        c.strokeStyle = isXmas ? "rgba(27,94,52,0.45)" : "rgba(180,140,60,0.48)"; c.lineWidth = 0.018; c.stroke();
+
+        // Index de coin symétriques (4 coins : haut normal, bas inversé 180°)
+        const drawCorner = (x, y, rot) => {
+          c.save();
+          c.translate(x, y);
+          if (rot) c.rotate(Math.PI);
+          c.textAlign = "center"; c.textBaseline = "middle";
+          c.font = fVal === 2 ? "900 0.24px Georgia, serif" : "900 0.26px Georgia, serif";
+          c.fillStyle = rankInk;
+          c.fillText(label, 0, 0);
+          c.restore();
+        };
+        drawCorner(-0.56, -0.57, false);
+        drawCorner(0.56, -0.57, false);
+        drawCorner(-0.56, 0.57, true);
+        drawCorner(0.56, 0.57, true);
+
+        // Décor central selon la valeur (9, 10, As)
+        if (fVal === 6) {
+          if (isXmas) {
+            // Option B — As Étoile de Noël dorée 8 branches
+            c.save();
+            const gStar = c.createRadialGradient(0, 0, 0.06, 0, 0, 0.62);
+            gStar.addColorStop(0, "#fff2ad");
+            gStar.addColorStop(0.55, "#e6b83c");
+            gStar.addColorStop(1, "#9e6d10");
+            _starPath(c, 0, 0, 8, 0.60, 0.24);
+            c.fillStyle = gStar; c.fill();
+            c.strokeStyle = "#7a520c"; c.lineWidth = 0.022; c.stroke();
+            c.beginPath(); c.arc(0, 0, 0.24, 0, Math.PI * 2);
+            c.fillStyle = "#fffaf0"; c.fill();
+            c.strokeStyle = "#b5841e"; c.lineWidth = 0.028; c.stroke();
+            c.restore();
+          } else {
+            // Option A — As médaillon bleu nuit & couronne de laurier dorée
+            c.save();
+            c.beginPath(); c.arc(0, 0, 0.44, 0, Math.PI * 2);
+            const gMed = c.createRadialGradient(-0.08, -0.10, 0.05, 0, 0, 0.46);
+            gMed.addColorStop(0, "#244780");
+            gMed.addColorStop(1, "#0e1d3b");
+            c.fillStyle = gMed; c.fill();
+            c.strokeStyle = "#d4af37"; c.lineWidth = 0.045; c.stroke();
+            c.beginPath(); c.arc(0, 0, 0.36, 0, Math.PI * 2);
+            c.strokeStyle = "rgba(245,216,124,0.55)"; c.lineWidth = 0.018; c.stroke();
+            // Petits rameaux de laurier latéraux
+            c.strokeStyle = "#c99a2e"; c.lineWidth = 0.026;
+            c.beginPath(); c.arc(0, 0, 0.50, Math.PI * 0.62, Math.PI * 1.38); c.stroke();
+            c.beginPath(); c.arc(0, 0, 0.50, -Math.PI * 0.38, Math.PI * 0.38); c.stroke();
+            c.restore();
+          }
+          c.textAlign = "center"; c.textBaseline = "middle";
+          c.font = "900 0.54px Georgia, serif";
+          c.fillStyle = isXmas ? "#8f6510" : "#f5d470";
+          c.fillText("A", 0, 0.02);
+        } else {
+          // 9 et 10 : grand chiffre serif + ornements latéraux
+          c.textAlign = "center"; c.textBaseline = "middle";
+          c.font = fVal === 2 ? "900 0.72px Georgia, serif" : "900 0.80px Georgia, serif";
+          c.fillStyle = rankInk;
+          c.fillText(label, 0, 0.03);
+
+          // Ornements latéraux (trèfles/carreaux en classique, houx/flocons en Noël)
+          [-0.50, 0.50].forEach((ox) => {
+            c.save();
+            c.translate(ox, 0);
+            if (isXmas && fVal === 1) {
+              // Feuilles de houx + baie rouge
+              c.fillStyle = "#1d7a3e";
+              c.beginPath(); c.ellipse(-0.04, -0.04, 0.07, 0.035, -0.6, 0, Math.PI * 2); c.fill();
+              c.beginPath(); c.ellipse(0.04, -0.04, 0.07, 0.035, 0.6, 0, Math.PI * 2); c.fill();
+              c.fillStyle = "#c91e34";
+              c.beginPath(); c.arc(0, 0.01, 0.032, 0, Math.PI * 2); c.fill();
+            } else if (isXmas && fVal === 2) {
+              // Petit flocon doré
+              c.strokeStyle = "#d4a22c"; c.lineWidth = 0.022;
+              for (let i = 0; i < 3; i++) {
+                const a = (i * Math.PI) / 3;
+                c.beginPath(); c.moveTo(-Math.cos(a)*0.08, -Math.sin(a)*0.08); c.lineTo(Math.cos(a)*0.08, Math.sin(a)*0.08); c.stroke();
+              }
+            } else if (fVal === 1) {
+              // Trèfle (9)
+              c.fillStyle = pipCol;
+              c.beginPath(); c.arc(0, -0.055, 0.046, 0, Math.PI * 2); c.fill();
+              c.beginPath(); c.arc(-0.05, 0.015, 0.046, 0, Math.PI * 2); c.fill();
+              c.beginPath(); c.arc(0.05, 0.015, 0.046, 0, Math.PI * 2); c.fill();
+              c.fillRect(-0.015, 0.02, 0.03, 0.08);
+            } else {
+              // Carreau (10)
+              c.fillStyle = pipCol;
+              c.beginPath(); c.moveTo(0, -0.10); c.lineTo(0.075, 0); c.lineTo(0, 0.10); c.lineTo(-0.075, 0); c.closePath(); c.fill();
+            }
+            c.restore();
+          });
+
+          // Fines arabesques haut/bas
+          c.strokeStyle = isXmas ? "#c99b32" : "rgba(180,140,60,0.65)";
+          c.lineWidth = 0.02;
+          [-0.44, 0.44].forEach((ay) => {
+            c.beginPath(); c.moveTo(-0.26, ay); c.quadraticCurveTo(0, ay + (ay < 0 ? -0.06 : 0.06), 0.26, ay); c.stroke();
+          });
+        }
+        c.restore();
+      }
+
       function getCachedFaceCanvas(ds, fVal, themeId, silhouette, showSilQ, texSize) {
         const isCards = state.faceMode === "cards";
         const isCourt = isCards && (fVal === 3 || fVal === 4 || fVal === 5);
@@ -4177,15 +4308,7 @@
             if (isReindeer1) {
               drawReindeerFace1(fc, ds);
             } else if (isCards) {
-              const _cc = pickCardColors(ds);
-              fc.textAlign = "center"; fc.textBaseline = "middle";
-              if (_cc.halo) {
-                fc.strokeStyle = _cc.halo; fc.lineWidth = 0.14; fc.lineJoin = "round";
-                fc.font = "800 0.9px Georgia, serif"; fc.strokeText(CARD_LABELS[fVal], 0, -0.08);
-              }
-              fc.fillStyle = fVal === 6 ? _cc.hi : _cc.main;
-              fc.font = "800 0.9px Georgia, serif"; fc.fillText(CARD_LABELS[fVal], 0, -0.08);
-              fc.font = "700 0.45px sans-serif"; fc.fillText(CARD_SUITS[fVal], 0, 0.52);
+              drawCardNumeralFace(fc, fVal, ds);
             } else {
               (PIP_MAP[fVal] || PIP_MAP[1]).forEach(([px, py]) => {
                 if (ds.pipHalo) {
@@ -6859,9 +6982,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v17';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v18';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js (v17 network-first) téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v18 network-first) téléchargé !";
       };
 
       let ptr = null;
