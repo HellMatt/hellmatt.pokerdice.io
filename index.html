@@ -848,6 +848,7 @@
       font-size: 0.72rem; cursor: pointer; color: var(--ivory);
     }
     .yams-cell.used { opacity: 0.62; cursor: default; border-color: rgba(123, 224, 162, 0.35); background: rgba(28, 72, 46, 0.22); }
+    .yams-cell.crossed { opacity: 0.45; text-decoration: line-through; border-color: rgba(240, 125, 125, 0.35); }
     .yams-cell strong { color: var(--brass-bright); font-variant-numeric: tabular-nums; }
     .tutorial-steps { display: flex; flex-direction: column; gap: 8px; }
     .tut-step { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.32); font-size: 0.78rem; line-height: 1.45; }
@@ -1142,7 +1143,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v15</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v16</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -1236,6 +1237,7 @@
             <button class="buy-btn" id="dlHtmlBtn" type="button">index.html</button>
             <button class="chip-btn" id="dlManifestBtn" type="button">manifest.json</button>
             <button class="chip-btn" id="dlSwBtn" type="button">sw.js</button>
+            <button class="chip-btn" id="clearCacheBtn" type="button">Vider cache</button>
           </div>
           <span id="pwaStatus" style="display:block;font-size:0.68rem;color:var(--ok);margin-top:4px;"></span>
         </div>
@@ -3301,7 +3303,8 @@
         { id: "q12", title: "Équilibre Impair", desc: "5 dés impairs (1, 3, 5)", rounds: 2, maxRolls: 3, type: "hand_set", set: ["all_odd"], reward: 260 },
         { id: "q13", title: "Nuit de Noël", desc: "Full ou mieux en 2 manches", rounds: 2, maxRolls: 3, type: "hand_set", set: ["full_house", "four_kind", "five_kind"], reward: 320 },
         { id: "q14", title: "Traîneau Rapide", desc: "Suite en 1 lancer max", rounds: 2, maxRolls: 1, type: "hand_set", set: ["small_straight", "big_straight"], reward: 360 },
-        { id: "q15", title: "Renne Étoilé", desc: "300 pts en 2 manches", rounds: 2, maxRolls: 3, type: "score_target", target: 300, reward: 400 }
+        { id: "q15", title: "Renne Étoilé", desc: "300 pts en 2 manches", rounds: 2, maxRolls: 3, type: "score_target", target: 300, reward: 400 },
+        { id: "q16", title: "Traîneau du Renne", desc: "Obtenir au moins deux 1 (Rennes)", rounds: 2, maxRolls: 3, type: "min_ones", target: 2, reward: 420 }
       ];
 
       const TOURNEY_TIERS = [
@@ -5325,7 +5328,13 @@
           ctx.save(); ctx.translate(cupAnim.x, cupAnim.y); ctx.rotate(cupAnim.angle);
           const isXmasCup = felt.id === "felt_xmas"; const g = ctx.createLinearGradient(-32,-40,32,40); if (isXmasCup) { g.addColorStop(0,"#e6293d"); g.addColorStop(1,"#780b18"); } else { g.addColorStop(0,"#753c1e"); g.addColorStop(1,"#2a1106"); }
           ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-34,-38); ctx.lineTo(34,-38); ctx.lineTo(26,36); ctx.quadraticCurveTo(0,44,-26,36); ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+          ctx.strokeStyle = isXmasCup ? "#fff8eb" : "#d4af37"; ctx.lineWidth = isXmasCup ? 3 : 2; ctx.stroke();
+          if (isXmasCup) {
+            ctx.fillStyle = "#fff8eb";
+            ctx.beginPath(); ctx.roundRect(-37, -44, 74, 11, 5); ctx.fill();
+            ctx.beginPath(); ctx.arc(0, 44, 7.5, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
         }
 
         particles.forEach((p) => {
@@ -5510,13 +5519,15 @@
         ];
         g.innerHTML = rows.map(([k, lbl, pot]) => {
           const used = Object.prototype.hasOwnProperty.call(yamsScores, k);
-          return `<button class="yams-cell ${used ? "used" : ""}" data-yk="${k}" data-yp="${pot}" type="button"><span>${lbl}</span><strong>${used ? yamsScores[k] : pot}</strong></button>`;
+          const crossed = used && yamsScores[k] === 0;
+          return `<button class="yams-cell ${used ? "used" : ""} ${crossed ? "crossed" : ""}" data-yk="${k}" data-yp="${pot}" type="button"><span>${lbl}</span><strong>${used ? yamsScores[k] : pot}</strong></button>`;
         }).join("");
         g.querySelectorAll("[data-yk]").forEach((btn) => {
           const k = btn.dataset.yk, pot = parseInt(btn.dataset.yp, 10);
           if (Object.prototype.hasOwnProperty.call(yamsScores, k)) return;
           btn.onclick = () => {
-            yamsScores[k] = pot; gameScore += pot; pushHandHistory(`Yams:${k}`, pot);
+            const valToWrite = pot > 0 ? pot : 0;
+            yamsScores[k] = valToWrite; gameScore += valToWrite; pushHandHistory(valToWrite ? `Yams:${k}` : `Barré:${k}`, valToWrite);
             closeModal("yamsModal");
             if (Object.keys(yamsScores).length >= 12) {
               state.chips += Math.round(gameScore / 8); persist(); checkTrophies();
@@ -6311,7 +6322,8 @@
         } else if (mode === "quest" && activeQuest) {
           const ok = (activeQuest.type === "hand_min" && currentEval.rank >= activeQuest.target) ||
                      (activeQuest.type === "hand_set" && (activeQuest.set.includes(currentEval.key) || (currentEval.parityBonusKey && activeQuest.set.includes(currentEval.parityBonusKey)))) ||
-                     (activeQuest.type === "streak" && questStreak >= activeQuest.target);
+                     (activeQuest.type === "streak" && questStreak >= activeQuest.target) ||
+                     (activeQuest.type === "min_ones" && dice.filter((d) => d.value === 1).length >= activeQuest.target);
           if (ok) { completeQuest(activeQuest); return; }
         }
 
@@ -6830,9 +6842,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v15';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v16';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js (v15 network-first) téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v16 network-first) téléchargé !";
       };
 
       let ptr = null;
@@ -7196,6 +7208,40 @@
 
 
       renderHistoryStrip();
+
+      document.getElementById("clearCacheBtn").onclick = async () => {
+        try {
+          if (window.caches) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+          document.getElementById("pwaStatus").textContent = "Cache vidé ! Recharge la page.";
+        } catch { document.getElementById("pwaStatus").textContent = "Impossible de vider le cache."; }
+      };
+      window.addEventListener("keydown", (e) => {
+        if (document.querySelector(".modal-backdrop.open")) return;
+        if (e.code === "Space") { e.preventDefault(); rollDice(); }
+        else if (e.code === "Enter") { e.preventDefault(); document.getElementById("validateBtn").click(); }
+        else if (/^Digit[1-5]$/.test(e.code)) toggleHold(parseInt(e.code.slice(-1), 10) - 1);
+      });
+      const prevValidateHandler = document.getElementById("validateBtn").onclick;
+      document.getElementById("validateBtn").onclick = async () => {
+        const was2p = mode === "local2p";
+        const rBefore = round;
+        await prevValidateHandler();
+        if (was2p && lastRoundValidated && currentEval) {
+          if (rBefore >= 5) {
+            const winner = local2pScores[0] === local2pScores[1] ? "Égalité !" : (local2pScores[0] > local2pScores[1] ? "Joueur 1 gagne !" : "Joueur 2 gagne !");
+            document.getElementById("endTitle").textContent = winner;
+            document.getElementById("endScore").textContent = `${local2pScores[0]} - ${local2pScores[1]}`;
+            document.getElementById("endDetails").textContent = "Duel local en 5 manches terminé.";
+            document.getElementById("endReplayBtn").textContent = "Rejouer 2J";
+            document.getElementById("endReplayBtn").onclick = () => { closeModal("endModal"); switchMode("local2p"); };
+            openModal("endModal");
+          }
+        }
+      };
+
       document.getElementById("jokerBtn").onclick = () => {
         if (isRolling || cupAnim.active || iaBusy || state.chips < 75) return;
         state.chips -= 75;
