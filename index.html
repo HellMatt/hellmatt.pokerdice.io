@@ -1095,7 +1095,7 @@
 
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages</h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Menu &amp; Réglages <span style="font-family:var(--font-sans);font-size:0.65rem;font-weight:800;color:var(--ok);padding:2px 7px;border-radius:999px;background:rgba(123,224,162,0.14);border:1px solid rgba(123,224,162,0.38);vertical-align:middle;margin-left:4px;">v11</span></h2><button class="modal-close" data-close="settingsModal" type="button">×</button></div>
       <div class="modal-body">
         <div>
           <h3 class="sec-title">Outils rapides</h3>
@@ -1888,6 +1888,77 @@
         prestige:  { label: "Prestige",        V: "Paladin",        D: "Impératrice",        R: "Souverain" }
       };
 
+      const INK_COL = "#231610";
+
+      const COURT_CAST = {
+        classic_3: { role:"jack", bg:"arch", skin:"#f3c8a4", hair:"#5c3318", coat:"#c22434", trim:"#f2c14e", acc:"#1d3d7a", hat:"beret_plume", beard:"clean", prop:"halberd", eye:"#2c4a6e", sp:"" },
+        classic_4: { role:"queen", bg:"arch", skin:"#f6d2b6", hair:"#6b341a", coat:"#a81c30", trim:"#f5d470", acc:"#f0e2c6", hat:"queen_tiara", beard:"clean", prop:"rose", eye:"#2b5876", sp:"pearls" },
+        classic_5: { role:"king", bg:"arch", skin:"#efc09a", hair:"#5a341c", coat:"#b01e2e", trim:"#f7f3eb", acc:"#f2c144", hat:"king_crown", beard:"royal", prop:"scepter", eye:"#2d3e50", sp:"ermine" },
+        egypt_3: { role:"jack", bg:"sunburst", skin:"#c68b59", hair:"#171414", coat:"#f2ead7", trim:"#d9a63a", acc:"#1c4a9c", hat:"egypt_cap", beard:"clean", prop:"ankh", eye:"#1f1916", sp:"kohl" },
+        egypt_4: { role:"queen", bg:"sunburst", skin:"#c98f60", hair:"#141114", coat:"#f4eedc", trim:"#e6b83c", acc:"#176e7a", hat:"cleopatra_crown", beard:"clean", prop:"lotus", eye:"#1b4c4a", sp:"kohl" },
+        egypt_5: { role:"king", bg:"sunburst", skin:"#bf8352", hair:"#141214", coat:"#f2e7cc", trim:"#e6b83c", acc:"#1c428c", hat:"pharaoh_nemes", beard:"pharaoh", prop:"crook", eye:"#1d1916", sp:"kohl" },
+        france_3: { role:"jack", bg:"fleur", skin:"#f2c7a4", hair:"#4a2a16", coat:"#1d4587", trim:"#e8eef7", acc:"#d9303e", hat:"musketeer_hat", beard:"goatee", prop:"rapier", eye:"#2c4966", sp:"" },
+        france_4: { role:"queen", bg:"fleur", skin:"#f8dac6", hair:"#e4dcd0", coat:"#224a94", trim:"#f7f4ec", acc:"#d9455e", hat:"marquise_wig", beard:"clean", prop:"fan", eye:"#2c5d87", sp:"pearls" },
+        france_5: { role:"king", bg:"sunburst", skin:"#f0c29e", hair:"#5e3619", coat:"#1b3d85", trim:"#f7f2e6", acc:"#f2c13e", hat:"sun_crown", beard:"stache", prop:"scepter_lys", eye:"#3b2a1c", sp:"ermine" },
+        rome_3: { role:"jack", bg:"columns", skin:"#e6b48c", hair:"#3b2316", coat:"#9e1e26", trim:"#c99b44", acc:"#b5bcc7", hat:"galea_helm", beard:"stubble", prop:"gladius", eye:"#3b2a1d", sp:"" },
+        rome_4: { role:"queen", bg:"columns", skin:"#ecc09e", hair:"#6e321d", coat:"#f4ece0", trim:"#d4a23d", acc:"#6e1c47", hat:"laurel_queen", beard:"clean", prop:"olive", eye:"#3e4d30", sp:"pearls" },
+        rome_5: { role:"king", bg:"columns", skin:"#e4b28a", hair:"#4e3424", coat:"#6b183a", trim:"#e6b84c", acc:"#f4ece0", hat:"laurel_king", beard:"clean", prop:"eagle_staff", eye:"#382e24", sp:"" },
+        space_3: { role:"jack", bg:"stars", skin:"#ecc09e", hair:"#3d2518", coat:"#e8eef5", trim:"#36b6e6", acc:"#ff7a33", hat:"astro_helmet", beard:"clean", prop:"star_orb", eye:"#225c7a", sp:"" },
+        space_4: { role:"queen", bg:"stars", skin:"#edd4c8", hair:"#dce8f7", coat:"#23256e", trim:"#7ae8ff", acc:"#d96bff", hat:"star_tiara", beard:"clean", prop:"ring_orb", eye:"#3b82d6", sp:"stars" },
+        space_5: { role:"king", bg:"stars", skin:"#d9b8a6", hair:"#d8e6f5", coat:"#1c2254", trim:"#6ce6ff", acc:"#c97aff", hat:"orbital_crown", beard:"long_white", prop:"star_staff", eye:"#44d8f2", sp:"" },
+        usa_3: { role:"jack", bg:"stripes", skin:"#e4b086", hair:"#4f2c18", coat:"#6b4024", trim:"#d99e32", acc:"#c2242c", hat:"stetson", beard:"stache", prop:"sheriff_star", eye:"#3b4d3e", sp:"" },
+        usa_4: { role:"queen", bg:"sunburst", skin:"#78b5a4", hair:"#5c9e8d", coat:"#5e9e8e", trim:"#a2d6c6", acc:"#f2b838", hat:"liberty_crown", beard:"clean", prop:"torch", eye:"#24473e", sp:"" },
+        usa_5: { role:"king", bg:"stars", skin:"#f0c098", hair:"#1d1818", coat:"#f7f5f0", trim:"#f2c144", acc:"#c91e34", hat:"vegas_crown", beard:"clean", prop:"mic", eye:"#111111", sp:"shades" },
+        australia_3: { role:"jack", bg:"sunburst", skin:"#d69b6c", hair:"#4d2f1a", coat:"#8f6f44", trim:"#d9a452", acc:"#288f85", hat:"bush_hat", beard:"stubble", prop:"boomerang", eye:"#2d5c4e", sp:"" },
+        australia_4: { role:"queen", bg:"waves", skin:"#e4b48c", hair:"#a34a26", coat:"#167a80", trim:"#f2a488", acc:"#f5e6c4", hat:"coral_tiara", beard:"clean", prop:"pearl", eye:"#1b7d85", sp:"pearls" },
+        australia_5: { role:"king", bg:"sunburst", skin:"#cf9062", hair:"#472916", coat:"#7a3b20", trim:"#e6b048", acc:"#36b0a2", hat:"outback_crown", beard:"full_brown", prop:"sun_staff", eye:"#3d2a1b", sp:"" },
+        japan_3: { role:"jack", bg:"sakura", skin:"#f0ccb0", hair:"#181518", coat:"#8f1d24", trim:"#e6b84c", acc:"#242c44", hat:"kabuto", beard:"clean", prop:"katana", eye:"#1f1916", sp:"" },
+        japan_4: { role:"queen", bg:"sakura", skin:"#fcf2ea", hair:"#141118", coat:"#c92e4e", trim:"#f5a6b8", acc:"#f2d06b", hat:"kanzashi", beard:"clean", prop:"fan", eye:"#1c1414", sp:"geisha" },
+        japan_5: { role:"king", bg:"sakura", skin:"#ecc29e", hair:"#1a171a", coat:"#26315e", trim:"#e6b84c", acc:"#b82330", hat:"shogun_kabuto", beard:"goatee", prop:"war_fan", eye:"#1c1714", sp:"" },
+        nordic_3: { role:"jack", bg:"aurora", skin:"#ecc2a2", hair:"#b85a2a", coat:"#5c422c", trim:"#9da8b5", acc:"#6e4c2e", hat:"viking_helm", beard:"viking", prop:"axe", eye:"#3a739c", sp:"" },
+        nordic_4: { role:"queen", bg:"aurora", skin:"#f5d2ba", hair:"#f0d484", coat:"#465c78", trim:"#d8e4f0", acc:"#45c4b0", hat:"valkyrie_helm", beard:"clean", prop:"spear", eye:"#2d7da1", sp:"" },
+        nordic_5: { role:"king", bg:"aurora", skin:"#e8bea0", hair:"#d4dde6", coat:"#234057", trim:"#dfe8f0", acc:"#5ce8c6", hat:"ice_crown", beard:"long_white", prop:"frost_staff", eye:"#48a4c4", sp:"fur" },
+        brazil_3: { role:"jack", bg:"carnival", skin:"#b8784c", hair:"#1e1614", coat:"#158f48", trim:"#f5d43d", acc:"#1c5cd6", hat:"carnival_plumes", beard:"clean", prop:"maraca", eye:"#2b1b12", sp:"" },
+        brazil_4: { role:"queen", bg:"carnival", skin:"#b06e44", hair:"#1a1210", coat:"#1b6ed6", trim:"#f5d43d", acc:"#12a655", hat:"carnival_fan", beard:"clean", prop:"marigold", eye:"#261710", sp:"pearls" },
+        brazil_5: { role:"king", bg:"carnival", skin:"#bc7b50", hair:"#221815", coat:"#138544", trim:"#ffdf40", acc:"#144ec4", hat:"momo_crown", beard:"royal", prop:"diamond_staff", eye:"#2b1c12", sp:"ermine" },
+        mexico_3: { role:"jack", bg:"sunburst", skin:"#c98d60", hair:"#1c1512", coat:"#262124", trim:"#e6b84c", acc:"#c9242e", hat:"sombrero", beard:"stache", prop:"guitar", eye:"#241a14", sp:"" },
+        mexico_4: { role:"queen", bg:"sunburst", skin:"#f7f2e8", hair:"#1c1518", coat:"#9e1c4a", trim:"#f59e2d", acc:"#24a88b", hat:"catrina_flowers", beard:"clean", prop:"marigold", eye:"#1a1414", sp:"skull" },
+        mexico_5: { role:"king", bg:"sunburst", skin:"#b8784a", hair:"#1c1412", coat:"#1e7a5d", trim:"#e6b84c", acc:"#d93a2b", hat:"aztec_quetzal", beard:"clean", prop:"sun_disc", eye:"#241812", sp:"" },
+        greece_3: { role:"jack", bg:"waves", skin:"#e4b28a", hair:"#3a2418", coat:"#b57f38", trim:"#9e1e26", acc:"#d9c298", hat:"corinthian_helm", beard:"stubble", prop:"spear", eye:"#3b2d1e", sp:"" },
+        greece_4: { role:"queen", bg:"columns", skin:"#f0c8a8", hair:"#5c3318", coat:"#f4f6fa", trim:"#d9b44a", acc:"#1d5ea8", hat:"athena_diadem", beard:"clean", prop:"olive", eye:"#38618a", sp:"" },
+        greece_5: { role:"king", bg:"waves", skin:"#eac09e", hair:"#edf2f7", coat:"#f5f8fc", trim:"#2b6eb8", acc:"#f2c844", hat:"laurel_king", beard:"long_white", prop:"bolt", eye:"#2b80d6", sp:"" },
+        india_3: { role:"jack", bg:"sunburst", skin:"#b5774b", hair:"#1c1414", coat:"#d96e1c", trim:"#f5d470", acc:"#9e1c47", hat:"turban_prince", beard:"stache", prop:"scroll", eye:"#241712", sp:"" },
+        india_4: { role:"queen", bg:"sunburst", skin:"#c28354", hair:"#181112", coat:"#b01e4a", trim:"#f5c852", acc:"#1c854e", hat:"sari_tikka", beard:"clean", prop:"lotus", eye:"#261712", sp:"bindi" },
+        india_5: { role:"king", bg:"sunburst", skin:"#b07246", hair:"#1a1414", coat:"#8a1b3c", trim:"#f5c84c", acc:"#148850", hat:"turban_maha", beard:"royal", prop:"scepter", eye:"#221610", sp:"pearls" },
+        uk_3: { role:"jack", bg:"arch", skin:"#f2c9aa", hair:"#4a2a18", coat:"#c21e2e", trim:"#f7f5f0", acc:"#162447", hat:"bearskin", beard:"clean", prop:"halberd", eye:"#2c4c70", sp:"" },
+        uk_4: { role:"queen", bg:"arch", skin:"#f7d5be", hair:"#9e4020", coat:"#8f192b", trim:"#f7f2e6", acc:"#e6b84c", hat:"tudor_hood", beard:"clean", prop:"rose", eye:"#346482", sp:"pearls" },
+        uk_5: { role:"king", bg:"arch", skin:"#efc2a0", hair:"#61361c", coat:"#8f1928", trim:"#f7f3eb", acc:"#e6b84c", hat:"st_edward_crown", beard:"royal", prop:"orb", eye:"#2e4866", sp:"ermine" },
+        canada_3: { role:"jack", bg:"forest", skin:"#e8b896", hair:"#4d2c18", coat:"#c2242a", trim:"#5c361a", acc:"#262322", hat:"mountie_hat", beard:"stache", prop:"maple_leaf", eye:"#30574a", sp:"" },
+        canada_4: { role:"queen", bg:"forest", skin:"#f6d2ba", hair:"#6e381e", coat:"#b51c28", trim:"#f7f4ee", acc:"#e6b84c", hat:"maple_tiara", beard:"clean", prop:"maple_leaf", eye:"#3c6e5c", sp:"fur" },
+        canada_5: { role:"king", bg:"forest", skin:"#eab996", hair:"#5a321a", coat:"#9e1c26", trim:"#f2ede4", acc:"#d9a238", hat:"maple_crown", beard:"full_brown", prop:"acorn_staff", eye:"#304c5c", sp:"fur" },
+        pirate_3: { role:"jack", bg:"waves", skin:"#d99e74", hair:"#241916", coat:"#f2ede4", trim:"#c2242e", acc:"#2b3847", hat:"bandana", beard:"goatee", prop:"cutlass", eye:"#2c211a", sp:"earring" },
+        pirate_4: { role:"queen", bg:"waves", skin:"#e3ae88", hair:"#2d1a16", coat:"#7a1b2a", trim:"#e6b44c", acc:"#2a2326", hat:"tricorne", beard:"clean", prop:"spyglass", eye:"#3b6154", sp:"earring" },
+        pirate_5: { role:"king", bg:"waves", skin:"#d4966c", hair:"#2a1c16", coat:"#1f2430", trim:"#e6b44c", acc:"#9e1e26", hat:"captain_tricorne", beard:"royal", prop:"cutlass", eye:"#241b16", sp:"eyepatch" },
+        atlantis_3: { role:"jack", bg:"waves", skin:"#a4d8d4", hair:"#1b6e75", coat:"#1c5e7d", trim:"#72f0dc", acc:"#d9b44a", hat:"triton_fin", beard:"clean", prop:"harpoon", eye:"#0f4d5e", sp:"" },
+        atlantis_4: { role:"queen", bg:"waves", skin:"#b8e3e0", hair:"#149c96", coat:"#126b82", trim:"#9ff7eb", acc:"#f29eb0", hat:"coral_tiara", beard:"clean", prop:"pearl", eye:"#0d6e78", sp:"pearls" },
+        atlantis_5: { role:"king", bg:"waves", skin:"#9ecac9", hair:"#e0f2f0", coat:"#0f4263", trim:"#5cf0df", acc:"#e6b84c", hat:"atlantis_crown", beard:"long_white", prop:"trident", eye:"#16879c", sp:"" },
+        wood_3: { role:"jack", bg:"forest", skin:"#e8b994", hair:"#543218", coat:"#245934", trim:"#8a5a2c", acc:"#d9a24c", hat:"hood", beard:"clean", prop:"bow", eye:"#2e5e38", sp:"" },
+        wood_4: { role:"queen", bg:"forest", skin:"#eccca8", hair:"#2b6b36", coat:"#2b753c", trim:"#b8d97c", acc:"#e6b44c", hat:"dryad_wreath", beard:"clean", prop:"leaf_sprig", eye:"#2b7838", sp:"" },
+        wood_5: { role:"king", bg:"forest", skin:"#d9b292", hair:"#473322", coat:"#3b4f26", trim:"#9c6d36", acc:"#d9b44a", hat:"stag_crown", beard:"full_brown", prop:"acorn_staff", eye:"#366e3a", sp:"" },
+        metal_3: { role:"jack", bg:"forge", skin:"#e4b998", hair:"#3d291a", coat:"#788496", trim:"#b8c4d4", acc:"#a82430", hat:"knight_bascinet", beard:"stubble", prop:"sword", eye:"#324c66", sp:"" },
+        metal_4: { role:"queen", bg:"forge", skin:"#ebd0b8", hair:"#342826", coat:"#5c6675", trim:"#d4deeb", acc:"#b02432", hat:"iron_coronet", beard:"clean", prop:"shield", eye:"#365066", sp:"" },
+        metal_5: { role:"king", bg:"forge", skin:"#d99e7a", hair:"#3a2216", coat:"#3d424a", trim:"#e67b24", acc:"#d9a844", hat:"forge_crown", beard:"royal", prop:"hammer", eye:"#c44618", sp:"" },
+        harlequin_3: { role:"jack", bg:"diamond", skin:"#f5ccb0", hair:"#54301c", coat:"#c22434", trim:"#f2c144", acc:"#1b4494", hat:"jester_cap", beard:"clean", prop:"marotte", eye:"#2c4870", sp:"" },
+        harlequin_4: { role:"queen", bg:"diamond", skin:"#f8d4bc", hair:"#7a2c1c", coat:"#1b4494", trim:"#f2c144", acc:"#c22434", hat:"colombine_cap", beard:"clean", prop:"rose", eye:"#24476e", sp:"mask" },
+        harlequin_5: { role:"king", bg:"diamond", skin:"#efc09e", hair:"#3d2418", coat:"#c22434", trim:"#f5d44c", acc:"#1a46a6", hat:"carnival_crown", beard:"royal", prop:"diamond_staff", eye:"#24385c", sp:"split" },
+        bicolor_3: { role:"jack", bg:"checker", skin:"#eec4a4", hair:"#2e1e18", coat:"#b51c2e", trim:"#e6b84c", acc:"#1c1c22", hat:"duelist_hat", beard:"stache", prop:"rapier", eye:"#242428", sp:"split" },
+        bicolor_4: { role:"queen", bg:"checker", skin:"#f6d8c4", hair:"#261c1a", coat:"#f2ede4", trim:"#c99a32", acc:"#1e1e24", hat:"chess_queen", beard:"clean", prop:"orb", eye:"#222228", sp:"split" },
+        bicolor_5: { role:"king", bg:"checker", skin:"#ecc2a4", hair:"#5c5c66", coat:"#1e1e24", trim:"#f2ede4", acc:"#d9ab38", hat:"chess_king", beard:"royal", prop:"scepter", eye:"#222228", sp:"split" },
+        prestige_3: { role:"jack", bg:"arch", skin:"#f3cba8", hair:"#8f622a", coat:"#f7f5f0", trim:"#f2c84c", acc:"#2454a8", hat:"paladin_circlet", beard:"clean", prop:"crystal_sword", eye:"#2a64a8", sp:"" },
+        prestige_4: { role:"queen", bg:"arch", skin:"#f7d6c0", hair:"#e6dcd0", coat:"#4d1e78", trim:"#f5d45e", acc:"#7ce8ff", hat:"prestige_tiara", beard:"clean", prop:"star_orb", eye:"#5c36a8", sp:"pearls" },
+        prestige_5: { role:"king", bg:"arch", skin:"#efc09c", hair:"#472c1c", coat:"#42165c", trim:"#f5d45c", acc:"#8be8ff", hat:"prism_crown", beard:"royal", prop:"orb", eye:"#3a265c", sp:"ermine" }
+      };
+
       function getCardThemeMeta(themeId) {
         return CARD_THEMES[themeId] || CARD_THEMES.classic;
       }
@@ -1921,6 +1992,14 @@
         const la = _hexLum(a), lb = _hexLum(b);
         return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
       }
+      function _shadeHex(h, amt) {
+        if (!h || h[0] !== "#" || h.length !== 7) return h || "#888888";
+        const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+        const r = clamp(parseInt(h.slice(1, 3), 16) + amt);
+        const g = clamp(parseInt(h.slice(3, 5), 16) + amt);
+        const b = clamp(parseInt(h.slice(5, 7), 16) + amt);
+        return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`;
+      }
       function pickCardColors(ds) {
         const bg = ds.faceMid || "#888888";
         let main = ds.pipColor || "#1e130b";
@@ -1928,9 +2007,7 @@
         if (_contrast(bg, main) < 2.2) {
           main = _hexLum(bg) > 0.45 ? "#17110b" : "#fff8eb";
         }
-        if (_contrast(bg, hi) < 2.15) {
-          hi = main;
-        }
+        if (_contrast(bg, hi) < 2.15) hi = main;
         const halo = ds.pipHalo || (_contrast(bg, main) < 3.4 ? (_hexLum(bg) > 0.45 ? "rgba(255,255,255,0.58)" : "rgba(0,0,0,0.48)") : null);
         return { main, hi, halo };
       }
@@ -1940,600 +2017,1034 @@
         c.translate(x, y);
         c.fillStyle = col;
         if (val === 3) {
+          // Valet : losange net (carreau)
           c.beginPath(); c.moveTo(0, -s); c.lineTo(s * 0.78, 0); c.lineTo(0, s); c.lineTo(-s * 0.78, 0); c.closePath(); c.fill();
         } else if (val === 4) {
+          // Dame : cœur
           c.beginPath();
           c.moveTo(0, s * 0.85);
           c.bezierCurveTo(-s * 1.15, s * 0.05, -s * 0.9, -s * 0.95, 0, -s * 0.25);
           c.bezierCurveTo(s * 0.9, -s * 0.95, s * 1.15, s * 0.05, 0, s * 0.85);
           c.fill();
         } else {
+          // Roi : petite couronne
           c.beginPath();
-          c.moveTo(-s * 0.88, s * 0.55); c.lineTo(-s * 0.96, -s * 0.35);
-          c.lineTo(-s * 0.36, s * 0.05); c.lineTo(0, -s * 0.72);
-          c.lineTo(s * 0.36, s * 0.05); c.lineTo(s * 0.96, -s * 0.35);
-          c.lineTo(s * 0.88, s * 0.55); c.closePath(); c.fill();
+          c.moveTo(-s * 0.88, s * 0.56); c.lineTo(-s * 0.96, -s * 0.36);
+          c.lineTo(-s * 0.36, s * 0.06); c.lineTo(0, -s * 0.74);
+          c.lineTo(s * 0.36, s * 0.06); c.lineTo(s * 0.96, -s * 0.36);
+          c.lineTo(s * 0.88, s * 0.56); c.closePath(); c.fill();
         }
         c.restore();
       }
 
-      function drawThemedFigureShape(c, themeId, val, mainCol, accCol, bgCol, isShadow = false) {
-        // Safe local hero coordinate space: roughly [-0.90, +0.90] x [-0.90, +0.90]
-        c.fillStyle = mainCol;
-        c.strokeStyle = mainCol;
-        c.lineCap = "round";
-        c.lineJoin = "round";
-        c.lineWidth = 0.095;
-
-        const key = `${themeId}_${val}`;
-        const acc = accCol || mainCol;
-        const cut = (fn) => {
-          if (isShadow) return;
-          c.save(); c.fillStyle = bgCol; c.strokeStyle = bgCol; c.globalAlpha = 0.92; fn(c); c.restore();
-        };
-        const dot = (x, y, r, col = acc) => {
-          c.save(); c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.restore();
-        };
-        const star = (x, y, pts, ro, ri, col = acc) => {
-          c.save(); c.fillStyle = col; c.beginPath();
-          for (let i = 0; i < pts * 2; i++) {
-            const rr = i % 2 === 0 ? ro : ri, aa = -Math.PI / 2 + i * Math.PI / pts;
-            const px = x + Math.cos(aa) * rr, py = y + Math.sin(aa) * rr;
-            if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
-          }
-          c.closePath(); c.fill(); c.restore();
-        };
-        const crownBase = (y, w = 1.24, h = 0.20) => {
-          c.fillRect(-w * 0.5, y, w, h);
-        };
-
-        switch (key) {
-          /* ---- CLASSIC ROYAL ---- */
-          case "classic_3": // Valet : toque à plume & hallebarde
-            c.beginPath(); c.moveTo(-0.58, 0.28); c.lineTo(0.46, -0.58); c.stroke();
-            c.beginPath(); c.moveTo(0.42, -0.78); c.lineTo(0.68, -0.52); c.lineTo(0.40, -0.32); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(-0.52, 0.22); c.quadraticCurveTo(-0.10, -0.22, 0.34, 0.22); c.closePath(); c.fill();
-            c.fillRect(-0.62, 0.22, 1.04, 0.16);
-            c.beginPath(); c.moveTo(-0.46, 0.42); c.lineTo(0.24, 0.42); c.lineTo(0.32, 0.78); c.lineTo(-0.54, 0.78); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(-0.24, -0.02); c.quadraticCurveTo(-0.58, -0.58, -0.08, -0.68); c.quadraticCurveTo(-0.24, -0.28, -0.06, -0.02); c.closePath(); c.fill(); c.restore();
-            break;
-          case "classic_4": // Dame : diadème de perles & rose
-            c.beginPath(); c.moveTo(-0.62, 0.28); c.lineTo(-0.70, -0.14); c.lineTo(-0.34, 0.04); c.lineTo(0, -0.52); c.lineTo(0.34, 0.04); c.lineTo(0.70, -0.14); c.lineTo(0.62, 0.28); c.closePath(); c.fill();
-            dot(0, -0.58, 0.12); dot(-0.70, -0.22, 0.085); dot(0.70, -0.22, 0.085);
-            crownBase(0.30, 1.24, 0.18);
-            dot(0, 0.64, 0.17, acc);
-            [-0.24, 0.24].forEach((lx) => { c.beginPath(); c.ellipse(lx, 0.66, 0.14, 0.075, lx < 0 ? -0.35 : 0.35, 0, Math.PI * 2); c.fill(); });
-            break;
-          case "classic_5": // Roi : grande couronne fleurdelisée
-            c.beginPath(); c.moveTo(-0.68, 0.30); c.lineTo(-0.74, -0.34); c.lineTo(-0.32, 0.02); c.lineTo(0, -0.58); c.lineTo(0.32, 0.02); c.lineTo(0.74, -0.34); c.lineTo(0.68, 0.30); c.closePath(); c.fill();
-            crownBase(0.32, 1.38, 0.24);
-            c.beginPath(); c.moveTo(0, -0.84); c.lineTo(0, -0.52); c.moveTo(-0.14, -0.70); c.lineTo(0.14, -0.70); c.stroke();
-            dot(-0.74, -0.38, 0.09); dot(0.74, -0.38, 0.09);
-            [-0.36, 0, 0.36].forEach((jx) => dot(jx, 0.44, 0.07, bgCol));
-            c.fillRect(-0.56, 0.64, 1.12, 0.12);
-            break;
-
-          /* ---- ÉGYPTE ---- */
-          case "egypt_3": // Scribe : croix Ânkh & coiffe némès simple
-            c.beginPath(); c.ellipse(0, -0.34, 0.28, 0.36, 0, 0, Math.PI * 2); c.stroke();
-            c.beginPath(); c.moveTo(0, 0.02); c.lineTo(0, 0.78); c.moveTo(-0.50, 0.22); c.lineTo(0.50, 0.22); c.stroke();
-            dot(0, -0.34, 0.11, acc);
-            break;
-          case "egypt_4": // Cléopâtre : coiffe Isis, ailes & disque solaire
-            dot(0, -0.46, 0.24, acc);
-            c.beginPath(); c.moveTo(-0.22, -0.76); c.quadraticCurveTo(-0.46, -0.28, 0, -0.18); c.quadraticCurveTo(0.46, -0.28, 0.22, -0.76); c.quadraticCurveTo(0.30, -0.36, 0, -0.26); c.quadraticCurveTo(-0.30, -0.36, -0.22, -0.76); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(-0.28, 0.08); c.lineTo(-0.78, -0.12); c.lineTo(-0.62, 0.46); c.lineTo(-0.18, 0.36); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(0.28, 0.08); c.lineTo(0.78, -0.12); c.lineTo(0.62, 0.46); c.lineTo(0.18, 0.36); c.closePath(); c.fill();
-            c.beginPath(); c.arc(0, 0.22, 0.24, 0, Math.PI * 2); c.fill();
-            c.fillRect(-0.24, 0.50, 0.48, 0.18);
-            cut((p) => { p.fillRect(-0.18, 0.57, 0.36, 0.05); });
-            break;
-          case "egypt_5": // Pharaon : masque némès rayé + double couronne & barbe postiche
-            c.beginPath(); c.moveTo(-0.36, -0.18); c.quadraticCurveTo(-0.78, 0.10, -0.70, 0.66); c.lineTo(-0.26, 0.66); c.lineTo(-0.22, 0.34); c.lineTo(0.22, 0.34); c.lineTo(0.26, 0.66); c.lineTo(0.70, 0.66); c.quadraticCurveTo(0.78, 0.10, 0.36, -0.18); c.closePath(); c.fill();
-            c.beginPath(); c.arc(0, -0.26, 0.32, Math.PI, 0); c.lineTo(0.32, 0.10); c.quadraticCurveTo(0, 0.38, -0.32, 0.10); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(-0.14, -0.54); c.lineTo(0, -0.86); c.lineTo(0.14, -0.54); c.closePath(); c.fill();
-            c.fillRect(-0.08, 0.36, 0.16, 0.42);
-            cut((p) => {
-              p.beginPath(); p.ellipse(-0.12, -0.08, 0.075, 0.04, 0, 0, Math.PI * 2); p.ellipse(0.12, -0.08, 0.075, 0.04, 0, 0, Math.PI * 2); p.fill();
-              p.lineWidth = 0.06; p.beginPath(); p.moveTo(-0.62, 0.22); p.lineTo(-0.32, 0.22); p.moveTo(-0.64, 0.42); p.lineTo(-0.30, 0.42); p.moveTo(0.32, 0.22); p.lineTo(0.62, 0.22); p.moveTo(0.30, 0.42); p.lineTo(0.64, 0.42); p.stroke();
-            });
-            dot(0, -0.50, 0.08, acc);
-            break;
-
-          /* ---- FRANCE ---- */
-          case "france_3": // Mousquetaire : chapeau à plume & fleuret croisé
-            c.beginPath(); c.moveTo(-0.74, 0.62); c.lineTo(0.66, -0.56); c.stroke();
-            c.save(); c.strokeStyle = acc; c.lineWidth = 0.085; c.beginPath(); c.moveTo(-0.56, 0.24); c.lineTo(-0.36, 0.48); c.stroke(); c.restore();
-            c.beginPath(); c.ellipse(0, 0.18, 0.72, 0.16, -0.10, 0, Math.PI * 2); c.fill();
-            c.beginPath(); c.moveTo(-0.34, 0.16); c.lineTo(-0.24, -0.34); c.lineTo(0.30, -0.30); c.lineTo(0.36, 0.14); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0.16, -0.26); c.quadraticCurveTo(0.76, -0.78, 0.72, -0.10); c.quadraticCurveTo(0.46, -0.28, 0.24, -0.02); c.closePath(); c.fill(); c.restore();
-            break;
-          case "france_4": // Marquise : Fleur de Lys royale stylisée
-            c.beginPath(); c.moveTo(0, -0.82); c.bezierCurveTo(0.24, -0.44, 0.24, 0.02, 0, 0.26); c.bezierCurveTo(-0.24, 0.02, -0.24, -0.44, 0, -0.82); c.fill();
-            c.beginPath(); c.moveTo(-0.08, 0.20); c.bezierCurveTo(-0.62, 0.10, -0.78, -0.38, -0.42, -0.48); c.bezierCurveTo(-0.28, -0.52, -0.18, -0.18, -0.06, 0.16); c.fill();
-            c.beginPath(); c.moveTo(0.08, 0.20); c.bezierCurveTo(0.62, 0.10, 0.78, -0.38, 0.42, -0.48); c.bezierCurveTo(0.28, -0.52, 0.18, -0.18, 0.06, 0.16); c.fill();
-            c.fillRect(-0.46, 0.18, 0.92, 0.16);
-            c.beginPath(); c.moveTo(-0.28, 0.34); c.quadraticCurveTo(-0.36, 0.70, -0.06, 0.78); c.lineTo(0.06, 0.78); c.quadraticCurveTo(0.36, 0.70, 0.28, 0.34); c.closePath(); c.fill();
-            dot(0, 0.26, 0.08, acc);
-            break;
-          case "france_5": // Roi-Soleil : couronne royale + rayons solaires
-            for (let i = -3; i <= 3; i++) {
-              const a = -Math.PI / 2 + i * 0.40;
-              c.save(); c.strokeStyle = acc; c.lineWidth = 0.07;
-              c.beginPath(); c.moveTo(Math.cos(a) * 0.36, 0.04 + Math.sin(a) * 0.36); c.lineTo(Math.cos(a) * 0.80, 0.04 + Math.sin(a) * 0.80); c.stroke(); c.restore();
-            }
-            c.beginPath(); c.moveTo(-0.62, 0.38); c.lineTo(-0.66, -0.16); c.lineTo(-0.28, 0.10); c.lineTo(0, -0.42); c.lineTo(0.28, 0.10); c.lineTo(0.66, -0.16); c.lineTo(0.62, 0.38); c.closePath(); c.fill();
-            crownBase(0.40, 1.24, 0.22);
-            dot(0, 0.51, 0.08, bgCol);
-            break;
-
-          /* ---- EMPIRE ROMAIN ---- */
-          case "rome_3": // Centurion : casque romain galeus avec cimier transversal
-            c.beginPath(); c.arc(0, -0.04, 0.42, Math.PI, 0); c.lineTo(0.48, 0.62); c.lineTo(0.18, 0.62); c.lineTo(0.18, 0.16); c.lineTo(-0.18, 0.16); c.lineTo(-0.18, 0.62); c.lineTo(-0.48, 0.62); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(-0.56, -0.20); c.quadraticCurveTo(0, -0.96, 0.62, -0.22); c.lineTo(0.42, -0.20); c.quadraticCurveTo(0, -0.60, -0.38, -0.20); c.closePath(); c.fill(); c.restore();
-            c.fillRect(-0.50, -0.02, 1.0, 0.13);
-            break;
-          case "rome_4": // Impératrice : couronne de laurier fermée + étoile frontale
-            [-1, 1].forEach((dir) => {
-              for (let i = 0; i < 4; i++) {
-                const ang = -Math.PI * 0.12 - i * 0.42;
-                const x = dir * Math.cos(ang) * 0.56, y = 0.08 + Math.sin(ang) * 0.52;
-                c.save(); c.translate(x, y); c.rotate(dir * (0.55 - i * 0.28));
-                c.beginPath(); c.ellipse(0, 0, 0.14, 0.26, 0, 0, Math.PI * 2); c.fill(); c.restore();
-              }
-            });
-            c.beginPath(); c.arc(0, 0.12, 0.22, 0, Math.PI * 2); c.fill();
-            star(0, -0.58, 4, 0.22, 0.08, acc);
-            break;
-          case "rome_5": // César : aigle impérial romain + couronne de laurier
-            c.beginPath(); c.moveTo(-0.80, -0.32); c.lineTo(-0.18, -0.02); c.lineTo(-0.12, 0.40); c.lineTo(-0.56, 0.08); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(0.80, -0.32); c.lineTo(0.18, -0.02); c.lineTo(0.12, 0.40); c.lineTo(0.56, 0.08); c.closePath(); c.fill();
-            c.beginPath(); c.ellipse(0, 0.04, 0.22, 0.42, 0, 0, Math.PI * 2); c.fill();
-            c.beginPath(); c.arc(0.02, -0.44, 0.18, 0, Math.PI * 2); c.fill();
-            c.beginPath(); c.moveTo(0.18, -0.46); c.lineTo(0.36, -0.38); c.lineTo(0.16, -0.34); c.closePath(); c.fill();
-            c.save(); c.strokeStyle = acc; c.lineWidth = 0.09; c.beginPath(); c.arc(0, 0.12, 0.56, Math.PI * 0.18, Math.PI * 0.82); c.stroke(); c.restore();
-            break;
-
-          /* ---- ESPACE ---- */
-          case "space_3": // Astronaute : casque spatial + visière
-            c.beginPath(); c.arc(0, 0.02, 0.56, 0, Math.PI * 2); c.fill();
-            cut((p) => { p.beginPath(); p.ellipse(0, -0.02, 0.39, 0.28, 0, 0, Math.PI * 2); p.fill(); });
-            c.save(); c.fillStyle = acc; c.globalAlpha = 0.85; c.beginPath(); c.ellipse(-0.12, -0.10, 0.16, 0.08, -0.4, 0, Math.PI * 2); c.fill(); c.restore();
-            c.fillRect(-0.46, 0.54, 0.92, 0.18);
-            c.beginPath(); c.moveTo(0.46, -0.26); c.lineTo(0.62, -0.68); c.stroke();
-            dot(0.62, -0.72, 0.09, acc);
-            break;
-          case "space_4": // Reine Stellaire : étoile croissante & anneau orbital
-            star(0, -0.06, 4, 0.62, 0.19, mainCol);
-            c.save(); c.strokeStyle = acc; c.lineWidth = 0.09; c.rotate(-0.38);
-            c.beginPath(); c.ellipse(0, 0.06, 0.78, 0.24, 0, 0, Math.PI * 2); c.stroke(); c.restore();
-            star(-0.56, -0.52, 4, 0.16, 0.06, acc);
-            star(0.58, 0.50, 4, 0.14, 0.05, acc);
-            break;
-          case "space_5": // Empereur Galactique : couronne orbitale + fusée/astre
-            c.save(); c.strokeStyle = acc; c.lineWidth = 0.085; c.rotate(-0.28);
-            c.beginPath(); c.ellipse(0, 0.28, 0.78, 0.22, 0, 0, Math.PI * 2); c.stroke(); c.restore();
-            c.beginPath(); c.moveTo(-0.56, 0.22); c.lineTo(-0.62, -0.34); c.lineTo(-0.24, -0.02); c.lineTo(0, -0.66); c.lineTo(0.24, -0.02); c.lineTo(0.62, -0.34); c.lineTo(0.56, 0.22); c.closePath(); c.fill();
-            dot(0, -0.72, 0.12, acc);
-            crownBase(0.26, 1.12, 0.18);
-            break;
-
-          /* ---- ÉTATS-UNIS / VEGAS ---- */
-          case "usa_3": // Cowboy : chapeau stetson & étoile shérif
-            c.beginPath(); c.moveTo(-0.78, 0.06); c.quadraticCurveTo(0, 0.34, 0.78, 0.06); c.quadraticCurveTo(0.56, -0.06, 0.36, -0.02); c.lineTo(0.26, -0.50); c.quadraticCurveTo(0, -0.30, -0.26, -0.50); c.lineTo(-0.36, -0.02); c.quadraticCurveTo(-0.56, -0.06, -0.78, 0.06); c.closePath(); c.fill();
-            star(0, 0.56, 5, 0.28, 0.12, acc);
-            break;
-          case "usa_4": // Liberté : couronne 7 rayons & flamme
-            for (let i = -3; i <= 3; i++) {
-              const a = -Math.PI / 2 + i * 0.36;
-              c.beginPath(); c.moveTo(Math.cos(a - 0.12) * 0.24, 0.30 + Math.sin(a - 0.12) * 0.24); c.lineTo(Math.cos(a) * 0.80, 0.30 + Math.sin(a) * 0.80); c.lineTo(Math.cos(a + 0.12) * 0.24, 0.30 + Math.sin(a + 0.12) * 0.24); c.closePath(); c.fill();
-            }
-            c.beginPath(); c.arc(0, 0.30, 0.36, Math.PI, 0); c.closePath(); c.fill();
-            c.fillRect(-0.38, 0.30, 0.76, 0.20);
-            star(0, 0.68, 5, 0.14, 0.06, acc);
-            break;
-          case "usa_5": // Roi de Vegas : couronne 5 pointes étoilées
-            c.beginPath(); c.moveTo(-0.66, 0.34); c.lineTo(-0.70, -0.28); c.lineTo(-0.32, 0.04); c.lineTo(0, -0.54); c.lineTo(0.32, 0.04); c.lineTo(0.70, -0.28); c.lineTo(0.66, 0.34); c.closePath(); c.fill();
-            crownBase(0.36, 1.32, 0.24);
-            star(0, -0.62, 5, 0.22, 0.09, acc);
-            star(-0.70, -0.34, 5, 0.14, 0.06, acc);
-            star(0.70, -0.34, 5, 0.14, 0.06, acc);
-            break;
-
-          /* ---- AUSTRALIE ---- */
-          case "australia_3": // Explorateur : boomerang + chapeau outback
-            c.beginPath(); c.moveTo(-0.68, 0.22); c.quadraticCurveTo(0, -0.62, 0.70, 0.22); c.quadraticCurveTo(0, -0.14, -0.68, 0.22); c.closePath(); c.fill();
-            c.save(); c.strokeStyle = acc; c.lineWidth = 0.08;
-            c.beginPath(); c.arc(0, -0.46, 0.20, 0, Math.PI * 2); c.stroke(); c.restore();
-            c.beginPath(); c.ellipse(0, 0.56, 0.70, 0.14, 0, 0, Math.PI * 2); c.fill();
-            c.fillRect(-0.30, 0.34, 0.60, 0.22);
-            break;
-          case "australia_4": // Reine du Récif : coquillage étoilé / vagues
-            c.beginPath(); c.arc(0, 0.24, 0.56, Math.PI, 0); c.lineTo(0.34, 0.66); c.lineTo(-0.34, 0.66); c.closePath(); c.fill();
-            cut((p) => {
-              p.lineWidth = 0.065;
-              [-0.30, -0.10, 0.10, 0.30].forEach((dx) => { p.beginPath(); p.moveTo(0, 0.62); p.lineTo(dx * 1.45, -0.18); p.stroke(); });
-            });
-            star(0, -0.52, 5, 0.20, 0.08, acc);
-            break;
-          case "australia_5": // Roi de l'Outback : soleil levant + Croix du Sud
-            for (let i = -4; i <= 4; i++) {
-              const a = -Math.PI / 2 + i * 0.34;
-              c.save(); c.strokeStyle = acc; c.lineWidth = 0.075;
-              c.beginPath(); c.moveTo(Math.cos(a) * 0.30, 0.18 + Math.sin(a) * 0.30); c.lineTo(Math.cos(a) * 0.76, 0.18 + Math.sin(a) * 0.76); c.stroke(); c.restore();
-            }
-            c.beginPath(); c.moveTo(-0.56, 0.36); c.lineTo(-0.62, -0.10); c.lineTo(-0.26, 0.14); c.lineTo(0, -0.34); c.lineTo(0.26, 0.14); c.lineTo(0.62, -0.10); c.lineTo(0.56, 0.36); c.closePath(); c.fill();
-            crownBase(0.38, 1.12, 0.22);
-            break;
-
-          /* ---- JAPON ---- */
-          case "japan_3": // Samouraï : casque kabuto + croissant cornu
-            c.beginPath(); c.arc(0, 0.18, 0.46, Math.PI, 0); c.lineTo(0.68, 0.56); c.lineTo(-0.68, 0.56); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(-0.58, -0.44); c.quadraticCurveTo(0, 0.18, 0.58, -0.44); c.quadraticCurveTo(0, -0.02, -0.58, -0.44); c.closePath(); c.fill(); c.restore();
-            c.fillRect(-0.52, 0.24, 1.04, 0.16);
-            break;
-          case "japan_4": // Geisha : éventail plié + fleur de sakura
-            c.beginPath(); c.moveTo(0, 0.56); c.arc(0, 0.56, 0.80, -Math.PI * 0.86, -Math.PI * 0.14); c.closePath(); c.fill();
-            cut((p) => {
-              p.lineWidth = 0.05;
-              [-0.48, -0.24, 0, 0.24, 0.48].forEach((a) => { p.beginPath(); p.moveTo(0, 0.52); p.lineTo(Math.sin(a) * 0.72, 0.52 - Math.cos(a) * 0.72); p.stroke(); });
-            });
-            dot(0, 0.04, 0.16, acc);
-            break;
-          case "japan_5": // Shogun : grand kabuto impérial + soleil levant
-            dot(0, -0.42, 0.24, acc);
-            c.beginPath(); c.moveTo(-0.72, -0.56); c.quadraticCurveTo(-0.18, -0.10, 0, -0.22); c.quadraticCurveTo(0.18, -0.10, 0.72, -0.56); c.lineTo(0.46, 0.02); c.lineTo(-0.46, 0.02); c.closePath(); c.fill();
-            c.beginPath(); c.arc(0, 0.20, 0.46, Math.PI, 0); c.lineTo(0.76, 0.62); c.lineTo(-0.76, 0.62); c.closePath(); c.fill();
-            cut((p) => { p.fillRect(-0.58, 0.34, 1.16, 0.08); });
-            break;
-
-          /* ---- NORDIQUE ---- */
-          case "nordic_3": // Viking : casque à cornes
-            c.beginPath(); c.arc(0, 0.18, 0.46, Math.PI, 0); c.lineTo(0.46, 0.52); c.lineTo(-0.46, 0.52); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(-0.38, 0.02); c.quadraticCurveTo(-0.88, -0.12, -0.70, -0.68); c.quadraticCurveTo(-0.52, -0.22, -0.28, -0.14); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(0.38, 0.02); c.quadraticCurveTo(0.88, -0.12, 0.70, -0.68); c.quadraticCurveTo(0.52, -0.22, 0.28, -0.14); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.fillRect(-0.08, -0.28, 0.16, 0.80); c.fillRect(-0.48, 0.34, 0.96, 0.14); c.restore();
-            break;
-          case "nordic_4": // Valkyrie : diadème ailé
-            c.beginPath(); c.moveTo(-0.18, 0.20); c.lineTo(-0.78, -0.44); c.lineTo(-0.62, 0.26); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(0.18, 0.20); c.lineTo(0.78, -0.44); c.lineTo(0.62, 0.26); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(-0.46, 0.42); c.lineTo(0, -0.34); c.lineTo(0.46, 0.42); c.closePath(); c.fill();
-            star(0, 0.16, 4, 0.18, 0.07, bgCol);
-            crownBase(0.46, 1.04, 0.18);
-            break;
-          case "nordic_5": // Jarl Boréal : couronne de glace runique
-            c.beginPath(); c.moveTo(-0.68, 0.36); c.lineTo(-0.72, -0.36); c.lineTo(-0.34, 0.02); c.lineTo(0, -0.74); c.lineTo(0.34, 0.02); c.lineTo(0.72, -0.36); c.lineTo(0.68, 0.36); c.closePath(); c.fill();
-            crownBase(0.38, 1.36, 0.22);
-            c.save(); c.strokeStyle = acc; c.lineWidth = 0.07; c.beginPath(); c.moveTo(0, -0.44); c.lineTo(0, 0.24); c.moveTo(-0.20, -0.14); c.lineTo(0, -0.36); c.lineTo(0.20, -0.14); c.stroke(); c.restore();
-            break;
-
-          /* ---- BRÉSIL ---- */
-          case "brazil_3": // Danseur Rio : chapeau plumes de carnaval
-            c.beginPath(); c.moveTo(-0.42, 0.22); c.quadraticCurveTo(-0.74, -0.48, -0.18, -0.68); c.quadraticCurveTo(-0.14, -0.18, -0.08, 0.22); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(0.42, 0.22); c.quadraticCurveTo(0.74, -0.48, 0.18, -0.68); c.quadraticCurveTo(0.14, -0.18, 0.08, 0.22); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.beginPath(); c.ellipse(0, -0.24, 0.16, 0.48, 0, 0, Math.PI * 2); c.fill(); c.restore();
-            crownBase(0.24, 1.12, 0.22);
-            star(0, 0.62, 4, 0.16, 0.07, acc);
-            break;
-          case "brazil_4": // Reine de Carnaval : grande coiffe rayonnante
-            for (let i = -3; i <= 3; i++) {
-              const a = -Math.PI / 2 + i * 0.34;
-              c.save(); c.translate(Math.cos(a) * 0.56, 0.28 + Math.sin(a) * 0.56); c.rotate(a + Math.PI / 2);
-              c.fillStyle = i % 2 === 0 ? mainCol : acc;
-              c.beginPath(); c.ellipse(0, 0, 0.12, 0.32, 0, 0, Math.PI * 2); c.fill(); c.restore();
-            }
-            c.beginPath(); c.arc(0, 0.34, 0.32, Math.PI, 0); c.closePath(); c.fill();
-            crownBase(0.34, 0.96, 0.22);
-            break;
-          case "brazil_5": // Roi Momo : couronne festive à losanges
-            c.beginPath(); c.moveTo(-0.68, 0.32); c.lineTo(-0.70, -0.26); c.lineTo(-0.34, 0.02); c.lineTo(0, -0.58); c.lineTo(0.34, 0.02); c.lineTo(0.70, -0.26); c.lineTo(0.68, 0.32); c.closePath(); c.fill();
-            crownBase(0.34, 1.36, 0.24);
-            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0, -0.34); c.lineTo(0.18, -0.06); c.lineTo(0, 0.22); c.lineTo(-0.18, -0.06); c.closePath(); c.fill(); c.restore();
-            star(-0.52, -0.52, 4, 0.14, 0.05, acc); star(0.52, -0.52, 4, 0.14, 0.05, acc);
-            break;
-
-          /* ---- MEXIQUE ---- */
-          case "mexico_3": // Mariachi : grand sombrero mexicain
-            c.beginPath(); c.ellipse(0, 0.22, 0.84, 0.24, 0, 0, Math.PI * 2); c.fill();
-            c.beginPath(); c.moveTo(-0.36, 0.18); c.quadraticCurveTo(0, -0.78, 0.36, 0.18); c.closePath(); c.fill();
-            c.save(); c.strokeStyle = acc; c.lineWidth = 0.065;
-            c.beginPath(); c.ellipse(0, 0.24, 0.66, 0.12, 0, 0.15, Math.PI - 0.15); c.stroke(); c.restore();
-            [-0.46, 0, 0.46].forEach((bx) => dot(bx, 0.56, 0.08, acc));
-            break;
-          case "mexico_4": // Catrina : chapeau fleuri & rose
-            c.beginPath(); c.ellipse(0, 0.26, 0.80, 0.20, 0, 0, Math.PI * 2); c.fill();
-            c.fillRect(-0.38, -0.24, 0.76, 0.48);
-            dot(-0.28, -0.18, 0.20, acc); dot(0.28, -0.18, 0.20, acc); dot(0, -0.32, 0.24, mainCol);
-            dot(0, -0.32, 0.09, acc);
-            break;
-          case "mexico_5": // Empereur Aztèque : coiffe de plumes quetzal & soleil
-            for (let i = -4; i <= 4; i++) {
-              const a = -Math.PI / 2 + i * 0.28;
-              c.save(); c.fillStyle = i % 2 === 0 ? mainCol : acc;
-              c.beginPath(); c.moveTo(0, 0.26); c.lineTo(Math.cos(a - 0.08) * 0.76, 0.26 + Math.sin(a - 0.08) * 0.76); c.lineTo(Math.cos(a + 0.08) * 0.76, 0.26 + Math.sin(a + 0.08) * 0.76); c.closePath(); c.fill(); c.restore();
-            }
-            c.beginPath(); c.arc(0, 0.30, 0.34, Math.PI, 0); c.closePath(); c.fill();
-            crownBase(0.32, 0.96, 0.24);
-            dot(0, 0.44, 0.09, bgCol);
-            break;
-
-          /* ---- GRÈCE ---- */
-          case "greece_3": // Hoplite : casque corinthien à crête
-            c.beginPath(); c.moveTo(-0.32, -0.58); c.quadraticCurveTo(0.64, -0.78, 0.68, 0.38); c.lineTo(0.38, 0.14); c.quadraticCurveTo(0.30, -0.38, -0.22, -0.36); c.closePath(); c.fill();
-            c.beginPath(); c.arc(-0.04, 0.04, 0.38, Math.PI * 0.9, Math.PI * 0.1); c.lineTo(0.34, 0.62); c.lineTo(-0.42, 0.62); c.closePath(); c.fill();
-            cut((p) => { p.fillRect(-0.32, 0.10, 0.56, 0.14); p.fillRect(-0.08, 0.24, 0.10, 0.38); });
-            break;
-          case "greece_4": // Athéna : diadème olive & fronton
-            c.beginPath(); c.arc(0, 0.06, 0.56, Math.PI * 0.18, Math.PI * 0.82, true); c.lineWidth = 0.13; c.stroke();
-            c.beginPath(); c.moveTo(-0.44, 0.14); c.lineTo(0, -0.46); c.lineTo(0.44, 0.14); c.closePath(); c.fill();
-            dot(0, -0.52, 0.11, acc);
-            crownBase(0.46, 0.88, 0.16);
-            break;
-          case "greece_5": // Zeus : couronne de laurier + éclair
-            c.save(); c.fillStyle = acc;
-            c.beginPath(); c.moveTo(0.14, -0.80); c.lineTo(-0.34, -0.02); c.lineTo(0.06, -0.02); c.lineTo(-0.18, 0.78); c.lineTo(0.40, -0.18); c.lineTo(0.02, -0.18); c.closePath(); c.fill(); c.restore();
-            [-1, 1].forEach((dir) => {
-              c.beginPath(); c.arc(dir * 0.10, 0.02, 0.64, dir < 0 ? Math.PI * 0.68 : -Math.PI * 0.28, dir < 0 ? Math.PI * 1.28 : Math.PI * 0.32); c.lineWidth = 0.11; c.stroke();
-            });
-            break;
-
-          /* ---- INDE ---- */
-          case "india_3": // Prince : turban royal à plume
-            c.beginPath(); c.ellipse(0, 0.18, 0.62, 0.38, 0, 0, Math.PI * 2); c.fill();
-            cut((p) => { p.lineWidth = 0.06; p.beginPath(); p.moveTo(-0.56, 0.24); p.quadraticCurveTo(0, -0.16, 0.56, 0.24); p.stroke(); });
-            c.save(); c.fillStyle = acc; c.beginPath(); c.ellipse(0, -0.42, 0.14, 0.32, 0.18, 0, Math.PI * 2); c.fill(); c.restore();
-            dot(0, -0.06, 0.12, acc);
-            break;
-          case "india_4": // Maharani : lotus impérial
-            c.beginPath(); c.ellipse(0, -0.06, 0.20, 0.56, 0, 0, Math.PI * 2); c.fill();
-            [-0.48, 0.48].forEach((ang) => {
-              c.save(); c.translate(0, 0.30); c.rotate(ang); c.beginPath(); c.ellipse(0, -0.34, 0.16, 0.44, 0, 0, Math.PI * 2); c.fill(); c.restore();
-            });
-            [-0.92, 0.92].forEach((ang) => {
-              c.save(); c.translate(0, 0.40); c.rotate(ang); c.beginPath(); c.ellipse(0, -0.28, 0.13, 0.36, 0, 0, Math.PI * 2); c.fill(); c.restore();
-            });
-            dot(0, 0.42, 0.14, acc);
-            break;
-          case "india_5": // Maharaja : grand turban impérial + aigrette & joyau
-            c.beginPath(); c.arc(0, 0.10, 0.56, 0, Math.PI * 2); c.fill();
-            c.fillRect(-0.58, 0.32, 1.16, 0.24);
-            cut((p) => { p.lineWidth = 0.065; p.beginPath(); p.moveTo(-0.52, 0.06); p.quadraticCurveTo(0, -0.36, 0.52, 0.06); p.stroke(); });
-            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0, -0.14); c.quadraticCurveTo(-0.32, -0.68, 0, -0.82); c.quadraticCurveTo(0.32, -0.68, 0, -0.14); c.closePath(); c.fill(); c.restore();
-            dot(0, 0.04, 0.15, acc);
-            break;
-
-          /* ---- ROYAUME-UNI ---- */
-          case "uk_3": // Garde Royal : bonnet à poils Bearskin & jugulaire
-            c.beginPath(); c.moveTo(-0.40, 0.40); c.lineTo(-0.40, -0.30); c.arc(0, -0.30, 0.40, Math.PI, 0); c.lineTo(0.40, 0.40); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.fillRect(-0.42, 0.32, 0.84, 0.12); c.restore();
-            c.beginPath(); c.arc(0, 0.46, 0.26, 0, Math.PI); c.lineWidth = 0.065; c.stroke();
-            break;
-          case "uk_4": // Reine Tudor : couronne de perles & rose
-            c.beginPath(); c.moveTo(-0.58, 0.30); c.lineTo(-0.62, -0.18); c.lineTo(-0.28, 0.08); c.lineTo(0, -0.38); c.lineTo(0.28, 0.08); c.lineTo(0.62, -0.18); c.lineTo(0.58, 0.30); c.closePath(); c.fill();
-            dot(-0.62, -0.26, 0.085, acc); dot(0, -0.46, 0.10, acc); dot(0.62, -0.26, 0.085, acc);
-            crownBase(0.32, 1.16, 0.22);
-            dot(0, 0.43, 0.08, bgCol);
-            break;
-          case "uk_5": // Roi d'Angleterre : couronne de Saint-Édouard (dômes & croix)
-            c.beginPath(); c.moveTo(-0.66, 0.32); c.arc(-0.26, 0.06, 0.40, Math.PI, -0.25); c.arc(0.26, 0.06, 0.40, Math.PI + 0.25, 0); c.lineTo(0.66, 0.32); c.closePath(); c.fill();
-            cut((p) => { p.beginPath(); p.ellipse(-0.28, 0.04, 0.16, 0.12, 0, 0, Math.PI * 2); p.ellipse(0.28, 0.04, 0.16, 0.12, 0, 0, Math.PI * 2); p.fill(); });
-            c.save(); c.fillStyle = acc; c.fillRect(-0.06, -0.78, 0.12, 0.42); c.fillRect(-0.20, -0.66, 0.40, 0.12); c.restore();
-            crownBase(0.34, 1.32, 0.26);
-            break;
-
-          /* ---- CANADA ---- */
-          case "canada_3": // Ranger / Mountie : chapeau large à 4 bosses
-            c.beginPath(); c.ellipse(0, 0.26, 0.80, 0.16, 0, 0, Math.PI * 2); c.fill();
-            c.beginPath(); c.moveTo(-0.38, 0.24); c.lineTo(-0.24, -0.32); c.lineTo(0, -0.56); c.lineTo(0.24, -0.32); c.lineTo(0.38, 0.24); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.fillRect(-0.38, 0.06, 0.76, 0.12); c.restore();
-            break;
-          case "canada_4": // Reine d'Érable : flocon / feuille d'érable couronnée
-            c.beginPath();
-            c.moveTo(0, -0.72); c.lineTo(0.18, -0.24); c.lineTo(0.56, -0.34); c.lineTo(0.36, 0.06);
-            c.lineTo(0.68, 0.20); c.lineTo(0.16, 0.46); c.lineTo(0.06, 0.46); c.lineTo(0.06, 0.76);
-            c.lineTo(-0.06, 0.76); c.lineTo(-0.06, 0.46); c.lineTo(-0.16, 0.46); c.lineTo(-0.68, 0.20);
-            c.lineTo(-0.36, 0.06); c.lineTo(-0.56, -0.34); c.lineTo(-0.18, -0.24); c.closePath(); c.fill();
-            dot(0, -0.02, 0.11, acc);
-            break;
-          case "canada_5": // Seigneur du Nord : couronne à pointes d'érable
-            c.beginPath(); c.moveTo(-0.64, 0.34); c.lineTo(-0.74, -0.24); c.lineTo(-0.34, 0.04); c.lineTo(-0.22, -0.36); c.lineTo(0, -0.68); c.lineTo(0.22, -0.36); c.lineTo(0.34, 0.04); c.lineTo(0.74, -0.24); c.lineTo(0.64, 0.34); c.closePath(); c.fill();
-            crownBase(0.36, 1.28, 0.24);
-            dot(0, 0.48, 0.08, acc);
-            break;
-
-          /* ---- ÎLE AUX PIRATES ---- */
-          case "pirate_3": // Corsaire : sabre courbé + bandana noué
-            c.beginPath(); c.moveTo(-0.68, 0.62); c.quadraticCurveTo(0.12, 0.08, 0.64, -0.68); c.lineTo(0.50, -0.68); c.quadraticCurveTo(-0.04, 0.02, -0.68, 0.46); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.fillRect(-0.58, 0.34, 0.42, 0.12); c.restore();
-            c.beginPath(); c.arc(-0.10, -0.14, 0.36, Math.PI, 0); c.lineTo(0.26, 0.02); c.lineTo(-0.46, 0.02); c.closePath(); c.fill();
-            dot(-0.48, 0.08, 0.12); dot(-0.56, 0.20, 0.08);
-            break;
-          case "pirate_4": // Reine des Pirates : tricorne élégant à plume
-            c.beginPath(); c.moveTo(-0.78, 0.32); c.quadraticCurveTo(0, -0.58, 0.78, 0.32); c.quadraticCurveTo(0, 0.08, -0.78, 0.32); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0.16, -0.16); c.quadraticCurveTo(0.76, -0.74, 0.56, 0.02); c.quadraticCurveTo(0.42, -0.18, 0.16, -0.02); c.closePath(); c.fill(); c.restore();
-            dot(0, -0.06, 0.11, acc);
-            break;
-          case "pirate_5": // Capitaine : grand tricorne + tête de pirate
-            c.beginPath(); c.moveTo(-0.82, -0.06); c.quadraticCurveTo(0, -0.82, 0.82, -0.06); c.quadraticCurveTo(0, -0.22, -0.82, -0.06); c.closePath(); c.fill();
-            c.beginPath(); c.arc(0, 0.18, 0.36, Math.PI * 0.82, Math.PI * 0.18); c.lineTo(0.20, 0.62); c.lineTo(-0.20, 0.62); c.closePath(); c.fill();
-            cut((p) => {
-              p.beginPath(); p.ellipse(-0.13, 0.20, 0.09, 0.10, 0, 0, Math.PI * 2); p.ellipse(0.13, 0.20, 0.09, 0.10, 0, 0, Math.PI * 2); p.fill();
-              p.fillRect(-0.04, 0.44, 0.08, 0.16);
-            });
-            dot(0, -0.32, 0.09, bgCol);
-            break;
-
-          /* ---- ATLANTIDE ---- */
-          case "atlantis_3": // Triton : harpon marin croisé
-            c.beginPath(); c.moveTo(-0.62, 0.64); c.lineTo(0.56, -0.54); c.stroke();
-            c.beginPath(); c.moveTo(0.68, -0.66); c.lineTo(0.22, -0.56); c.lineTo(0.56, -0.22); c.closePath(); c.fill();
-            c.save(); c.strokeStyle = acc; c.lineWidth = 0.08; c.beginPath(); c.arc(-0.18, 0.18, 0.26, 0, Math.PI * 2); c.stroke(); c.restore();
-            break;
-          case "atlantis_4": // Sirène Royale : nageoire caudale + perle
-            dot(0, -0.34, 0.26, acc);
-            c.beginPath(); c.moveTo(0, 0.36); c.quadraticCurveTo(-0.74, -0.02, -0.62, 0.56); c.quadraticCurveTo(-0.22, 0.72, 0, 0.46); c.quadraticCurveTo(0.22, 0.72, 0.62, 0.56); c.quadraticCurveTo(0.74, -0.02, 0, 0.36); c.closePath(); c.fill();
-            c.fillRect(-0.07, -0.04, 0.14, 0.42);
-            break;
-          case "atlantis_5": // Poséidon : trident royal
-            c.fillRect(-0.07, -0.44, 0.14, 1.24);
-            c.beginPath(); c.moveTo(0, -0.82); c.lineTo(0.18, -0.40); c.lineTo(-0.18, -0.40); c.closePath(); c.fill();
-            c.lineWidth = 0.12;
-            c.beginPath(); c.moveTo(-0.48, -0.38); c.lineTo(-0.48, 0.04); c.quadraticCurveTo(0, 0.32, 0.48, 0.04); c.lineTo(0.48, -0.38); c.stroke();
-            [-0.48, 0.48].forEach((tx) => {
-              c.beginPath(); c.moveTo(tx, -0.68); c.lineTo(tx + 0.13, -0.34); c.lineTo(tx - 0.13, -0.34); c.closePath(); c.fill();
-            });
-            dot(0, 0.20, 0.09, acc);
-            break;
-
-          /* ---- SÉRIES BOUTIQUE : BOIS ---- */
-          case "wood_3": // Forestier : arc & flèche
-            c.beginPath(); c.arc(-0.22, 0.06, 0.56, -Math.PI * 0.42, Math.PI * 0.42); c.stroke();
-            c.lineWidth = 0.05; c.beginPath(); c.moveTo(0.06, -0.48); c.lineTo(0.06, 0.60); c.stroke();
-            c.lineWidth = 0.085; c.beginPath(); c.moveTo(-0.56, 0.06); c.lineTo(0.58, 0.06); c.stroke();
-            c.beginPath(); c.moveTo(0.74, 0.06); c.lineTo(0.42, -0.14); c.lineTo(0.42, 0.26); c.closePath(); c.fill();
-            break;
-          case "wood_4": // Dryade : couronne de feuillage
-            [-0.56, -0.28, 0, 0.28, 0.56].forEach((lx, i) => {
-              c.save(); c.translate(lx, -0.02 + Math.abs(i - 2) * 0.10); c.rotate((i - 2) * 0.36);
-              c.beginPath(); c.ellipse(0, -0.14, 0.14, 0.34, 0, 0, Math.PI * 2); c.fill(); c.restore();
-            });
-            dot(0, 0.06, 0.13, acc);
-            crownBase(0.38, 1.18, 0.18);
-            break;
-          case "wood_5": // Esprit Cerf : ramure majestueuse
-            [-1, 1].forEach((dir) => {
-              c.lineWidth = 0.10;
-              c.beginPath(); c.moveTo(dir * 0.10, 0.24); c.quadraticCurveTo(dir * 0.54, 0.06, dir * 0.66, -0.60); c.stroke();
-              c.beginPath(); c.moveTo(dir * 0.38, 0.04); c.lineTo(dir * 0.26, -0.46); c.moveTo(dir * 0.54, -0.18); c.lineTo(dir * 0.78, -0.28); c.stroke();
-            });
-            c.beginPath(); c.moveTo(-0.24, 0.16); c.lineTo(0.24, 0.16); c.lineTo(0, 0.72); c.closePath(); c.fill();
-            dot(0, -0.10, 0.12, acc);
-            break;
-
-          /* ---- SÉRIES BOUTIQUE : MÉTAL ---- */
-          case "metal_3": // Chevalier : heaume clos à visière
-            c.beginPath(); c.arc(0, -0.06, 0.48, Math.PI, 0); c.lineTo(0.48, 0.44); c.lineTo(0, 0.72); c.lineTo(-0.48, 0.44); c.closePath(); c.fill();
-            cut((p) => { p.fillRect(-0.34, 0.04, 0.68, 0.11); p.fillRect(-0.05, 0.15, 0.10, 0.42); });
-            break;
-          case "metal_4": // Dame de Fer : bouclier héraldique couronné
-            c.beginPath(); c.moveTo(-0.56, -0.34); c.lineTo(0.56, -0.34); c.lineTo(0.50, 0.22); c.lineTo(0, 0.74); c.lineTo(-0.50, 0.22); c.closePath(); c.fill();
-            cut((p) => { p.fillRect(-0.06, -0.22, 0.12, 0.78); p.fillRect(-0.38, 0.02, 0.76, 0.12); });
-            dot(0, 0.08, 0.11, acc);
-            break;
-          case "metal_5": // Roi de Forge : couronne acérée à rivets
-            c.beginPath(); c.moveTo(-0.68, 0.36); c.lineTo(-0.72, -0.36); c.lineTo(-0.30, -0.06); c.lineTo(0, -0.68); c.lineTo(0.30, -0.06); c.lineTo(0.72, -0.36); c.lineTo(0.68, 0.36); c.closePath(); c.fill();
-            crownBase(0.38, 1.36, 0.24);
-            [-0.44, 0, 0.44].forEach((rx) => dot(rx, 0.50, 0.065, bgCol));
-            break;
-
-          /* ---- SÉRIES BOUTIQUE : ARLEQUIN ---- */
-          case "harlequin_3": // Bouffon : bonnet à 3 pointes & grelots
-            c.beginPath(); c.moveTo(-0.18, 0.32); c.quadraticCurveTo(-0.72, 0.20, -0.68, -0.46); c.quadraticCurveTo(-0.36, -0.10, -0.08, 0.26); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(0.18, 0.32); c.quadraticCurveTo(0.72, 0.20, 0.68, -0.46); c.quadraticCurveTo(0.36, -0.10, 0.08, 0.26); c.closePath(); c.fill();
-            c.beginPath(); c.moveTo(-0.22, 0.28); c.quadraticCurveTo(0, -0.58, 0.22, 0.28); c.closePath(); c.fill();
-            crownBase(0.30, 0.96, 0.20);
-            dot(-0.68, -0.50, 0.13, acc); dot(0.68, -0.50, 0.13, acc); dot(0, -0.32, 0.12, acc);
-            break;
-          case "harlequin_4": // Colombine : masque vénitien festif
-            c.beginPath(); c.moveTo(-0.76, -0.12); c.quadraticCurveTo(-0.34, -0.52, 0, -0.16); c.quadraticCurveTo(0.34, -0.52, 0.76, -0.12); c.quadraticCurveTo(0.56, 0.46, 0, 0.26); c.quadraticCurveTo(-0.56, 0.46, -0.76, -0.12); c.closePath(); c.fill();
-            cut((p) => { p.beginPath(); p.ellipse(-0.30, 0.02, 0.19, 0.11, -0.18, 0, Math.PI * 2); p.ellipse(0.30, 0.02, 0.19, 0.11, 0.18, 0, Math.PI * 2); p.fill(); });
-            star(0, -0.50, 4, 0.20, 0.08, acc);
-            break;
-          case "harlequin_5": // Roi du Carnaval : losange arlequin + couronne
-            c.beginPath(); c.moveTo(-0.62, 0.20); c.lineTo(-0.68, -0.44); c.lineTo(-0.28, -0.10); c.lineTo(0, -0.68); c.lineTo(0.28, -0.10); c.lineTo(0.68, -0.44); c.lineTo(0.62, 0.20); c.closePath(); c.fill();
-            c.save(); c.fillStyle = acc; c.beginPath(); c.moveTo(0, 0.14); c.lineTo(0.34, 0.46); c.lineTo(0, 0.78); c.lineTo(-0.34, 0.46); c.closePath(); c.fill(); c.restore();
-            dot(-0.68, -0.50, 0.10, acc); dot(0, -0.74, 0.10, acc); dot(0.68, -0.50, 0.10, acc);
-            break;
-
-          /* ---- SÉRIES BOUTIQUE : BICOLORE ---- */
-          case "bicolor_3": // Duelliste : 2 épées croisées
-            [-1, 1].forEach((dir) => {
-              c.save(); c.rotate(dir * 0.72);
-              c.fillRect(-0.06, -0.72, 0.12, 1.06);
-              c.fillRect(-0.28, 0.22, 0.56, 0.11);
-              c.fillRect(-0.07, 0.32, 0.14, 0.30);
-              dot(0, 0.68, 0.09, acc);
-              c.restore();
-            });
-            break;
-          case "bicolor_4": // Reine d'Échecs
-            c.beginPath(); c.moveTo(-0.56, 0.24); c.lineTo(-0.66, -0.34); c.lineTo(-0.30, -0.02); c.lineTo(0, -0.58); c.lineTo(0.30, -0.02); c.lineTo(0.66, -0.34); c.lineTo(0.56, 0.24); c.closePath(); c.fill();
-            dot(-0.66, -0.40, 0.10, acc); dot(0, -0.66, 0.12, acc); dot(0.66, -0.40, 0.10, acc);
-            c.fillRect(-0.44, 0.28, 0.88, 0.22); c.fillRect(-0.60, 0.54, 1.20, 0.20);
-            break;
-          case "bicolor_5": // Roi d'Échecs
-            c.fillRect(-0.08, -0.78, 0.16, 0.52); c.fillRect(-0.28, -0.62, 0.56, 0.16);
-            c.beginPath(); c.moveTo(-0.44, 0.28); c.lineTo(-0.58, -0.18); c.quadraticCurveTo(0, -0.38, 0.58, -0.18); c.lineTo(0.44, 0.28); c.closePath(); c.fill();
-            c.fillRect(-0.58, 0.32, 1.16, 0.18); c.fillRect(-0.68, 0.54, 1.36, 0.20);
-            break;
-
-          /* ---- SÉRIES BOUTIQUE : PRESTIGE ---- */
-          case "prestige_3": // Paladin : cristal losange tranché
-            c.beginPath(); c.moveTo(0, -0.74); c.lineTo(0.52, -0.06); c.lineTo(0, 0.72); c.lineTo(-0.52, -0.06); c.closePath(); c.fill();
-            cut((p) => { p.lineWidth = 0.065; p.beginPath(); p.moveTo(0, -0.56); p.lineTo(0, 0.56); p.moveTo(-0.36, -0.06); p.lineTo(0.36, -0.06); p.stroke(); });
-            break;
-          case "prestige_4": // Impératrice Astrale : étoile gemme à 8 branches
-            star(0, 0, 8, 0.72, 0.26, mainCol);
-            star(0, 0, 4, 0.34, 0.12, acc);
-            break;
-          case "prestige_5": // Souverain Suprême : couronne prismatique radiante
-            star(0, -0.46, 4, 0.34, 0.11, acc);
-            c.beginPath(); c.moveTo(-0.66, 0.32); c.lineTo(-0.74, -0.24); c.lineTo(-0.34, 0.06); c.lineTo(0, -0.26); c.lineTo(0.34, 0.06); c.lineTo(0.74, -0.24); c.lineTo(0.66, 0.32); c.closePath(); c.fill();
-            crownBase(0.36, 1.32, 0.24);
-            break;
-
-          default:
-            drawMiniCardPip(c, val, 0, 0, 0.62, mainCol);
-        }
-      }
-
-      function drawCardFigure(c, fVal, themeId, ds) {
-        const { main, hi, halo } = pickCardColors(ds);
-        const letter = CARD_LABELS[fVal] || String(fVal);
-        const primary = fVal === 5 ? ( _contrast(ds.faceMid || "#888", hi) >= 2.8 ? hi : main ) : main;
-        const accent = (fVal === 5 ? main : hi);
-        const bg = ds.faceMid || "#222222";
-
-        // Subtle inner card frame ticks
-        c.save();
-        c.strokeStyle = primary; c.globalAlpha = 0.22; c.lineWidth = 0.032;
+      function _starPath(c, x, y, pts, ro, ri, rot = -Math.PI / 2) {
         c.beginPath();
-        c.moveTo(0.38, -0.74); c.lineTo(0.74, -0.74); c.lineTo(0.74, -0.38);
-        c.moveTo(-0.38, 0.74); c.lineTo(-0.74, 0.74); c.lineTo(-0.74, 0.38);
-        c.stroke();
-        c.restore();
-
-        // Top-left crisp corner rank letter (V / D / R)
-        c.save();
-        c.textAlign = "center"; c.textBaseline = "middle";
-        c.font = "900 0.48px Georgia, serif";
-        if (halo) {
-          c.strokeStyle = halo; c.lineWidth = 0.13; c.lineJoin = "round";
-          c.strokeText(letter, -0.52, -0.50);
+        for (let i = 0; i < pts * 2; i++) {
+          const rr = i % 2 === 0 ? ro : ri;
+          const aa = rot + (i * Math.PI) / pts;
+          const px = x + Math.cos(aa) * rr, py = y + Math.sin(aa) * rr;
+          if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
         }
-        c.fillStyle = primary;
-        c.fillText(letter, -0.52, -0.50);
-        c.restore();
+        c.closePath();
+      }
 
-        // Bottom-right tiny rank pip (diamond / heart / mini-crown)
-        drawMiniCardPip(c, fVal, 0.57, 0.57, 0.145, accent);
+      function _rr(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r); c.closePath();
+      }
 
-        // Hero themed figure illustration centered in the main body of the die face
+      /* Décor de fond discret dans la plaque parchemin de chaque figure */
+      function drawCourtBackdrop(c, bgType, spec) {
+        const bgGrad = c.createRadialGradient(0, -0.05, 0.08, 0, 0.05, 1.05);
+        if (bgType === "stars") {
+          bgGrad.addColorStop(0, "#24305e"); bgGrad.addColorStop(1, "#0f1533");
+        } else if (bgType === "aurora") {
+          bgGrad.addColorStop(0, "#e2f5f2"); bgGrad.addColorStop(1, "#b4d4de");
+        } else if (bgType === "forge") {
+          bgGrad.addColorStop(0, "#ffe4c4"); bgGrad.addColorStop(1, "#d99d73");
+        } else if (bgType === "waves") {
+          bgGrad.addColorStop(0, "#f2fafc"); bgGrad.addColorStop(1, "#b9dbe3");
+        } else if (bgType === "forest") {
+          bgGrad.addColorStop(0, "#f4f6e4"); bgGrad.addColorStop(1, "#c7d6ae");
+        } else if (bgType === "sakura") {
+          bgGrad.addColorStop(0, "#fff8f6"); bgGrad.addColorStop(1, "#f2d6dc");
+        } else if (bgType === "checker") {
+          bgGrad.addColorStop(0, "#faf6ee"); bgGrad.addColorStop(1, "#ded6c5");
+        } else {
+          bgGrad.addColorStop(0, "#fffbf0"); bgGrad.addColorStop(1, "#eddab8");
+        }
+        c.fillStyle = bgGrad;
+        c.fillRect(-0.86, -0.86, 1.72, 1.72);
+
         c.save();
-        c.translate(0.03, 0.12);
-        c.scale(0.58, 0.58);
-        if (halo) {
-          // Soft backing pass for effortless legibility on wood / harlequin / busy dice
-          c.save();
-          c.translate(0.04, 0.05);
-          c.globalAlpha = 0.55;
-          drawThemedFigureShape(c, themeId, fVal, halo, halo, halo, true);
+        switch (bgType) {
+          case "sunburst":
+            c.fillStyle = spec.trim; c.globalAlpha = 0.22;
+            for (let i = 0; i < 12; i++) {
+              const a = (i * Math.PI) / 6;
+              c.beginPath(); c.moveTo(0, -0.05);
+              c.lineTo(Math.cos(a - 0.12) * 1.25, -0.05 + Math.sin(a - 0.12) * 1.25);
+              c.lineTo(Math.cos(a + 0.12) * 1.25, -0.05 + Math.sin(a + 0.12) * 1.25);
+              c.closePath(); c.fill();
+            }
+            break;
+          case "arch":
+            c.strokeStyle = spec.trim; c.globalAlpha = 0.34; c.lineWidth = 0.032;
+            c.beginPath(); c.arc(0, -0.02, 0.56, Math.PI, 0); c.lineTo(0.56, 0.84); c.lineTo(-0.56, 0.84); c.closePath(); c.stroke();
+            break;
+          case "fleur":
+            c.fillStyle = spec.coat; c.globalAlpha = 0.12;
+            [[-0.46,-0.22],[0.46,-0.22],[-0.50,0.34],[0.50,0.34]].forEach(([fx,fy]) => {
+              c.beginPath(); c.ellipse(fx, fy, 0.055, 0.11, 0, 0, Math.PI*2); c.fill();
+              c.beginPath(); c.ellipse(fx-0.06, fy+0.03, 0.04, 0.075, -0.6, 0, Math.PI*2); c.fill();
+              c.beginPath(); c.ellipse(fx+0.06, fy+0.03, 0.04, 0.075, 0.6, 0, Math.PI*2); c.fill();
+            });
+            break;
+          case "columns":
+            c.fillStyle = "#c9b38f"; c.globalAlpha = 0.25;
+            [-0.58, 0.48].forEach((cx) => { c.fillRect(cx, -0.66, 0.11, 1.5); c.fillRect(cx - 0.03, -0.66, 0.17, 0.07); });
+            break;
+          case "stars":
+            c.fillStyle = "#a8ecff"; c.globalAlpha = 0.72;
+            [[-0.58,-0.12,0.05],[0.55,-0.52,0.065],[0.58,0.02,0.04],[-0.34,-0.62,0.045],[0.32,-0.64,0.04],[-0.55,0.40,0.045],[0.58,0.36,0.05]].forEach(([sx,sy,sr]) => {
+              _starPath(c, sx, sy, 4, sr, sr * 0.35, 0); c.fill();
+            });
+            break;
+          case "stripes":
+            c.fillStyle = spec.acc; c.globalAlpha = 0.11;
+            for (let y = -0.8; y < 0.9; y += 0.22) c.fillRect(-0.86, y, 1.72, 0.10);
+            break;
+          case "waves":
+            c.strokeStyle = spec.coat; c.globalAlpha = 0.18; c.lineWidth = 0.032;
+            for (let y = -0.4; y <= 0.7; y += 0.24) {
+              c.beginPath(); c.moveTo(-0.86, y);
+              for (let x = -0.86; x < 0.86; x += 0.34) c.quadraticCurveTo(x + 0.17, y - 0.09, x + 0.34, y);
+              c.stroke();
+            }
+            break;
+          case "sakura":
+            c.fillStyle = "#e8849e"; c.globalAlpha = 0.32;
+            [[-0.48,-0.32],[0.52,-0.56],[0.58,-0.08],[-0.56,0.22],[0.48,0.28]].forEach(([px,py], i) => {
+              c.save(); c.translate(px, py); c.rotate(i * 0.9);
+              c.beginPath(); c.ellipse(0, 0, 0.08, 0.04, 0, 0, Math.PI*2); c.fill(); c.restore();
+            });
+            break;
+          case "aurora":
+            c.fillStyle = "#3dd9a8"; c.globalAlpha = 0.22;
+            c.beginPath(); c.moveTo(-0.86,-0.22); c.quadraticCurveTo(-0.2,-0.62,0.4,-0.28); c.quadraticCurveTo(0.68,-0.12,0.86,-0.38); c.lineTo(0.86,-0.04); c.quadraticCurveTo(0.3,0.12,-0.25,-0.22); c.quadraticCurveTo(-0.6,-0.02,-0.86,-0.08); c.closePath(); c.fill();
+            break;
+          case "carnival":
+            c.fillStyle = spec.trim; c.globalAlpha = 0.20;
+            for (let i = 0; i < 8; i++) {
+              const a = (i * Math.PI) / 4;
+              c.beginPath(); c.moveTo(0,0); c.arc(0, 0, 1.15, a, a + 0.22); c.closePath(); c.fill();
+            }
+            break;
+          case "forest":
+            c.fillStyle = "#3d6e42"; c.globalAlpha = 0.16;
+            [[-0.64,0.84,0.34],[0.64,0.84,0.30],[-0.38,0.84,0.24],[0.42,0.84,0.24]].forEach(([tx,ty,th]) => {
+              c.beginPath(); c.moveTo(tx, ty - th * 2.2); c.lineTo(tx + 0.22, ty); c.lineTo(tx - 0.22, ty); c.closePath(); c.fill();
+            });
+            break;
+          case "forge":
+            c.fillStyle = "#e85d1a"; c.globalAlpha = 0.18;
+            for (let i = 0; i < 10; i++) {
+              const a = -Math.PI + (i / 9) * Math.PI;
+              c.beginPath(); c.moveTo(0, 0.72); c.lineTo(Math.cos(a - 0.08) * 1.35, 0.72 + Math.sin(a - 0.08) * 1.35); c.lineTo(Math.cos(a + 0.08) * 1.35, 0.72 + Math.sin(a + 0.08) * 1.35); c.closePath(); c.fill();
+            }
+            break;
+          case "diamond":
+            c.fillStyle = spec.acc; c.globalAlpha = 0.14;
+            for (let gx = -0.6; gx <= 0.6; gx += 0.4) {
+              for (let gy = -0.6; gy <= 0.6; gy += 0.4) {
+                c.beginPath(); c.moveTo(gx, gy-0.18); c.lineTo(gx+0.14, gy); c.lineTo(gx, gy+0.18); c.lineTo(gx-0.14, gy); c.closePath(); c.fill();
+              }
+            }
+            break;
+          case "checker":
+            c.fillStyle = "#1c1c22"; c.globalAlpha = 0.10;
+            const st = 0.34;
+            for (let ix = -3; ix <= 2; ix++) for (let iy = -3; iy <= 2; iy++) if ((ix + iy) & 1) c.fillRect(ix * st, iy * st, st, st);
+            break;
+          default:
+            break;
+        }
+        c.restore();
+      }
+
+      /* Accessoire tenu ou posé à droite/épaule de la figure */
+      function drawPortraitProp(c, prop, spec, layer) {
+        if (!prop) return;
+        c.save();
+        c.lineCap = "round"; c.lineJoin = "round";
+        const px = 0.51;
+        if (layer === "back") {
+          switch (prop) {
+            case "halberd":
+              c.strokeStyle = "#5c3b1e"; c.lineWidth = 0.06; c.beginPath(); c.moveTo(px + 0.06, 0.82); c.lineTo(px - 0.08, -0.66); c.stroke();
+              c.fillStyle = "#d0dae8"; c.strokeStyle = INK_COL; c.lineWidth = 0.028;
+              c.beginPath(); c.moveTo(px - 0.08, -0.78); c.lineTo(px + 0.02, -0.50); c.lineTo(px - 0.14, -0.46); c.closePath(); c.fill(); c.stroke();
+              c.beginPath(); c.moveTo(px - 0.06, -0.54); c.quadraticCurveTo(px - 0.28, -0.46, px - 0.22, -0.26); c.lineTo(px - 0.04, -0.34); c.closePath(); c.fill(); c.stroke();
+              break;
+            case "katana":
+            case "sword":
+            case "crystal_sword":
+              c.strokeStyle = prop === "crystal_sword" ? "#68e8ff" : "#dce5f0"; c.lineWidth = 0.075;
+              c.beginPath(); c.moveTo(-0.42, 0.66); c.lineTo(0.46, -0.62); c.stroke();
+              c.strokeStyle = INK_COL; c.lineWidth = 0.022;
+              c.beginPath(); c.moveTo(-0.42, 0.66); c.lineTo(0.46, -0.62); c.stroke();
+              break;
+            case "bow":
+              c.strokeStyle = "#7a4a24"; c.lineWidth = 0.065;
+              c.beginPath(); c.arc(0.32, 0.16, 0.42, -Math.PI * 0.52, Math.PI * 0.42); c.stroke();
+              c.strokeStyle = "#f2ead7"; c.lineWidth = 0.018;
+              c.beginPath(); c.moveTo(0.30, -0.26); c.lineTo(0.40, 0.56); c.stroke();
+              break;
+            case "spear":
+            case "harpoon":
+              c.strokeStyle = "#6e4e2a"; c.lineWidth = 0.05;
+              c.beginPath(); c.moveTo(px + 0.05, 0.82); c.lineTo(px - 0.08, -0.68); c.stroke();
+              c.fillStyle = prop === "harpoon" ? "#72f0dc" : "#cbd6e4"; c.strokeStyle = INK_COL; c.lineWidth = 0.024;
+              c.beginPath(); c.moveTo(px - 0.10, -0.78); c.lineTo(px + 0.02, -0.46); c.lineTo(px - 0.18, -0.48); c.closePath(); c.fill(); c.stroke();
+              break;
+            case "trident":
+              c.strokeStyle = "#e6b84c"; c.lineWidth = 0.06;
+              c.beginPath(); c.moveTo(px + 0.02, 0.82); c.lineTo(px - 0.02, -0.48); c.stroke();
+              c.lineWidth = 0.045;
+              c.beginPath(); c.moveTo(px - 0.17, -0.52); c.lineTo(px - 0.17, -0.32); c.quadraticCurveTo(px - 0.02, -0.18, px + 0.13, -0.32); c.lineTo(px + 0.13, -0.52); c.stroke();
+              [-0.17, -0.02, 0.13].forEach((ox) => {
+                c.fillStyle = "#ffe37a"; c.strokeStyle = INK_COL; c.lineWidth = 0.02;
+                c.beginPath(); c.moveTo(px + ox, ox === -0.02 ? -0.74 : -0.64); c.lineTo(px + ox + 0.055, -0.46); c.lineTo(px + ox - 0.055, -0.46); c.closePath(); c.fill(); c.stroke();
+              });
+              break;
+            default:
+              break;
+          }
+          c.restore();
+          return;
+        }
+
+        // Foreground props held cleanly beside the right/lower-right chest
+        c.strokeStyle = INK_COL; c.lineWidth = 0.028;
+        switch (prop) {
+          case "scepter":
+          case "scepter_lys":
+          case "sun_staff":
+          case "diamond_staff":
+          case "frost_staff":
+          case "star_staff":
+          case "eagle_staff":
+          case "acorn_staff":
+            c.strokeStyle = "#c99628"; c.lineWidth = 0.055;
+            c.beginPath(); c.moveTo(px, 0.82); c.lineTo(px - 0.06, -0.32); c.stroke();
+            c.strokeStyle = INK_COL; c.lineWidth = 0.026;
+            if (prop === "frost_staff" || prop === "star_staff") {
+              c.fillStyle = prop === "frost_staff" ? "#72f5e6" : "#80e8ff";
+              _starPath(c, px - 0.06, -0.38, 4, 0.17, 0.07, 0); c.fill(); c.stroke();
+            } else if (prop === "diamond_staff") {
+              c.fillStyle = "#ffe04f";
+              c.beginPath(); c.moveTo(px-0.06,-0.54); c.lineTo(px+0.08,-0.36); c.lineTo(px-0.06,-0.18); c.lineTo(px-0.20,-0.36); c.closePath(); c.fill(); c.stroke();
+            } else if (prop === "scepter_lys") {
+              c.fillStyle = "#f2c13e";
+              c.beginPath(); c.ellipse(px-0.06,-0.40,0.06,0.16,0,0,Math.PI*2); c.fill(); c.stroke();
+              c.beginPath(); c.ellipse(px-0.16,-0.34,0.045,0.11,-0.65,0,Math.PI*2); c.fill(); c.stroke();
+              c.beginPath(); c.ellipse(px+0.04,-0.34,0.045,0.11,0.65,0,Math.PI*2); c.fill(); c.stroke();
+            } else if (prop === "sun_staff" || prop === "eagle_staff") {
+              c.fillStyle = "#f2be42";
+              c.beginPath(); c.arc(px-0.06,-0.36,0.13,0,Math.PI*2); c.fill(); c.stroke();
+            } else if (prop === "acorn_staff") {
+              c.fillStyle = "#b07232"; c.beginPath(); c.ellipse(px-0.06,-0.34,0.09,0.12,0,0,Math.PI*2); c.fill(); c.stroke();
+              c.fillStyle = "#5c3b1c"; c.beginPath(); c.arc(px-0.06,-0.40,0.10,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+            } else {
+              c.fillStyle = "#f5d058"; c.beginPath(); c.arc(px-0.06,-0.34,0.11,0,Math.PI*2); c.fill(); c.stroke();
+              c.fillStyle = "#d92638"; c.beginPath(); c.arc(px-0.06,-0.34,0.048,0,Math.PI*2); c.fill();
+            }
+            break;
+          case "rose":
+            c.strokeStyle = "#2b6e35"; c.lineWidth = 0.04;
+            c.beginPath(); c.moveTo(0.46, 0.80); c.quadraticCurveTo(0.44, 0.50, 0.48, 0.22); c.stroke();
+            c.fillStyle = "#3a8f45"; c.beginPath(); c.ellipse(0.39, 0.50, 0.09, 0.045, -0.5, 0, Math.PI*2); c.fill();
+            c.fillStyle = "#d91e36"; c.strokeStyle = INK_COL; c.lineWidth = 0.026;
+            c.beginPath(); c.arc(0.49, 0.18, 0.13, 0, Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle = "#ff6b80"; c.beginPath(); c.arc(0.47, 0.16, 0.06, 0, Math.PI*2); c.fill();
+            break;
+          case "lotus":
+            c.fillStyle = "#f26b9e";
+            [-0.45, 0, 0.45].forEach((a) => { c.save(); c.translate(0.48, 0.34); c.rotate(a); c.beginPath(); c.ellipse(0,-0.12,0.07,0.16,0,0,Math.PI*2); c.fill(); c.stroke(); c.restore(); });
+            c.fillStyle = "#ffda6b"; c.beginPath(); c.arc(0.48, 0.30, 0.055, 0, Math.PI*2); c.fill();
+            break;
+          case "marigold":
+            c.fillStyle = "#ff991c";
+            for (let i = 0; i < 6; i++) { const a = i*Math.PI/3; c.beginPath(); c.arc(0.48+Math.cos(a)*0.08, 0.26+Math.sin(a)*0.08, 0.065, 0, Math.PI*2); c.fill(); c.stroke(); }
+            c.fillStyle = "#ffdf40"; c.beginPath(); c.arc(0.48, 0.26, 0.055, 0, Math.PI*2); c.fill();
+            break;
+          case "ankh":
+            c.strokeStyle = "#e6b83c"; c.lineWidth = 0.058;
+            c.beginPath(); c.ellipse(0.48, 0.16, 0.09, 0.12, 0, 0, Math.PI*2); c.stroke();
+            c.beginPath(); c.moveTo(0.48, 0.28); c.lineTo(0.48, 0.64); c.moveTo(0.32, 0.36); c.lineTo(0.64, 0.36); c.stroke();
+            break;
+          case "crook":
+            c.strokeStyle = "#e6b83c"; c.lineWidth = 0.06;
+            c.beginPath(); c.moveTo(0.46, 0.78); c.lineTo(0.46, 0.12); c.arc(0.55, 0.12, 0.09, Math.PI, 0); c.stroke();
+            break;
+          case "rapier":
+          case "gladius":
+          case "cutlass":
+            c.fillStyle = "#dce5f2";
+            c.beginPath();
+            if (prop === "cutlass") {
+              c.moveTo(0.38, 0.56); c.quadraticCurveTo(0.56, 0.16, 0.66, -0.32); c.lineTo(0.54, -0.28); c.quadraticCurveTo(0.42, 0.16, 0.30, 0.52);
+            } else {
+              c.moveTo(0.40, 0.54); c.lineTo(0.62, -0.34); c.lineTo(0.54, -0.34); c.lineTo(0.32, 0.50);
+            }
+            c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#e6b84c"; c.beginPath(); c.ellipse(0.36, 0.54, 0.12, 0.045, 0.35, 0, Math.PI*2); c.fill(); c.stroke();
+            break;
+          case "fan":
+          case "war_fan":
+            c.fillStyle = prop === "war_fan" ? "#c92434" : "#f5a6b8";
+            c.beginPath(); c.moveTo(0.46, 0.62); c.arc(0.46, 0.62, 0.34, -Math.PI * 0.96, -Math.PI * 0.24); c.closePath(); c.fill(); c.stroke();
+            c.strokeStyle = "#f2c84c"; c.lineWidth = 0.018;
+            [-0.78, -0.58, -0.40].forEach((a) => { c.beginPath(); c.moveTo(0.46,0.62); c.lineTo(0.46+Math.cos(a*Math.PI)*0.31, 0.62+Math.sin(a*Math.PI)*0.31); c.stroke(); });
+            break;
+          case "olive":
+          case "leaf_sprig":
+            c.strokeStyle = "#2b6e35"; c.lineWidth = 0.036;
+            c.beginPath(); c.moveTo(0.40, 0.72); c.quadraticCurveTo(0.54, 0.40, 0.52, 0.08); c.stroke();
+            c.fillStyle = "#4d9e48";
+            [[0.45,0.42,-0.6],[0.55,0.34,0.6],[0.47,0.24,-0.5],[0.55,0.16,0.5]].forEach(([lx,ly,lr]) => {
+              c.save(); c.translate(lx, ly); c.rotate(lr); c.beginPath(); c.ellipse(0,0,0.048,0.10,0,0,Math.PI*2); c.fill(); c.stroke(); c.restore();
+            });
+            break;
+          case "orb":
+          case "pearl":
+          case "star_orb":
+          case "ring_orb":
+            c.fillStyle = prop === "pearl" ? "#f0fffd" : prop === "orb" ? "#f2c144" : "#70e4ff";
+            c.beginPath(); c.arc(0.48, 0.34, 0.14, 0, Math.PI*2); c.fill(); c.stroke();
+            if (prop === "ring_orb") {
+              c.strokeStyle = "#ff9ce8"; c.lineWidth = 0.03; c.beginPath(); c.ellipse(0.48,0.34,0.23,0.07,-0.4,0,Math.PI*2); c.stroke();
+            } else if (prop === "orb") {
+              c.fillStyle = "#e6b84c"; c.fillRect(0.46, 0.08, 0.04, 0.14); c.fillRect(0.42, 0.12, 0.12, 0.04);
+            }
+            c.fillStyle = "rgba(255,255,255,0.7)"; c.beginPath(); c.arc(0.43, 0.29, 0.04, 0, Math.PI*2); c.fill();
+            break;
+          case "torch":
+            c.fillStyle = "#8a5a2c"; c.beginPath(); c.moveTo(0.44, 0.78); c.lineTo(0.54, 0.16); c.lineTo(0.44, 0.16); c.lineTo(0.36, 0.78); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#f2a224"; c.beginPath(); c.moveTo(0.49, 0.18); c.quadraticCurveTo(0.34, -0.02, 0.49, -0.26); c.quadraticCurveTo(0.66, -0.02, 0.49, 0.18); c.fill(); c.stroke();
+            c.fillStyle = "#fff280"; c.beginPath(); c.ellipse(0.49, 0.02, 0.05, 0.11, 0, 0, Math.PI*2); c.fill();
+            break;
+          case "mic":
+            c.fillStyle = "#262830"; c.fillRect(0.46, 0.28, 0.06, 0.46); c.strokeRect(0.46, 0.28, 0.06, 0.46);
+            c.fillStyle = "#c8d2de"; c.beginPath(); c.arc(0.49, 0.22, 0.095, 0, Math.PI*2); c.fill(); c.stroke();
+            break;
+          case "boomerang":
+            c.strokeStyle = "#b55d24"; c.lineWidth = 0.09;
+            c.beginPath(); c.moveTo(0.36, 0.06); c.quadraticCurveTo(0.66, 0.34, 0.40, 0.64); c.stroke();
+            c.strokeStyle = "#f2c14e"; c.lineWidth = 0.025; c.beginPath(); c.moveTo(0.48, 0.22); c.lineTo(0.53, 0.30); c.stroke();
+            break;
+          case "axe":
+            c.strokeStyle = "#6e4624"; c.lineWidth = 0.055; c.beginPath(); c.moveTo(0.46, 0.78); c.lineTo(0.52, -0.18); c.stroke();
+            c.fillStyle = "#b8c4d4"; c.beginPath(); c.moveTo(0.51,-0.12); c.lineTo(0.28,-0.24); c.quadraticCurveTo(0.22,0.06,0.32,0.18); c.lineTo(0.50,0.02); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "maraca":
+            c.strokeStyle = "#5e3618"; c.lineWidth = 0.048; c.beginPath(); c.moveTo(0.46,0.72); c.lineTo(0.50,0.34); c.stroke();
+            c.fillStyle = "#ffdf40"; c.beginPath(); c.ellipse(0.50, 0.22, 0.11, 0.14, 0.15, 0, Math.PI*2); c.fill(); c.stroke();
+            c.strokeStyle = "#158f48"; c.lineWidth = 0.032; c.beginPath(); c.moveTo(0.40, 0.24); c.lineTo(0.60, 0.20); c.stroke();
+            break;
+          case "guitar":
+            c.fillStyle = "#b56926"; c.beginPath(); c.ellipse(0.46, 0.56, 0.17, 0.20, 0.3, 0, Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle = "#362010"; c.beginPath(); c.arc(0.46, 0.52, 0.055, 0, Math.PI*2); c.fill();
+            c.strokeStyle = "#5c3416"; c.lineWidth = 0.055; c.beginPath(); c.moveTo(0.51, 0.38); c.lineTo(0.62, -0.02); c.stroke();
+            break;
+          case "sun_disc":
+            c.fillStyle = "#f2c138"; c.beginPath(); c.arc(0.48, 0.34, 0.18, 0, Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle = "#1e7a5d"; c.beginPath(); c.arc(0.48, 0.34, 0.08, 0, Math.PI*2); c.fill();
+            break;
+          case "bolt":
+            c.fillStyle = "#ffdf40";
+            c.beginPath(); c.moveTo(0.56,-0.28); c.lineTo(0.32,0.16); c.lineTo(0.49,0.16); c.lineTo(0.38,0.68); c.lineTo(0.66,0.08); c.lineTo(0.49,0.08); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "scroll":
+            c.fillStyle = "#f5e4be"; _rr(c, 0.36, 0.16, 0.24, 0.44, 0.05); c.fill(); c.stroke();
+            c.fillStyle = "#c99636"; _rr(c, 0.33, 0.14, 0.30, 0.07, 0.03); c.fill(); c.stroke(); _rr(c, 0.33, 0.55, 0.30, 0.07, 0.03); c.fill(); c.stroke();
+            break;
+          case "maple_leaf":
+            c.fillStyle = "#d91e2a";
+            c.beginPath(); c.moveTo(0.48,0.08); c.lineTo(0.53,0.24); c.lineTo(0.64,0.20); c.lineTo(0.58,0.34); c.lineTo(0.66,0.40); c.lineTo(0.52,0.48); c.lineTo(0.50,0.62); c.lineTo(0.46,0.62); c.lineTo(0.44,0.48); c.lineTo(0.30,0.40); c.lineTo(0.38,0.34); c.lineTo(0.32,0.20); c.lineTo(0.43,0.24); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "spyglass":
+            c.fillStyle = "#c99834"; c.save(); c.translate(0.48, 0.36); c.rotate(-0.65); _rr(c,-0.22,-0.06,0.44,0.12,0.03); c.fill(); c.stroke(); c.fillStyle="#78e2ff"; c.beginPath(); c.ellipse(0.22,0,0.035,0.06,0,0,Math.PI*2); c.fill(); c.restore();
+            break;
+          case "shield":
+            c.fillStyle = "#a82430";
+            c.beginPath(); c.moveTo(0.32,0.22); c.lineTo(0.64,0.22); c.lineTo(0.62,0.52); c.lineTo(0.48,0.72); c.lineTo(0.34,0.52); c.closePath(); c.fill(); c.stroke();
+            c.strokeStyle = "#f2d06b"; c.lineWidth = 0.04; c.beginPath(); c.moveTo(0.48,0.26); c.lineTo(0.48,0.66); c.moveTo(0.36,0.42); c.lineTo(0.60,0.42); c.stroke();
+            break;
+          case "hammer":
+            c.strokeStyle = "#5c3416"; c.lineWidth = 0.06; c.beginPath(); c.moveTo(0.46,0.78); c.lineTo(0.50,0.08); c.stroke();
+            c.fillStyle = "#6c7685"; _rr(c, 0.34, -0.06, 0.32, 0.18, 0.04); c.fill(); c.stroke();
+            break;
+          case "marotte":
+            c.strokeStyle = "#6e4624"; c.lineWidth = 0.048; c.beginPath(); c.moveTo(0.46,0.78); c.lineTo(0.50,0.24); c.stroke();
+            c.fillStyle = "#f2c144"; c.beginPath(); c.arc(0.50, 0.18, 0.10, 0, Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle = "#c22434"; c.beginPath(); c.arc(0.43, 0.08, 0.04, 0, Math.PI*2); c.fill(); c.beginPath(); c.arc(0.57, 0.08, 0.04, 0, Math.PI*2); c.fill();
+            break;
+          case "sheriff_star":
+            c.fillStyle = "#f2c144"; _starPath(c, 0.48, 0.40, 5, 0.16, 0.07); c.fill(); c.stroke();
+            break;
+          default:
+            break;
+        }
+        c.restore();
+      }
+
+      /* Coiffure arrière (avant le buste et la tête) */
+      function drawBackHair(c, role, spec) {
+        c.save();
+        c.fillStyle = spec.hair; c.strokeStyle = INK_COL; c.lineWidth = 0.03;
+        if (spec.hat === "pharaoh_nemes") {
+          c.fillStyle = spec.acc;
+          c.beginPath(); c.moveTo(-0.28,-0.34); c.quadraticCurveTo(-0.48,-0.02,-0.44,0.36); c.lineTo(-0.14,0.36); c.lineTo(0.14,0.36); c.lineTo(0.44,0.36); c.quadraticCurveTo(0.48,-0.02,0.28,-0.34); c.closePath(); c.fill(); c.stroke();
+          // Gold stripes on nemes wings
+          c.strokeStyle = spec.trim; c.lineWidth = 0.04;
+          [-0.10, 0.06, 0.22].forEach((sy) => { c.beginPath(); c.moveTo(-0.41, sy); c.lineTo(-0.22, sy); c.moveTo(0.22, sy); c.lineTo(0.41, sy); c.stroke(); });
+        } else if (spec.hat === "cleopatra_crown") {
+          c.beginPath(); c.moveTo(-0.26,-0.34); c.lineTo(-0.34,0.22); c.lineTo(0.34,0.22); c.lineTo(0.26,-0.34); c.closePath(); c.fill(); c.stroke();
+        } else if (spec.hat === "aztec_quetzal") {
+          for (let i = -4; i <= 4; i++) {
+            const a = -Math.PI/2 + i*0.24;
+            c.fillStyle = i % 2 === 0 ? "#129e68" : "#f5b832";
+            c.beginPath(); c.moveTo(0, -0.22); c.lineTo(Math.cos(a-0.08)*0.68, -0.22+Math.sin(a-0.08)*0.56); c.lineTo(Math.cos(a+0.08)*0.68, -0.22+Math.sin(a+0.08)*0.56); c.closePath(); c.fill(); c.stroke();
+          }
+        } else if (spec.hat === "carnival_fan") {
+          for (let i = -4; i <= 4; i++) {
+            const a = -Math.PI/2 + i*0.24;
+            c.fillStyle = i % 3 === 0 ? "#1b6ed6" : i % 3 === 1 ? "#ffdf40" : "#12a655";
+            c.save(); c.translate(0, -0.24); c.rotate(a + Math.PI/2);
+            c.beginPath(); c.ellipse(0, -0.28, 0.08, 0.28, 0, 0, Math.PI*2); c.fill(); c.stroke(); c.restore();
+          }
+        } else if (role === "queen") {
+          c.beginPath();
+          c.moveTo(-0.26,-0.22); c.quadraticCurveTo(-0.36,0.18,-0.30,0.40);
+          c.lineTo(0.30,0.40); c.quadraticCurveTo(0.36,0.18,0.26,-0.22); c.closePath(); c.fill(); c.stroke();
+        } else if (spec.hat === "sun_crown") {
+          // Perruque longue bouclée du Roi-Soleil
+          c.beginPath();
+          c.moveTo(-0.24,-0.26); c.quadraticCurveTo(-0.42,0.10,-0.36,0.40); c.lineTo(0.36,0.40); c.quadraticCurveTo(0.42,0.10,0.24,-0.26); c.closePath(); c.fill(); c.stroke();
+        } else if (spec.hat === "hood") {
+          c.fillStyle = spec.coat;
+          c.beginPath(); c.arc(0,-0.16,0.34,0,Math.PI*2); c.fill(); c.stroke();
+        }
+        c.restore();
+      }
+
+      /* Buste / Épaules / Costume */
+      function drawPortraitTorso(c, role, spec) {
+        c.save();
+        const sw = role === "king" ? 0.62 : role === "jack" ? 0.56 : 0.48;
+        const sy = 0.34, bot = 0.88;
+        c.strokeStyle = INK_COL; c.lineWidth = 0.032; c.lineJoin = "round";
+
+        // Main shoulders silhouette
+        const drawShoulders = () => {
+          c.beginPath();
+          c.moveTo(-sw, bot);
+          c.quadraticCurveTo(-sw * 0.96, sy + 0.04, -0.22, sy - 0.02);
+          c.lineTo(0.22, sy - 0.02);
+          c.quadraticCurveTo(sw * 0.96, sy + 0.04, sw, bot);
+          c.closePath();
+        };
+        drawShoulders();
+        c.fillStyle = spec.coat; c.fill();
+
+        if (spec.sp === "split") {
+          c.save(); drawShoulders(); c.clip();
+          c.fillStyle = spec.acc;
+          c.fillRect(0, sy - 0.08, sw + 0.1, bot - sy + 0.2);
+          c.restore();
+        } else {
+          // Subtle right-side shading on torso
+          c.save(); drawShoulders(); c.clip();
+          c.fillStyle = "rgba(0,0,0,0.16)";
+          c.fillRect(0.14, sy - 0.06, sw, bot);
           c.restore();
         }
-        drawThemedFigureShape(c, themeId, fVal, primary, accent, bg);
+        drawShoulders(); c.stroke();
+
+        // Ermine or fur royal mantle collar
+        if (spec.sp === "ermine" || spec.sp === "fur") {
+          c.fillStyle = spec.sp === "ermine" ? "#faf6ee" : "#d9d4cc";
+          c.beginPath();
+          c.moveTo(-0.46, sy + 0.02); c.quadraticCurveTo(-0.22, sy + 0.24, 0, sy + 0.20);
+          c.quadraticCurveTo(0.22, sy + 0.24, 0.46, sy + 0.02);
+          c.lineTo(0.36, sy - 0.05); c.quadraticCurveTo(0, sy + 0.08, -0.36, sy - 0.05);
+          c.closePath(); c.fill(); c.stroke();
+          if (spec.sp === "ermine") {
+            c.fillStyle = "#1c1816";
+            [-0.28, -0.14, 0.14, 0.28].forEach((ex) => { c.beginPath(); c.ellipse(ex, sy + 0.09, 0.022, 0.042, 0, 0, Math.PI*2); c.fill(); });
+          }
+        }
+
+        // Collar / Trim / Armor details
+        if (role === "queen" && spec.hat === "kanzashi") {
+          // Kimono cross-collar
+          c.fillStyle = spec.trim;
+          c.beginPath(); c.moveTo(-0.18, sy - 0.02); c.lineTo(0.16, 0.86); c.lineTo(0.02, 0.86); c.lineTo(-0.24, sy + 0.06); c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = spec.acc;
+          c.beginPath(); c.moveTo(0.18, sy - 0.02); c.lineTo(-0.08, 0.62); c.lineTo(0.02, 0.62); c.lineTo(0.24, sy + 0.06); c.closePath(); c.fill(); c.stroke();
+        } else if (role === "queen" && spec.hat === "tudor_hood") {
+          // Elizabethan white lace ruff
+          c.fillStyle = "#faf6f0";
+          for (let i = -4; i <= 4; i++) { c.beginPath(); c.ellipse(i*0.065, sy+0.02, 0.052, 0.075, i*0.18, 0, Math.PI*2); c.fill(); c.stroke(); }
+        } else if (spec.hat === "jester_cap" || spec.hat === "colombine_cap") {
+          // Scalloped harlequin collar
+          c.fillStyle = spec.trim;
+          c.beginPath(); c.moveTo(-0.36, sy+0.02);
+          for (let i = -3; i < 3; i++) { c.lineTo((i+0.5)*0.12, sy+0.24); c.lineTo((i+1)*0.12, sy+0.06); }
+          c.lineTo(0.36, sy+0.02); c.closePath(); c.fill(); c.stroke();
+        } else {
+          // Regal central sash / lapel / armor band
+          c.fillStyle = spec.trim;
+          c.beginPath(); c.moveTo(-0.12, sy + 0.02); c.lineTo(0.12, sy + 0.02); c.lineTo(0.07, bot); c.lineTo(-0.07, bot); c.closePath(); c.fill();
+          c.strokeStyle = INK_COL; c.lineWidth = 0.024; c.stroke();
+          // Gold shoulder epaulets / neckline arc
+          c.strokeStyle = spec.trim; c.lineWidth = 0.048;
+          c.beginPath(); c.arc(0, sy - 0.06, 0.25, Math.PI * 0.14, Math.PI * 0.86); c.stroke();
+          if (spec.sp === "pearls") {
+            c.fillStyle = "#fffdf6"; c.strokeStyle = INK_COL; c.lineWidth = 0.015;
+            for (let i = -3; i <= 3; i++) {
+              const a = Math.PI/2 + i*0.24;
+              c.beginPath(); c.arc(Math.cos(a)*0.22, sy - 0.06 + Math.sin(a)*0.25, 0.032, 0, Math.PI*2); c.fill(); c.stroke();
+            }
+          }
+          if (spec.hat === "captain_tricorne" || spec.hat === "musketeer_hat") {
+            // Chest medal / cross badge
+            c.fillStyle = spec.acc; c.strokeStyle = INK_COL; c.lineWidth = 0.018;
+            c.beginPath(); c.arc(-0.22, sy + 0.26, 0.065, 0, Math.PI*2); c.fill(); c.stroke();
+          }
+        }
         c.restore();
       }
 
+      /* Barbes & moustaches */
+      function drawPortraitBeard(c, beard, hairCol, trimCol) {
+        if (!beard || beard === "clean") return;
+        c.save();
+        c.fillStyle = hairCol; c.strokeStyle = INK_COL; c.lineWidth = 0.024; c.lineJoin = "round";
+        switch (beard) {
+          case "royal":
+          case "full_brown":
+            c.beginPath();
+            c.moveTo(-0.21, -0.02); c.quadraticCurveTo(-0.25, 0.24, 0, 0.34);
+            c.quadraticCurveTo(0.25, 0.24, 0.21, -0.02);
+            c.quadraticCurveTo(0.12, 0.08, 0, 0.06);
+            c.quadraticCurveTo(-0.12, 0.08, -0.21, -0.02);
+            c.closePath(); c.fill(); c.stroke();
+            // handlebar mustache
+            c.beginPath(); c.moveTo(0, 0.01); c.quadraticCurveTo(-0.14, -0.02, -0.18, 0.06); c.quadraticCurveTo(-0.08, 0.09, 0, 0.05); c.quadraticCurveTo(0.08, 0.09, 0.18, 0.06); c.quadraticCurveTo(0.14, -0.02, 0, 0.01); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "long_white":
+            c.beginPath();
+            c.moveTo(-0.22, -0.02); c.quadraticCurveTo(-0.28, 0.34, -0.08, 0.48); c.lineTo(0, 0.56); c.lineTo(0.08, 0.48);
+            c.quadraticCurveTo(0.28, 0.34, 0.22, -0.02);
+            c.quadraticCurveTo(0.10, 0.07, 0, 0.05);
+            c.quadraticCurveTo(-0.10, 0.07, -0.22, -0.02);
+            c.closePath(); c.fill(); c.stroke();
+            break;
+          case "viking":
+            c.beginPath();
+            c.moveTo(-0.21,-0.02); c.quadraticCurveTo(-0.26,0.28,-0.12,0.44); c.lineTo(-0.04,0.34); c.lineTo(0,0.48); c.lineTo(0.04,0.34); c.lineTo(0.12,0.44);
+            c.quadraticCurveTo(0.26,0.28,0.21,-0.02); c.quadraticCurveTo(0,0.10,-0.21,-0.02); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = trimCol; c.fillRect(-0.15, 0.34, 0.06, 0.05); c.fillRect(0.09, 0.34, 0.06, 0.05);
+            break;
+          case "pharaoh":
+            c.fillStyle = "#1c428c";
+            c.beginPath(); c.moveTo(-0.06, 0.16); c.lineTo(0.06, 0.16); c.lineTo(0.08, 0.46); c.lineTo(-0.08, 0.46); c.closePath(); c.fill(); c.stroke();
+            c.strokeStyle = trimCol; c.lineWidth = 0.032;
+            [0.24, 0.32, 0.40].forEach((by) => { c.beginPath(); c.moveTo(-0.065, by); c.lineTo(0.065, by); c.stroke(); });
+            break;
+          case "goatee":
+            c.beginPath(); c.moveTo(-0.07, 0.09); c.lineTo(0, 0.24); c.lineTo(0.07, 0.09); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(0, 0.02); c.quadraticCurveTo(-0.12, -0.01, -0.15, 0.06); c.quadraticCurveTo(-0.06, 0.07, 0, 0.04); c.quadraticCurveTo(0.06, 0.07, 0.15, 0.06); c.quadraticCurveTo(0.12, -0.01, 0, 0.02); c.closePath(); c.fill();
+            break;
+          case "stache":
+            c.beginPath(); c.moveTo(0, 0.01); c.quadraticCurveTo(-0.15, -0.03, -0.19, 0.06); c.quadraticCurveTo(-0.08, 0.09, 0, 0.05); c.quadraticCurveTo(0.08, 0.09, 0.19, 0.06); c.quadraticCurveTo(0.15, -0.03, 0, 0.01); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "stubble":
+            c.fillStyle = "rgba(40,26,18,0.22)"; c.strokeStyle = "transparent";
+            c.beginPath(); c.arc(0, 0.04, 0.19, 0.18 * Math.PI, 0.82 * Math.PI); c.closePath(); c.fill();
+            break;
+          default:
+            break;
+        }
+        c.restore();
+      }
+
+      /* Coiffes, couronnes et casques posés naturellement sur le crâne */
+      function drawPortraitHat(c, hat, spec) {
+        c.save();
+        c.strokeStyle = INK_COL; c.lineWidth = 0.028; c.lineJoin = "round"; c.lineCap = "round";
+        const gem = (x, y, r, col) => { c.save(); c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke(); c.restore(); };
+        const crownBand = (y, w, h, col) => { c.fillStyle = col; _rr(c, -w*0.5, y, w, h, 0.03); c.fill(); c.stroke(); };
+
+        switch (hat) {
+          case "king_crown":
+          case "st_edward_crown":
+          case "carnival_crown":
+          case "momo_crown":
+          case "prism_crown":
+          case "vegas_crown":
+          case "forge_crown":
+          case "maple_crown":
+          case "ice_crown":
+          case "atlantis_crown":
+          case "outback_crown": {
+            const cCol = hat === "ice_crown" ? "#98f2ff" : hat === "forge_crown" ? "#7a828f" : "#f2c144";
+            if (hat === "st_edward_crown") {
+              c.fillStyle = "#8f1928"; c.beginPath(); c.arc(0, -0.34, 0.25, Math.PI, 0); c.fill(); c.stroke();
+            }
+            c.fillStyle = cCol;
+            c.beginPath(); c.moveTo(-0.26,-0.32); c.lineTo(-0.30,-0.58); c.lineTo(-0.14,-0.44); c.lineTo(0,-0.68); c.lineTo(0.14,-0.44); c.lineTo(0.30,-0.58); c.lineTo(0.26,-0.32); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.36, 0.54, 0.11, cCol);
+            gem(0, -0.305, 0.035, spec.acc);
+            gem(-0.16, -0.305, 0.025, "#1a8c58");
+            gem(0.16, -0.305, 0.025, "#1d5ea8");
+            if (hat === "st_edward_crown") { c.fillStyle = "#f2c144"; c.fillRect(-0.022,-0.78,0.044,0.12); c.fillRect(-0.06,-0.74,0.12,0.04); }
+            if (hat === "vegas_crown") { c.fillStyle = "#ff4757"; _starPath(c,0,-0.68,5,0.07,0.03); c.fill(); c.stroke(); }
+            if (hat === "prism_crown") { c.fillStyle = "#8be8ff"; _starPath(c,0,-0.68,4,0.09,0.035,0); c.fill(); c.stroke(); }
+            break;
+          }
+          case "sun_crown":
+            c.strokeStyle = "#f2b824"; c.lineWidth = 0.034;
+            for (let i = -3; i <= 3; i++) { const a = -Math.PI/2 + i*0.30; c.beginPath(); c.moveTo(Math.cos(a)*0.22,-0.38+Math.sin(a)*0.22); c.lineTo(Math.cos(a)*0.40,-0.38+Math.sin(a)*0.40); c.stroke(); }
+            c.strokeStyle = INK_COL; c.lineWidth = 0.026; c.fillStyle = "#f2c13e";
+            c.beginPath(); c.moveTo(-0.25,-0.32); c.lineTo(-0.26,-0.54); c.lineTo(-0.12,-0.42); c.lineTo(0,-0.62); c.lineTo(0.12,-0.42); c.lineTo(0.26,-0.54); c.lineTo(0.25,-0.32); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.35, 0.52, 0.10, "#f2c13e");
+            break;
+          case "queen_tiara":
+          case "star_tiara":
+          case "coral_tiara":
+          case "maple_tiara":
+          case "prestige_tiara":
+          case "athena_diadem":
+          case "iron_coronet": {
+            const tCol = hat === "iron_coronet" ? "#b8c4d4" : hat === "coral_tiara" ? "#ff927a" : "#f2c84c";
+            c.fillStyle = tCol;
+            c.beginPath(); c.moveTo(-0.24,-0.30); c.lineTo(-0.18,-0.48); c.lineTo(-0.08,-0.38); c.lineTo(0,-0.58); c.lineTo(0.08,-0.38); c.lineTo(0.18,-0.48); c.lineTo(0.24,-0.30); c.closePath(); c.fill(); c.stroke();
+            gem(0, -0.58, 0.045, hat === "star_tiara" || hat === "prestige_tiara" ? "#88eaff" : hat === "maple_tiara" ? "#d91e2a" : "#c91e34");
+            crownBand(-0.32, 0.48, 0.075, tCol);
+            break;
+          }
+          case "orbital_crown":
+            c.strokeStyle = "#6ce6ff"; c.lineWidth = 0.036;
+            c.beginPath(); c.ellipse(0, -0.44, 0.36, 0.10, -0.18, 0, Math.PI*2); c.stroke();
+            c.fillStyle = "#f2c84c"; c.strokeStyle = INK_COL; c.lineWidth = 0.025;
+            c.beginPath(); c.moveTo(-0.22,-0.30); c.lineTo(0,-0.62); c.lineTo(0.22,-0.30); c.closePath(); c.fill(); c.stroke();
+            gem(0, -0.45, 0.048, "#6ce6ff");
+            break;
+          case "beret_plume":
+          case "duelist_hat":
+            c.fillStyle = spec.coat;
+            c.beginPath(); c.ellipse(0, -0.36, 0.32, 0.14, -0.12, 0, Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle = "#f7f5f0"; c.beginPath(); c.moveTo(0.14,-0.38); c.quadraticCurveTo(0.42,-0.68,0.40,-0.28); c.quadraticCurveTo(0.26,-0.36,0.14,-0.32); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "musketeer_hat":
+            c.fillStyle = "#262834";
+            c.beginPath(); c.ellipse(0,-0.34,0.42,0.10,-0.08,0,Math.PI*2); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(-0.20,-0.36); c.lineTo(-0.16,-0.58); c.lineTo(0.18,-0.56); c.lineTo(0.22,-0.34); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#f5efe6"; c.beginPath(); c.moveTo(0.14,-0.46); c.quadraticCurveTo(0.46,-0.74,0.44,-0.32); c.quadraticCurveTo(0.30,-0.44,0.14,-0.38); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "marquise_wig":
+            c.fillStyle = "#e8e2d8";
+            c.beginPath(); c.arc(0,-0.34,0.27,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.arc(-0.24,-0.24,0.11,0,Math.PI*2); c.fill(); c.stroke();
+            c.beginPath(); c.arc(0.24,-0.24,0.11,0,Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle = "#d9455e"; c.beginPath(); c.ellipse(0,-0.54,0.08,0.13,0.25,0,Math.PI*2); c.fill(); c.stroke();
+            break;
+          case "egypt_cap":
+            c.fillStyle = "#f2ead7"; c.beginPath(); c.arc(0,-0.24,0.24,Math.PI*1.05,-0.05); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.30, 0.48, 0.06, "#d9a63a");
+            break;
+          case "cleopatra_crown":
+            c.fillStyle = "#e6b83c"; crownBand(-0.33, 0.50, 0.08, "#e6b83c");
+            c.fillStyle = "#e6b83c"; c.beginPath(); c.moveTo(-0.14,-0.34); c.quadraticCurveTo(-0.26,-0.60,-0.08,-0.62); c.lineTo(0.08,-0.62); c.quadraticCurveTo(0.26,-0.60,0.14,-0.34); c.closePath(); c.fill(); c.stroke();
+            gem(0, -0.46, 0.085, "#e64a2e");
+            break;
+          case "pharaoh_nemes":
+            c.fillStyle = "#1c428c"; c.beginPath(); c.arc(0,-0.28,0.26,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.32, 0.52, 0.09, "#e6b83c");
+            c.fillStyle = "#e6b83c"; c.beginPath(); c.ellipse(0,-0.40,0.045,0.095,0,0,Math.PI*2); c.fill(); c.stroke();
+            break;
+          case "galea_helm":
+            c.fillStyle = "#c9302c"; c.beginPath(); c.moveTo(-0.32,-0.40); c.quadraticCurveTo(0,-0.80,0.32,-0.40); c.quadraticCurveTo(0,-0.52,-0.32,-0.40); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#b5bcc7"; c.beginPath(); c.arc(0,-0.24,0.25,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.28, 0.52, 0.075, "#c99b44");
+            break;
+          case "corinthian_helm":
+            c.fillStyle = "#9e1e26"; c.beginPath(); c.moveTo(-0.14,-0.56); c.quadraticCurveTo(0.32,-0.74,0.38,-0.26); c.lineTo(0.24,-0.36); c.quadraticCurveTo(0.16,-0.54,-0.10,-0.46); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#c99b44"; c.beginPath(); c.arc(0,-0.22,0.25,Math.PI,0); c.lineTo(0.25,-0.12); c.lineTo(0.05,-0.12); c.lineTo(0.03,0.02); c.lineTo(-0.03,0.02); c.lineTo(-0.05,-0.12); c.lineTo(-0.25,-0.12); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "laurel_queen":
+          case "laurel_king":
+            [-1, 1].forEach((d) => {
+              for (let i = 0; i < 4; i++) {
+                const a = -0.35 + i*0.28;
+                c.fillStyle = "#d9b44a";
+                c.save(); c.translate(d*Math.cos(a)*0.24, -0.36 - Math.sin(a+0.4)*0.12); c.rotate(d*(0.6-i*0.3));
+                c.beginPath(); c.ellipse(0,0,0.048,0.10,0,0,Math.PI*2); c.fill(); c.stroke(); c.restore();
+              }
+            });
+            break;
+          case "astro_helmet":
+            // Outer white ring + clear translucent glass dome OVER the smiling face!
+            c.fillStyle = "rgba(120,224,255,0.20)"; c.strokeStyle = "#f2f6fa"; c.lineWidth = 0.055;
+            c.beginPath(); c.arc(0, -0.14, 0.34, 0, Math.PI*2); c.fill(); c.stroke();
+            c.strokeStyle = "rgba(255,255,255,0.75)"; c.lineWidth = 0.03;
+            c.beginPath(); c.arc(0, -0.14, 0.28, Math.PI*1.12, Math.PI*1.45); c.stroke();
+            c.strokeStyle = INK_COL; c.lineWidth = 0.024;
+            c.beginPath(); c.arc(0, -0.14, 0.36, 0, Math.PI*2); c.stroke();
+            c.strokeStyle = "#ff7a33"; c.lineWidth = 0.032; c.beginPath(); c.moveTo(0.28,-0.32); c.lineTo(0.36,-0.56); c.stroke();
+            gem(0.36, -0.58, 0.035, "#ff7a33");
+            break;
+          case "stetson":
+          case "bush_hat":
+          case "mountie_hat":
+            c.fillStyle = hat === "mountie_hat" ? "#8a6842" : hat === "bush_hat" ? "#9c7c4e" : "#8c5c32";
+            c.beginPath(); c.ellipse(0,-0.28,0.44,0.10,0,0,Math.PI*2); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(-0.22,-0.30); c.lineTo(-0.18,-0.54); c.quadraticCurveTo(0,-0.46,0.18,-0.54); c.lineTo(0.22,-0.30); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.34, 0.44, 0.065, hat === "mountie_hat" ? "#262322" : spec.acc);
+            break;
+          case "liberty_crown":
+            c.fillStyle = "#62a896";
+            for (let i = -3; i <= 3; i++) {
+              const a = -Math.PI/2 + i*0.30;
+              c.beginPath(); c.moveTo(Math.cos(a-0.10)*0.20,-0.28+Math.sin(a-0.10)*0.20); c.lineTo(Math.cos(a)*0.48,-0.28+Math.sin(a)*0.48); c.lineTo(Math.cos(a+0.10)*0.20,-0.28+Math.sin(a+0.10)*0.20); c.closePath(); c.fill(); c.stroke();
+            }
+            crownBand(-0.35, 0.48, 0.10, "#509482");
+            break;
+          case "kabuto":
+          case "shogun_kabuto":
+            c.fillStyle = spec.acc; c.beginPath(); c.arc(0,-0.26,0.26,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#f2c144";
+            if (hat === "shogun_kabuto") {
+              c.beginPath(); c.moveTo(-0.34,-0.58); c.quadraticCurveTo(0,-0.30,0.34,-0.58); c.lineTo(0.20,-0.32); c.lineTo(-0.20,-0.32); c.closePath(); c.fill(); c.stroke();
+            } else {
+              c.beginPath(); c.moveTo(-0.24,-0.52); c.quadraticCurveTo(0,-0.28,0.24,-0.52); c.quadraticCurveTo(0,-0.38,-0.24,-0.52); c.closePath(); c.fill(); c.stroke();
+            }
+            crownBand(-0.31, 0.54, 0.08, "#262834");
+            break;
+          case "kanzashi":
+            c.fillStyle = "#141118";
+            c.beginPath(); c.arc(0,-0.34,0.26,Math.PI*0.8,Math.PI*0.2); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.arc(0,-0.54,0.12,0,Math.PI*2); c.fill(); c.stroke();
+            gem(-0.20, -0.44, 0.065, "#ff8fb0"); gem(-0.14, -0.49, 0.05, "#fff2f5");
+            c.strokeStyle = "#f2c84c"; c.lineWidth = 0.025; c.beginPath(); c.moveTo(0.08,-0.48); c.lineTo(0.32,-0.62); c.stroke();
+            break;
+          case "viking_helm":
+            c.fillStyle = "#8a98a8"; c.beginPath(); c.arc(0,-0.26,0.25,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#f0eadc";
+            c.beginPath(); c.moveTo(-0.20,-0.34); c.quadraticCurveTo(-0.46,-0.38,-0.38,-0.64); c.quadraticCurveTo(-0.28,-0.46,-0.15,-0.40); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(0.20,-0.34); c.quadraticCurveTo(0.46,-0.38,0.38,-0.64); c.quadraticCurveTo(0.28,-0.46,0.15,-0.40); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.30, 0.52, 0.075, "#c99b44");
+            break;
+          case "valkyrie_helm":
+            c.fillStyle = "#dce6f0";
+            c.beginPath(); c.moveTo(-0.18,-0.34); c.lineTo(-0.44,-0.60); c.lineTo(-0.34,-0.28); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(0.18,-0.34); c.lineTo(0.44,-0.60); c.lineTo(0.34,-0.28); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#92a4b8"; c.beginPath(); c.arc(0,-0.26,0.24,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.30, 0.50, 0.07, "#45c4b0");
+            break;
+          case "carnival_plumes":
+            [[-0.18,-0.56,"#158f48"],[0,-0.64,"#ffdf40"],[0.18,-0.56,"#1c5cd6"]].forEach(([fx,fy,fc]) => {
+              c.fillStyle = fc; c.beginPath(); c.ellipse(fx, fy+0.06, 0.08, 0.22, fx*1.1, 0, Math.PI*2); c.fill(); c.stroke();
+            });
+            crownBand(-0.33, 0.52, 0.09, "#ffdf40");
+            break;
+          case "carnival_fan":
+            crownBand(-0.33, 0.50, 0.095, "#ffdf40");
+            gem(0, -0.285, 0.048, "#1b6ed6");
+            gem(-0.15, -0.285, 0.032, "#12a655");
+            gem(0.15, -0.285, 0.032, "#c91e34");
+            break;
+          case "sombrero":
+            c.fillStyle = "#d9a64c"; c.beginPath(); c.ellipse(0,-0.28,0.48,0.12,0,0,Math.PI*2); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(-0.20,-0.30); c.quadraticCurveTo(0,-0.70,0.20,-0.30); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.34, 0.42, 0.07, "#c9242e");
+            break;
+          case "catrina_flowers":
+            c.fillStyle = "#1c1518"; c.beginPath(); c.ellipse(0,-0.30,0.42,0.09,0,0,Math.PI*2); c.fill(); c.stroke();
+            [[-0.18,-0.44,"#ff9e1c"],[0,-0.48,"#c91e4a"],[0.18,-0.44,"#ff9e1c"],[-0.09,-0.40,"#24a88b"],[0.09,-0.40,"#ffdf40"]].forEach(([fx,fy,fc]) => gem(fx,fy,0.078,fc));
+            break;
+          case "aztec_quetzal":
+            crownBand(-0.34, 0.52, 0.11, "#e6b84c");
+            gem(0, -0.29, 0.042, "#1e7a5d");
+            break;
+          case "turban_prince":
+          case "turban_maha":
+            c.fillStyle = hat === "turban_maha" ? "#f4ece0" : spec.coat;
+            c.beginPath(); c.ellipse(0,-0.34,0.32,0.21,0,0,Math.PI*2); c.fill(); c.stroke();
+            c.fillStyle = "#fff8eb"; c.beginPath(); c.moveTo(0,-0.46); c.quadraticCurveTo(-0.14,-0.72,0,-0.76); c.quadraticCurveTo(0.14,-0.72,0,-0.46); c.closePath(); c.fill(); c.stroke();
+            gem(0, -0.36, 0.06, "#d91e36");
+            break;
+          case "sari_tikka":
+            c.fillStyle = spec.coat; c.beginPath(); c.arc(0,-0.22,0.30,Math.PI,0); c.lineTo(0.32,-0.12); c.lineTo(-0.32,-0.12); c.closePath(); c.fill(); c.stroke();
+            c.strokeStyle = "#f5c852"; c.lineWidth = 0.035; c.beginPath(); c.arc(0,-0.22,0.28,Math.PI*1.08,-0.08); c.stroke();
+            gem(0, -0.26, 0.038, "#f5c852");
+            break;
+          case "bearskin":
+            c.fillStyle = "#181515"; c.beginPath(); c.moveTo(-0.26,-0.22); c.lineTo(-0.26,-0.52); c.arc(0,-0.52,0.26,Math.PI,0); c.lineTo(0.26,-0.22); c.closePath(); c.fill(); c.stroke();
+            c.strokeStyle = "#f2c144"; c.lineWidth = 0.028; c.beginPath(); c.arc(0,-0.02,0.22,Math.PI*0.18,Math.PI*0.82); c.stroke();
+            break;
+          case "tudor_hood":
+            c.fillStyle = spec.coat;
+            c.beginPath(); c.moveTo(-0.30,-0.14); c.lineTo(-0.28,-0.38); c.lineTo(0,-0.54); c.lineTo(0.28,-0.38); c.lineTo(0.30,-0.14); c.lineTo(0.22,-0.24); c.lineTo(0,-0.38); c.lineTo(-0.22,-0.24); c.closePath(); c.fill(); c.stroke();
+            c.strokeStyle = "#fffdf6"; c.lineWidth = 0.04; c.beginPath(); c.moveTo(-0.24,-0.24); c.lineTo(0,-0.40); c.lineTo(0.24,-0.24); c.stroke();
+            break;
+          case "bandana":
+            c.fillStyle = spec.trim; c.beginPath(); c.arc(0,-0.22,0.25,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = spec.trim; c.beginPath(); c.arc(-0.28,-0.22,0.06,0,Math.PI*2); c.fill(); c.stroke();
+            break;
+          case "tricorne":
+          case "captain_tricorne":
+            c.fillStyle = hat === "captain_tricorne" ? "#1e1e26" : "#4a241b";
+            c.beginPath(); c.moveTo(-0.46,-0.24); c.quadraticCurveTo(0,-0.66,0.46,-0.24); c.quadraticCurveTo(0,-0.34,-0.46,-0.24); c.closePath(); c.fill(); c.stroke();
+            if (hat === "captain_tricorne") {
+              c.fillStyle = "#f7f3eb"; c.beginPath(); c.arc(0,-0.38,0.055,0,Math.PI*2); c.fill();
+            } else {
+              c.fillStyle = "#e6485e"; c.beginPath(); c.moveTo(0.14,-0.40); c.quadraticCurveTo(0.46,-0.64,0.38,-0.32); c.closePath(); c.fill(); c.stroke();
+            }
+            break;
+          case "triton_fin":
+            c.fillStyle = "#4fe0cf";
+            c.beginPath(); c.moveTo(-0.18,-0.32); c.lineTo(0,-0.64); c.lineTo(0.18,-0.32); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.32, 0.48, 0.08, "#d9b44a");
+            break;
+          case "hood":
+            c.fillStyle = spec.coat;
+            c.beginPath(); c.moveTo(-0.28,-0.16); c.quadraticCurveTo(-0.26,-0.56,0,-0.60); c.quadraticCurveTo(0.26,-0.56,0.28,-0.16); c.quadraticCurveTo(0,-0.36,-0.28,-0.16); c.closePath(); c.fill(); c.stroke();
+            break;
+          case "dryad_wreath":
+            [-0.22,-0.11,0,0.11,0.22].forEach((lx,i) => { c.fillStyle = i%2===0?"#4ca84a":"#b8d97c"; c.save(); c.translate(lx,-0.36); c.rotate((i-2)*0.3); c.beginPath(); c.ellipse(0,-0.06,0.055,0.12,0,0,Math.PI*2); c.fill(); c.stroke(); c.restore(); });
+            break;
+          case "stag_crown":
+            c.strokeStyle = "#5c3b1e"; c.lineWidth = 0.048;
+            [-1,1].forEach((d) => {
+              c.beginPath(); c.moveTo(d*0.14,-0.32); c.quadraticCurveTo(d*0.36,-0.46,d*0.40,-0.70); c.stroke();
+              c.beginPath(); c.moveTo(d*0.26,-0.44); c.lineTo(d*0.20,-0.62); c.moveTo(d*0.34,-0.52); c.lineTo(d*0.48,-0.56); c.stroke();
+            });
+            crownBand(-0.34, 0.50, 0.09, "#d9b44a");
+            break;
+          case "knight_bascinet":
+            c.fillStyle = "#8a96a8"; c.beginPath(); c.moveTo(-0.25,-0.20); c.quadraticCurveTo(-0.24,-0.62,0,-0.64); c.quadraticCurveTo(0.24,-0.62,0.25,-0.20); c.quadraticCurveTo(0,-0.32,-0.25,-0.20); c.closePath(); c.fill(); c.stroke();
+            crownBand(-0.30, 0.50, 0.065, "#c99b44");
+            break;
+          case "jester_cap":
+          case "colombine_cap":
+            c.fillStyle = spec.coat; c.beginPath(); c.moveTo(-0.08,-0.28); c.quadraticCurveTo(-0.42,-0.34,-0.38,-0.60); c.quadraticCurveTo(-0.20,-0.46,-0.02,-0.34); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = spec.acc; c.beginPath(); c.moveTo(0.08,-0.28); c.quadraticCurveTo(0.42,-0.34,0.38,-0.60); c.quadraticCurveTo(0.20,-0.46,0.02,-0.34); c.closePath(); c.fill(); c.stroke();
+            gem(-0.38, -0.60, 0.048, "#f2c144"); gem(0.38, -0.60, 0.048, "#f2c144");
+            if (hat === "jester_cap") {
+              c.fillStyle = "#f2c144"; c.beginPath(); c.moveTo(-0.10,-0.30); c.quadraticCurveTo(0,-0.66,0.10,-0.30); c.closePath(); c.fill(); c.stroke();
+              gem(0, -0.58, 0.048, "#f2c144");
+            }
+            break;
+          case "chess_queen":
+            c.fillStyle = "#f2ede4";
+            c.beginPath(); c.moveTo(-0.24,-0.32); c.lineTo(-0.28,-0.58); c.lineTo(-0.12,-0.42); c.lineTo(0,-0.64); c.lineTo(0.12,-0.42); c.lineTo(0.28,-0.58); c.lineTo(0.24,-0.32); c.closePath(); c.fill(); c.stroke();
+            gem(-0.28,-0.58,0.04,"#c99a32"); gem(0,-0.65,0.048,"#c99a32"); gem(0.28,-0.58,0.04,"#c99a32");
+            crownBand(-0.35, 0.50, 0.09, "#1e1e24");
+            break;
+          case "chess_king":
+            c.fillStyle = "#1e1e24";
+            c.beginPath(); c.moveTo(-0.24,-0.32); c.quadraticCurveTo(-0.30,-0.54,0,-0.56); c.quadraticCurveTo(0.30,-0.54,0.24,-0.32); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#d9ab38"; c.fillRect(-0.025,-0.74,0.05,0.19); c.fillRect(-0.08,-0.68,0.16,0.045);
+            crownBand(-0.35, 0.52, 0.10, "#d9ab38");
+            break;
+          case "paladin_circlet":
+            c.fillStyle = "#f2c84c"; crownBand(-0.31, 0.50, 0.075, "#f2c84c");
+            c.fillStyle = "#ffffff";
+            c.beginPath(); c.moveTo(-0.24,-0.30); c.lineTo(-0.38,-0.48); c.lineTo(-0.22,-0.22); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(0.24,-0.30); c.lineTo(0.38,-0.48); c.lineTo(0.22,-0.22); c.closePath(); c.fill(); c.stroke();
+            gem(0, -0.27, 0.042, "#5ce0ff");
+            break;
+          default:
+            break;
+        }
+        c.restore();
+      }
+
+      /* Portrait buste complet de figure de carte à jouer (V / D / R) */
+      function drawCourtPortrait(c, fVal, themeId, ds) {
+        const spec = COURT_CAST[`${themeId}_${fVal}`] || COURT_CAST[`classic_${fVal}`];
+        const letter = CARD_LABELS[fVal] || String(fVal);
+        const rankInk = fVal === 4 ? "#a81d2d" : (fVal === 5 ? "#1b2847" : "#2b1d15");
+        const pipCol = fVal === 4 ? "#c22434" : (fVal === 5 ? "#b5851b" : "#1c3f80");
+        const frameCol = ds.borderColor || ds.accentColor || "#d4af37";
+
+        // Plaque parchemin arrondie ([-0.83, 0.83]) clippée à l'intérieur du dé
+        c.save();
+        _rr(c, -0.83, -0.83, 1.66, 1.66, 0.21);
+        c.save();
+        c.clip();
+
+        // 1) Fond thématique discret
+        drawCourtBackdrop(c, spec.bg, spec);
+
+        // 2) Buste centré (décalé légèrement à droite/bas pour dégager l'index V/D/R)
+        c.save();
+        c.translate(0.03, 0.05);
+        c.scale(0.95, 0.95);
+
+        // 2a) Accessoire arrière (hallebarde, trident, katana, arc, lance)
+        drawPortraitProp(c, spec.prop, spec, "back");
+
+        // 2b) Cheveux arrière / cape / coiffe arrière
+        drawBackHair(c, spec.role, spec);
+
+        // 2c) Buste & costume
+        drawPortraitTorso(c, spec.role, spec);
+
+        // 2d) Cou + ombre sous le menton
+        c.fillStyle = _shadeHex(spec.skin, -18);
+        c.strokeStyle = INK_COL; c.lineWidth = 0.028;
+        c.beginPath(); c.moveTo(-0.10, 0.14); c.lineTo(0.10, 0.14); c.lineTo(0.12, 0.36); c.lineTo(-0.12, 0.36); c.closePath(); c.fill(); c.stroke();
+
+        // 2e) Oreilles + boucles éventuelles
+        [-0.22, 0.22].forEach((ex) => {
+          c.fillStyle = spec.skin; c.beginPath(); c.ellipse(ex, -0.10, 0.05, 0.075, 0, 0, Math.PI*2); c.fill(); c.stroke();
+          if (spec.sp === "earring") {
+            c.strokeStyle = "#f2c144"; c.lineWidth = 0.022; c.beginPath(); c.arc(ex, -0.02, 0.036, 0, Math.PI*2); c.stroke(); c.strokeStyle = INK_COL; c.lineWidth = 0.028;
+          }
+        });
+
+        // 2f) Tête & volume peau
+        const hw = spec.role === "queen" ? 0.21 : 0.225;
+        const hh = spec.role === "queen" ? 0.265 : 0.275;
+        const headGrad = c.createRadialGradient(-0.06, -0.18, 0.04, 0, -0.12, 0.32);
+        headGrad.addColorStop(0, _shadeHex(spec.skin, 18));
+        headGrad.addColorStop(1, _shadeHex(spec.skin, -22));
+        c.fillStyle = headGrad; c.strokeStyle = INK_COL; c.lineWidth = 0.03;
+        c.beginPath(); c.ellipse(0, -0.11, hw, hh, 0, 0, Math.PI*2); c.fill(); c.stroke();
+
+        // 2g) Cheveux frontaux / frange (pour ne jamais voir un crâne chauve sous les couronnes!)
+        if (spec.hat !== "pharaoh_nemes" && spec.hat !== "egypt_cap" && spec.hat !== "bandana" && spec.hat !== "bearskin" && spec.hat !== "hood" && spec.hat !== "knight_bascinet" && spec.hat !== "corinthian_helm" && spec.hat !== "galea_helm") {
+          c.fillStyle = spec.hair; c.strokeStyle = INK_COL; c.lineWidth = 0.022;
+          c.beginPath(); c.arc(0, -0.18, hw + 0.015, Math.PI * 1.06, Math.PI * 1.94); c.quadraticCurveTo(0, -0.25, -(hw + 0.015), -0.20); c.closePath(); c.fill(); c.stroke();
+        }
+
+        // 2h) Blush / joues + traits du visage (yeux, sourcils, nez, lèvres)
+        if (spec.sp === "geisha" || spec.role === "queen") {
+          c.fillStyle = spec.sp === "skull" ? "transparent" : "rgba(224,96,110,0.28)";
+          c.beginPath(); c.ellipse(-0.12, -0.04, 0.055, 0.032, 0, 0, Math.PI*2); c.ellipse(0.12, -0.04, 0.055, 0.032, 0, 0, Math.PI*2); c.fill();
+        }
+
+        if (spec.sp === "skull") {
+          // Catrina : maquillage Día de los Muertos coloré & festif
+          [[-0.088, -0.12], [0.088, -0.12]].forEach(([ex, ey]) => {
+            c.fillStyle = "#c91e4a"; c.beginPath(); c.arc(ex, ey, 0.064, 0, Math.PI*2); c.fill();
+            c.fillStyle = "#1a1414"; c.beginPath(); c.arc(ex, ey, 0.044, 0, Math.PI*2); c.fill();
+            c.fillStyle = "#ffdf40"; c.beginPath(); c.arc(ex, ey, 0.014, 0, Math.PI*2); c.fill();
+          });
+          c.fillStyle = "#1a1414"; c.beginPath(); c.moveTo(0,-0.06); c.lineTo(0.025,0.0); c.lineTo(-0.025,0.0); c.closePath(); c.fill();
+          c.strokeStyle = "#1a1414"; c.lineWidth = 0.02;
+          c.beginPath(); c.moveTo(-0.11,0.06); c.quadraticCurveTo(0,0.09,0.11,0.06); c.stroke();
+          [-0.07,-0.025,0.025,0.07].forEach((tx) => { c.beginPath(); c.moveTo(tx,0.04); c.lineTo(tx,0.095); c.stroke(); });
+        } else {
+          // Yeux expressifs
+          [[-0.082, -0.118], [0.082, -0.118]].forEach(([ex, ey], i) => {
+            if (spec.sp === "eyepatch" && i === 0) {
+              c.fillStyle = "#1c1816"; c.beginPath(); c.ellipse(ex, ey, 0.056, 0.048, -0.1, 0, Math.PI*2); c.fill();
+              c.strokeStyle = "#1c1816"; c.lineWidth = 0.026; c.beginPath(); c.moveTo(-0.22,-0.24); c.lineTo(0.22,-0.02); c.stroke();
+            } else {
+              c.fillStyle = "#ffffff"; c.strokeStyle = INK_COL; c.lineWidth = spec.sp === "kohl" ? 0.028 : 0.018;
+              c.beginPath(); c.ellipse(ex, ey, 0.048, spec.role === "queen" ? 0.036 : 0.032, 0, 0, Math.PI*2); c.fill(); c.stroke();
+              c.fillStyle = spec.eye; c.beginPath(); c.arc(ex, ey, 0.025, 0, Math.PI*2); c.fill();
+              c.fillStyle = "#111111"; c.beginPath(); c.arc(ex, ey, 0.013, 0, Math.PI*2); c.fill();
+              c.fillStyle = "#ffffff"; c.beginPath(); c.arc(ex - 0.010, ey - 0.010, 0.008, 0, Math.PI*2); c.fill();
+            }
+          });
+          // Lunettes aviateur du Roi de Vegas
+          if (spec.sp === "shades") {
+            c.fillStyle = "#1b1c24"; c.strokeStyle = "#f2c144"; c.lineWidth = 0.022;
+            c.beginPath(); c.ellipse(-0.088,-0.116,0.068,0.048,0,0,Math.PI*2); c.fill(); c.stroke();
+            c.beginPath(); c.ellipse(0.088,-0.116,0.068,0.048,0,0,Math.PI*2); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(-0.02,-0.12); c.lineTo(0.02,-0.12); c.stroke();
+          }
+          // Masque vénitien pour Colombine
+          if (spec.sp === "mask") {
+            c.fillStyle = "#1b1b22"; c.strokeStyle = "#f2c144"; c.lineWidth = 0.018;
+            c.beginPath(); c.moveTo(-0.20,-0.14); c.quadraticCurveTo(-0.08,-0.22,0,-0.14); c.quadraticCurveTo(0.08,-0.22,0.20,-0.14); c.quadraticCurveTo(0.14,-0.04,0,-0.09); c.quadraticCurveTo(-0.14,-0.04,-0.20,-0.14); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = "#ffffff"; c.beginPath(); c.ellipse(-0.084,-0.118,0.036,0.022,0,0,Math.PI*2); c.ellipse(0.084,-0.118,0.036,0.022,0,0,Math.PI*2); c.fill();
+            c.fillStyle = spec.eye; c.beginPath(); c.arc(-0.084,-0.118,0.016,0,Math.PI*2); c.arc(0.084,-0.118,0.016,0,Math.PI*2); c.fill();
+          }
+          // Bindi indien
+          if (spec.sp === "bindi") {
+            c.fillStyle = "#c91e34"; c.beginPath(); c.arc(0, -0.19, 0.02, 0, Math.PI*2); c.fill();
+          }
+          // Sourcils
+          c.strokeStyle = _shadeHex(spec.hair, -10); c.lineWidth = spec.role === "king" ? 0.030 : 0.022;
+          c.beginPath();
+          c.moveTo(-0.14, -0.175); c.quadraticCurveTo(-0.08, spec.role === "queen" ? -0.205 : -0.195, -0.03, -0.17);
+          c.moveTo(0.03, -0.17); c.quadraticCurveTo(0.08, spec.role === "queen" ? -0.205 : -0.195, 0.14, -0.175);
+          c.stroke();
+          // Nez fin
+          c.strokeStyle = "rgba(35,22,16,0.48)"; c.lineWidth = 0.02;
+          c.beginPath(); c.moveTo(0, -0.11); c.lineTo(-0.018, -0.02); c.lineTo(0.022, -0.01); c.stroke();
+          // Bouche / Lèvres
+          if (spec.role === "queen" || spec.sp === "geisha") {
+            c.fillStyle = spec.sp === "geisha" ? "#d91c2b" : "#c44558";
+            c.beginPath(); c.moveTo(-0.068, 0.055); c.quadraticCurveTo(0, 0.025, 0.068, 0.055); c.quadraticCurveTo(0, 0.112, -0.068, 0.055); c.closePath(); c.fill();
+          } else {
+            c.strokeStyle = INK_COL; c.lineWidth = 0.024;
+            c.beginPath(); c.moveTo(-0.065, 0.055); c.quadraticCurveTo(0, 0.092, 0.065, 0.055); c.stroke();
+          }
+        }
+
+        // 2i) Barbe / moustache (Rois & Valets barbus)
+        drawPortraitBeard(c, spec.beard, spec.hair, spec.trim);
+
+        // 2j) Coiffe / Couronne / Casque (toujours en dernier au-dessus du front!)
+        drawPortraitHat(c, spec.hat, spec);
+
+        // 2k) Accessoire avant-plan (sceptre, rose, lotus, torche, éclair, épée, micro...)
+        drawPortraitProp(c, spec.prop, spec, "front");
+
+        c.restore(); // fin du buste
+
+        // 3) Double cadre intérieur de carte à jouer
+        c.restore(); // fin du clip plaque
+        _rr(c, -0.83, -0.83, 1.66, 1.66, 0.21);
+        c.strokeStyle = frameCol; c.lineWidth = 0.055; c.stroke();
+        _rr(c, -0.80, -0.80, 1.60, 1.60, 0.19);
+        c.strokeStyle = "rgba(35,22,16,0.68)"; c.lineWidth = 0.018; c.stroke();
+
+        // 4) Index de coin net (haut-gauche + rappel inversé 180° en bas-droite)
+        c.save();
+        c.fillStyle = "rgba(255,250,238,0.88)";
+        c.beginPath(); c.arc(-0.57, -0.54, 0.20, 0, Math.PI*2); c.fill();
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.font = "900 0.36px Georgia, serif";
+        c.fillStyle = rankInk;
+        c.fillText(letter, -0.57, -0.56);
+        drawMiniCardPip(c, fVal, -0.57, -0.34, 0.088, pipCol);
+        c.restore();
+
+        c.save();
+        c.translate(0.58, 0.58);
+        c.rotate(Math.PI);
+        c.fillStyle = "rgba(255,250,238,0.82)";
+        c.beginPath(); c.arc(0, 0, 0.16, 0, Math.PI*2); c.fill();
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.font = "900 0.25px Georgia, serif";
+        c.fillStyle = rankInk;
+        c.fillText(letter, 0, -0.02);
+        c.restore();
+
+        c.restore();
+      }
 
 
       const HAND_KEYS = [
@@ -3102,25 +3613,194 @@
         c.restore();
       }
 
+      const ROUND_SQ_UV = (() => {
+        const pts = [];
+        const cr = 0.26, inner = 1 - cr, segs = 6;
+        const corners = [
+          [ inner, -inner, -Math.PI / 2, 0 ],
+          [ inner,  inner,  0,           Math.PI / 2 ],
+          [-inner,  inner,  Math.PI / 2, Math.PI ],
+          [-inner, -inner,  Math.PI,     Math.PI * 1.5 ]
+        ];
+        corners.forEach(([cx, cy, a0, a1]) => {
+          for (let i = 0; i <= segs; i++) {
+            const a = a0 + (a1 - a0) * (i / segs);
+            pts.push([cx + Math.cos(a) * cr, cy + Math.sin(a) * cr]);
+          }
+        });
+        return pts;
+      })();
+
+      const FACE_TEX_CACHE = new Map();
+      const FACE_TEX_MAX = 180;
+
+      function getCachedFaceCanvas(ds, fVal, themeId, silhouette, showSilQ, texSize) {
+        const isCards = state.faceMode === "cards";
+        const isCourt = isCards && (fVal === 3 || fVal === 4 || fVal === 5);
+        const key = silhouette
+          ? `sil|${showSilQ ? 1 : 0}|${texSize}`
+          : (isCourt
+              ? `${ds.id}|${fVal}|court|${themeId}|${texSize}`
+              : (isCards
+                  ? `${ds.id}|${fVal}|cnum|${texSize}`
+                  : `${ds.id}|${fVal}|pips|${texSize}`));
+
+        if (FACE_TEX_CACHE.has(key)) {
+          const hit = FACE_TEX_CACHE.get(key);
+          FACE_TEX_CACHE.delete(key);
+          FACE_TEX_CACHE.set(key, hit);
+          return hit;
+        }
+
+        const cv = document.createElement("canvas");
+        cv.width = texSize; cv.height = texSize;
+        const fc = cv.getContext("2d");
+        const half = texSize * 0.5;
+        fc.translate(half, half);
+        fc.scale(half, half);
+
+        if (silhouette) {
+          const sg = fc.createLinearGradient(-1, -1, 1, 1);
+          sg.addColorStop(0, "#1c1c21");
+          sg.addColorStop(0.55, "#0d0d11");
+          sg.addColorStop(1, "#050507");
+          fc.fillStyle = sg;
+          fc.fillRect(-1.05, -1.05, 2.1, 2.1);
+          if (showSilQ) {
+            fc.fillStyle = "rgba(235,224,200,0.34)";
+            fc.textAlign = "center"; fc.textBaseline = "middle";
+            fc.font = "800 0.92px Georgia, serif";
+            fc.fillText("?", 0, 0.04);
+          }
+        } else {
+          // 1) Dégradé de base de la matière du dé (full bleed)
+          const bg = fc.createLinearGradient(-1, -1, 1, 1);
+          bg.addColorStop(0, ds.faceTop);
+          bg.addColorStop(0.55, ds.faceMid);
+          bg.addColorStop(1, ds.faceBottom);
+          fc.fillStyle = bg;
+          fc.fillRect(-1.05, -1.05, 2.1, 2.1);
+
+          // 2) Texture (bois, métal brossé, damier, arlequin, magma, circuit, etc.)
+          if (ds.pattern) drawFacePattern(fc, ds, fVal);
+
+          // 3) Liseré intérieur subtil parfaitement parallèle au bord du dé
+          fc.save();
+          _rr(fc, -0.88, -0.88, 1.76, 1.76, 0.22);
+          fc.strokeStyle = "rgba(255,255,255,0.22)";
+          fc.lineWidth = 0.032;
+          fc.stroke();
+          fc.restore();
+
+          if (isCourt) {
+            // Vraies figures illustrées (Valet, Dame, Roi) dans un cadre carte de cour
+            drawCourtPortrait(fc, fVal, themeId, ds);
+          } else {
+            // Motif du dé (Scarabée d'Or, Fleur de Lys, Trident, etc.) — parfaitement aligné en 3D !
+            if (ds.motif) drawFaceMotif(fc, ds.motif, ds.accentColor);
+
+            if (isCards) {
+              const _cc = pickCardColors(ds);
+              fc.textAlign = "center"; fc.textBaseline = "middle";
+              if (_cc.halo) {
+                fc.strokeStyle = _cc.halo; fc.lineWidth = 0.14; fc.lineJoin = "round";
+                fc.font = "800 0.9px Georgia, serif"; fc.strokeText(CARD_LABELS[fVal], 0, -0.08);
+              }
+              fc.fillStyle = fVal === 6 ? _cc.hi : _cc.main;
+              fc.font = "800 0.9px Georgia, serif"; fc.fillText(CARD_LABELS[fVal], 0, -0.08);
+              fc.font = "700 0.45px sans-serif"; fc.fillText(CARD_SUITS[fVal], 0, 0.52);
+            } else {
+              (PIP_MAP[fVal] || PIP_MAP[1]).forEach(([px, py]) => {
+                if (ds.pipHalo) {
+                  fc.beginPath(); fc.arc(px, py, 0.215, 0, Math.PI * 2);
+                  fc.fillStyle = ds.pipHalo; fc.fill();
+                } else {
+                  fc.beginPath(); fc.arc(px + 0.025, py + 0.025, 0.185, 0, Math.PI * 2);
+                  fc.fillStyle = "rgba(0,0,0,0.28)"; fc.fill();
+                }
+                fc.beginPath(); fc.arc(px, py, 0.175, 0, Math.PI * 2);
+                fc.fillStyle = fVal === 1 ? ds.pipHighlight : ds.pipColor;
+                fc.fill();
+              });
+            }
+          }
+        }
+
+        if (FACE_TEX_CACHE.size >= FACE_TEX_MAX) {
+          const oldest = FACE_TEX_CACHE.keys().next().value;
+          FACE_TEX_CACHE.delete(oldest);
+        }
+        FACE_TEX_CACHE.set(key, cv);
+        return cv;
+      }
+
+      function drawTexturedTri(c, img, sx0, sy0, sx1, sy1, sx2, sy2, dx0, dy0, dx1, dy1, dx2, dy2) {
+        const det = (sx1 - sx0) * (sy2 - sy0) - (sx2 - sx0) * (sy1 - sy0);
+        if (Math.abs(det) < 1e-6) return;
+        const inv = 1 / det;
+        const a  = ((dx1 - dx0) * (sy2 - sy0) - (dx2 - dx0) * (sy1 - sy0)) * inv;
+        const b  = ((dy1 - dy0) * (sy2 - sy0) - (dy2 - dy0) * (sy1 - sy0)) * inv;
+        const cc = ((sx1 - sx0) * (dx2 - dx0) - (sx2 - sx0) * (dx1 - dx0)) * inv;
+        const d  = ((sx1 - sx0) * (dy2 - dy0) - (sx2 - sx0) * (dy1 - dy0)) * inv;
+        const e  = dx0 - a * sx0 - cc * sy0;
+        const f  = dy0 - b * sx0 - d * sy0;
+
+        // Clip légèrement élargi (+0.65 px depuis le centroïde) pour éliminer toute fissure anti-aliasing entre triangles
+        const mx = (dx0 + dx1 + dx2) / 3, my = (dy0 + dy1 + dy2) / 3;
+        const ex = (px, py) => {
+          const lx = px - mx, ly = py - my, len = Math.hypot(lx, ly) || 1;
+          return [px + (lx / len) * 0.65, py + (ly / len) * 0.65];
+        };
+        const [p0x, p0y] = ex(dx0, dy0);
+        const [p1x, p1y] = ex(dx1, dy1);
+        const [p2x, p2y] = ex(dx2, dy2);
+
+        c.save();
+        c.beginPath();
+        c.moveTo(p0x, p0y); c.lineTo(p1x, p1y); c.lineTo(p2x, p2y);
+        c.closePath();
+        c.clip();
+        c.transform(a, b, cc, d, e, f);
+        c.drawImage(img, 0, 0);
+        c.restore();
+      }
+
       function drawDie3D(c, x, y, size, q, zHeight, style, opts = {}) {
         const ds = style || DICE_CATALOG[0];
         const { held = false, highlighted = false, silhouette = false, themeId = null } = opts;
         const r = size * 0.48, perspScale = 1 + zHeight * 0.0044;
         const sx = x, sy = y - zHeight * 0.72;
+        const camDist = Math.max(size * 4.2, 260);
 
         c.save();
         const shAlpha = Math.max(0.14, 0.44 - zHeight * 0.0045);
         c.translate(x + 3 + zHeight * 0.36, y + 5 + zHeight * 0.45);
         c.fillStyle = `rgba(0,0,0,${shAlpha})`;
-        c.beginPath(); c.ellipse(0, 0, r * 1.12, r * 1.02, 0, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(0, 0, r * 1.10, r * 1.00, 0, 0, Math.PI * 2); c.fill();
         c.restore();
 
         const L = Math.hypot(lightDir.x, lightDir.y, lightDir.z) || 1;
         const lx = lightDir.x / L, ly = lightDir.y / L, lz = lightDir.z / L;
 
         const proj = (px, py, pz) => {
-          const k = 420 / (420 - pz);
+          const k = camDist / (camDist - pz);
           return { x: sx + px * perspScale * k, y: sy + py * perspScale * k };
+        };
+        const projUV = (n, u, v, s, t, exp = 1) => {
+          const ss = s * exp, tt = t * exp;
+          return proj(
+            (n.x + ss * u.x + tt * v.x) * r,
+            (n.y + ss * u.y + tt * v.y) * r,
+            (n.z + ss * u.z + tt * v.z) * r
+          );
+        };
+        const traceFace3D = (n, u, v, exp = 1) => {
+          c.beginPath();
+          for (let k = 0; k < ROUND_SQ_UV.length; k++) {
+            const pt = projUV(n, u, v, ROUND_SQ_UV[k][0], ROUND_SQ_UV[k][1], exp);
+            if (k === 0) c.moveTo(pt.x, pt.y); else c.lineTo(pt.x, pt.y);
+          }
+          c.closePath();
         };
 
         const visible = [];
@@ -3128,24 +3808,15 @@
           const f = CUBE_FACES[i], n = qRotate(q, f.n);
           if (n.z <= 0.01) continue;
           const u = qRotate(q, f.u), v = qRotate(q, f.v);
-          const pts = [
-            proj((n.x-u.x-v.x)*r, (n.y-u.y-v.y)*r, (n.z-u.z-v.z)*r),
-            proj((n.x+u.x-v.x)*r, (n.y+u.y-v.y)*r, (n.z+u.z-v.z)*r),
-            proj((n.x+u.x+v.x)*r, (n.y+u.y+v.y)*r, (n.z+u.z+v.z)*r),
-            proj((n.x-u.x+v.x)*r, (n.y-u.y+v.y)*r, (n.z-u.z+v.z)*r)
-          ];
-          visible.push({ f, n, u, v, pts, depth: n.z });
+          visible.push({ f, n, u, v, depth: n.z });
         }
         visible.sort((a, b) => a.depth - b.depth);
 
+        // Halo lumineux aligné en vraie 3D autour de la face supérieure
         if ((held || highlighted) && visible.length) {
           const top = visible[visible.length - 1];
-          const cx = (top.pts[0].x + top.pts[2].x) * 0.5;
-          const cy = (top.pts[0].y + top.pts[2].y) * 0.5;
-          const expand = held ? 1.16 : 1.15;
-          const haloPts = top.pts.map((p) => ({ x: cx + (p.x - cx) * expand, y: cy + (p.y - cy) * expand }));
           c.save();
-          traceRoundedQuad(c, haloPts, 0.28);
+          traceFace3D(top.n, top.u, top.v, held ? 1.13 : 1.12);
           c.strokeStyle = held ? "#f5db84" : "#ffe896";
           c.lineWidth = held ? 3.2 : 2.6;
           c.shadowColor = "rgba(245,219,132,0.92)";
@@ -3154,10 +3825,12 @@
           c.restore();
         }
 
-        const baseStroke = Math.max(2, size * 0.08);
+        // Corps solide arrondi du dé (ajusté près des bords pour éviter les bavures latérales)
+        const baseStroke = Math.max(1.6, size * 0.038);
         const bodyBase = silhouette ? "#060607" : ds.sideColor;
         for (let i = 0; i < visible.length; i++) {
-          traceRoundedQuad(c, visible[i].pts, 0.24);
+          const fc = visible[i];
+          traceFace3D(fc.n, fc.u, fc.v, 1.018);
           c.fillStyle = bodyBase;
           c.fill();
           c.strokeStyle = bodyBase;
@@ -3166,111 +3839,75 @@
           c.stroke();
         }
 
+        // Résolution de texture et finesse de maillage adaptées à la taille à l'écran
+        const texSize = size >= 95 ? 256 : 192;
+        const gridN = isRolling ? 3 : (size >= 110 ? 7 : (size >= 58 ? 5 : 4));
+        const resolvedTheme = resolveCardTheme(ds, { themeId });
+
         for (let i = 0; i < visible.length; i++) {
-          const { f, n, u, v, pts } = visible[i];
-          const grad = c.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
-          if (silhouette) {
-            if (n.z > 0.65) {
-              grad.addColorStop(0, "#19191d");
-              grad.addColorStop(0.55, "#0d0d10");
-              grad.addColorStop(1, "#050507");
-            } else {
-              grad.addColorStop(0, "#0b0b0d");
-              grad.addColorStop(1, "#040405");
+          const { f, n, u, v } = visible[i];
+          const tex = getCachedFaceCanvas(ds, f.val, resolvedTheme, silhouette, n.z > 0.45, texSize);
+
+          c.save();
+          traceFace3D(n, u, v, 1.0);
+          c.clip();
+
+          // Fond de sécurité plein sous le maillage
+          c.fillStyle = silhouette ? "#0b0b0e" : ds.faceMid;
+          c.fillRect(sx - size * 1.1, sy - size * 1.1, size * 2.2, size * 2.2);
+
+          // Projection perspective exacte par maillage triangulaire N×N
+          const ptsGrid = new Array(gridN + 1);
+          for (let gy = 0; gy <= gridN; gy++) {
+            const tv = -1 + (2 * gy) / gridN;
+            const row = new Array(gridN + 1);
+            for (let gx = 0; gx <= gridN; gx++) {
+              const su = -1 + (2 * gx) / gridN;
+              row[gx] = projUV(n, u, v, su, tv, 1.0);
             }
-          } else if (n.z > 0.65) {
-            grad.addColorStop(0, ds.faceTop);
-            grad.addColorStop(0.55, ds.faceMid);
-            grad.addColorStop(1, ds.faceBottom);
-          } else {
-            grad.addColorStop(0, ds.faceMid);
-            grad.addColorStop(1, ds.sideColor);
+            ptsGrid[gy] = row;
+          }
+          const stepS = texSize / gridN;
+          for (let gy = 0; gy < gridN; gy++) {
+            const sy0 = gy * stepS, sy1 = sy0 + stepS;
+            for (let gx = 0; gx < gridN; gx++) {
+              const sx0 = gx * stepS, sx1 = sx0 + stepS;
+              const p00 = ptsGrid[gy][gx];
+              const p10 = ptsGrid[gy][gx + 1];
+              const p01 = ptsGrid[gy + 1][gx];
+              const p11 = ptsGrid[gy + 1][gx + 1];
+              drawTexturedTri(c, tex, sx0, sy0, sx1, sy0, sx1, sy1, p00.x, p00.y, p10.x, p10.y, p11.x, p11.y);
+              drawTexturedTri(c, tex, sx0, sy0, sx1, sy1, sx0, sy1, p00.x, p00.y, p11.x, p11.y, p01.x, p01.y);
+            }
           }
 
-          traceRoundedQuad(c, pts, 0.26);
-          c.fillStyle = grad;
-          c.fill();
-
-          if (!silhouette && ds.pattern) {
-            c.save();
-            traceRoundedQuad(c, pts, 0.26);
-            c.clip();
-            const scP = r * perspScale;
-            c.transform(u.x * scP, u.y * scP, v.x * scP, v.y * scP, sx + n.x * scP, sy + n.y * scP);
-            drawFacePattern(c, ds, f.val);
-            c.restore();
+          // Ombrage directionnel réaliste selon l'inclinaison de la face
+          const shadeAlpha = Math.max(0, (0.82 - n.z) * (silhouette ? 0.5 : 0.44));
+          if (shadeAlpha > 0.01) {
+            c.fillStyle = `rgba(0,0,0,${shadeAlpha.toFixed(3)})`;
+            c.fillRect(sx - size * 1.1, sy - size * 1.1, size * 2.2, size * 2.2);
           }
 
-          traceRoundedQuad(c, pts, 0.26);
+          // Reflet spéculaire dynamique
+          const hl = Math.hypot(lx, ly, lz + 1) || 1;
+          const specBase = silhouette ? 0.06 : (ds.material === "metal" ? 0.36 : ds.material === "gem" ? 0.30 : 0.18);
+          const spec = Math.pow(Math.max(0, (n.x * lx + n.y * ly + n.z * (lz + 1)) / hl), 12) * specBase;
+          if (spec > 0.04) {
+            c.fillStyle = `rgba(255,255,255,${Math.min(0.42, spec).toFixed(3)})`;
+            c.fillRect(sx - size * 1.1, sy - size * 1.1, size * 2.2, size * 2.2);
+          }
+          c.restore();
+
+          // Biseau net aligné sur le contour 3D exact de la face
+          c.save();
+          traceFace3D(n, u, v, 0.992);
           c.strokeStyle = silhouette
             ? (n.z > 0.5 ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.06)")
             : (n.z > 0.5 ? ds.bevelLight : ds.bevelDark);
-          c.lineWidth = Math.max(1.2, size * 0.032);
+          c.globalAlpha = n.z > 0.5 ? 0.92 : Math.min(0.75, n.z * 3.0);
+          c.lineWidth = Math.max(1.0, size * 0.022);
           c.lineJoin = "round";
           c.stroke();
-
-          if (!silhouette && n.z > 0.65) {
-            const cx = (pts[0].x + pts[2].x) * 0.5;
-            const cy = (pts[0].y + pts[2].y) * 0.5;
-            const innerPts = pts.map((p) => ({ x: cx + (p.x - cx) * 0.88, y: cy + (p.y - cy) * 0.88 }));
-            traceRoundedQuad(c, innerPts, 0.28);
-            c.strokeStyle = "rgba(255,255,255,0.22)";
-            c.lineWidth = Math.max(0.8, size * 0.018);
-            c.stroke();
-          }
-
-          const hl = Math.hypot(lx, ly, lz + 1) || 1;
-          const specBase = silhouette ? 0.06 : (ds.material === "metal" ? 0.42 : ds.material === "gem" ? 0.36 : 0.22);
-          const spec = Math.pow(Math.max(0, (n.x*lx + n.y*ly + n.z*(lz+1)) / hl), 12) * specBase;
-          if (spec > 0.04) {
-            traceRoundedQuad(c, pts, 0.26);
-            c.fillStyle = `rgba(255,255,255,${Math.min(0.46, spec)})`;
-            c.fill();
-          }
-
-          c.save();
-          const sc = r * perspScale;
-          c.transform(u.x * sc, u.y * sc, v.x * sc, v.y * sc, sx + n.x * sc, sy + n.y * sc);
-
-          if (silhouette) {
-            if (n.z > 0.55) {
-              c.fillStyle = "rgba(235,224,200,0.34)";
-              c.textAlign = "center"; c.textBaseline = "middle";
-              c.font = "800 0.92px Georgia, serif";
-              c.fillText("?", 0, 0.04);
-            }
-          } else {
-            if (ds.motif) drawFaceMotif(c, ds.motif, ds.accentColor);
-
-            if (state.faceMode === "cards") {
-              if (f.val === 3 || f.val === 4 || f.val === 5) {
-                drawCardFigure(c, f.val, resolveCardTheme(ds, { themeId }), ds);
-              } else {
-                const _cc = pickCardColors(ds);
-                c.textAlign = "center"; c.textBaseline = "middle";
-                if (_cc.halo) {
-                  c.strokeStyle = _cc.halo; c.lineWidth = 0.14; c.lineJoin = "round";
-                  c.font = "800 0.9px Georgia, serif"; c.strokeText(CARD_LABELS[f.val], 0, -0.08);
-                }
-                c.fillStyle = f.val === 6 ? _cc.hi : _cc.main;
-                c.font = "800 0.9px Georgia, serif"; c.fillText(CARD_LABELS[f.val], 0, -0.08);
-                c.font = "700 0.45px sans-serif"; c.fillText(CARD_SUITS[f.val], 0, 0.52);
-              }
-            } else {
-              (PIP_MAP[f.val] || PIP_MAP[1]).forEach(([px, py]) => {
-                if (ds.pipHalo) {
-                  c.beginPath(); c.arc(px, py, 0.215, 0, Math.PI * 2);
-                  c.fillStyle = ds.pipHalo; c.fill();
-                } else {
-                  c.beginPath(); c.arc(px + 0.025, py + 0.025, 0.185, 0, Math.PI * 2);
-                  c.fillStyle = "rgba(0,0,0,0.28)"; c.fill();
-                }
-                c.beginPath(); c.arc(px, py, 0.175, 0, Math.PI * 2);
-                c.fillStyle = f.val === 1 ? ds.pipHighlight : ds.pipColor;
-                c.fill();
-              });
-            }
-          }
           c.restore();
         }
       }
@@ -5341,7 +5978,7 @@
         drawDie3D(c, 260, 264, 244, insp.q, 0, ds, { silhouette: isLockedInsp, themeId: _inspTheme });
       };
 
-      const THUMB_QUAT = qNorm(qMul(qFromAxisAngle(0, 1, 0, -0.34), qMul(qFromAxisAngle(1, 0, 0, 0.30), targetQuatForValue(5, 0))));
+      const THUMB_QUAT = qNorm(qMul(qFromAxisAngle(0, 1, 0, -0.30), qMul(qFromAxisAngle(1, 0, 0, 0.26), targetQuatForValue(5, 0))));
 
       function getFilteredLibraryDice() {
         let base;
@@ -5537,9 +6174,9 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v9';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v11';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { const isNav = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html'); if (isNav) { e.respondWith(fetch(e.request).then((res) => { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request))); return; } e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
-        document.getElementById("pwaStatus").textContent = "sw.js téléchargé !";
+        document.getElementById("pwaStatus").textContent = "sw.js (v11 network-first) téléchargé !";
       };
 
       let ptr = null;
