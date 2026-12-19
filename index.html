@@ -484,14 +484,27 @@
     .lvl-btn.selected { border-color: var(--brass-bright); box-shadow: 0 0 0 2px rgba(245, 219, 132, 0.42); }
     .lvl-stars { font-size: 0.62rem; color: #f5db84; }
 
-    .felt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .felt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; }
     .felt-card {
-      display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px;
-      border: 1px solid var(--line-soft); background: rgba(0, 0, 0, 0.28); color: var(--ivory); font-size: 0.73rem; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 11px;
+      border: 1px solid var(--line-soft); background: rgba(0, 0, 0, 0.30); color: var(--ivory);
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
     }
-    .felt-card.active { border-color: var(--brass-bright); background: rgba(212, 175, 55, 0.16); }
-    .felt-card.locked { opacity: 0.55; cursor: not-allowed; }
-    .felt-swatch { width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .felt-card:active { transform: scale(0.98); }
+    .felt-card.active { border-color: var(--brass-bright); background: rgba(212, 175, 55, 0.16); box-shadow: 0 0 10px rgba(245, 219, 132, 0.2); }
+    .felt-card.locked { opacity: 0.62; cursor: not-allowed; }
+    .felt-card-info { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .felt-card-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .felt-card-sub { font-size: 0.59rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .felt-thumb {
+      width: 54px; height: 36px; border-radius: 7px; flex-shrink: 0; display: block;
+      border: 1px solid rgba(255, 244, 214, 0.32); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .felt-card.locked .felt-thumb { filter: grayscale(0.55) brightness(0.55); }
+    .q-tile-wide-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+    .q-tile-wide { flex-direction: row; padding: 9px 8px; gap: 6px; }
+    .shake-sens-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     .lib-hdr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .lib-counter {
@@ -1092,11 +1105,18 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.2" fill="currentColor"></circle><circle cx="15" cy="15" r="1.2" fill="currentColor"></circle></svg>
               <span>Points</span>
             </button>
-            <button class="q-tile" id="setGiantBtn" type="button" style="grid-column: span 3; flex-direction: row; padding: 9px;">
+          </div>
+          <div class="q-tile-wide-row">
+            <button class="q-tile q-tile-wide" id="setGiantBtn" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="8" cy="8" r="1.6" fill="currentColor"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor"></circle><circle cx="16" cy="16" r="1.6" fill="currentColor"></circle></svg>
-              <span>Mode Gros Dés (XL) : OFF</span>
+              <span>Gros Dés : OFF</span>
+            </button>
+            <button class="q-tile q-tile-wide on" id="setShakeBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"></rect><path d="M3 8l-1.5 2L3 12M21 8l1.5 2L21 12"></path><path d="M5 6.5l-1 1M19 6.5l1 1"></path></svg>
+              <span>Secouer : ON</span>
             </button>
           </div>
+          <div id="shakeStatus" style="font-size:0.65rem;color:var(--muted);margin-top:5px;min-height:14px;"></div>
         </div>
 
         <div class="shortcut-row">
@@ -1116,6 +1136,15 @@
             <button class="chip-btn" data-ia="relaxed" type="button">Débutant</button>
             <button class="chip-btn active" data-ia="clever" type="button">Stratège</button>
             <button class="chip-btn" data-ia="master" type="button">Maître</button>
+          </div>
+        </div>
+
+        <div class="setting-row shake-sens-row" id="shakeSensRow">
+          <div><strong>Sensibilité secousse</strong></div>
+          <div style="display:flex;gap:4px;">
+            <button class="chip-btn" data-shake="high" type="button">Douce</button>
+            <button class="chip-btn active" data-shake="medium" type="button">Normale</button>
+            <button class="chip-btn" data-shake="low" type="button">Forte</button>
           </div>
         </div>
 
@@ -1682,112 +1711,112 @@
       const WORLDS = [
         {
           id: "egypt", name: "Égypte", icon: "𓂀", sub: "Sables du Nil", boss: "Pharaon Khépri", iaLvl: "relaxed", scale: 1,
-          felt: { id: "felt_egypt", name: "Tapis Égypte", mid: "#5c4019", trim: "#e6b84c", woodA: "#1b3668", woodB: "#0a1730", swatch: "linear-gradient(135deg,#8f6224,#3a260b)" },
+          felt: { id: "felt_egypt", emblem: "felt_egypt", motifLbl: "Pyramides", name: "Tapis Égypte", mid: "#5c4019", trim: "#e6b84c", woodA: "#1b3668", woodB: "#0a1730", swatch: "linear-gradient(135deg,#8f6224,#3a260b)" },
           worldDice: { id: "wd_egypt", name: "Albâtre du Nil", category: "world", material: "ivory", faceTop: "#f7e6c4", faceMid: "#dec18e", faceBottom: "#ab874c", sideColor: "#826433", bevelLight: "#fff4de", bevelDark: "#5e4621", pipColor: "#183b7a", pipHighlight: "#d4af37", borderColor: "#e6c373", accentColor: "#d4af37", motif: null },
           exclusiveDice: { id: "ex_egypt", name: "Scarabée d'Or", category: "exclusive", worldId: "egypt", material: "gem", faceTop: "#3656a8", faceMid: "#1b2e66", faceBottom: "#0c1638", sideColor: "#080f26", bevelLight: "#7aa0ff", bevelDark: "#c79424", pipColor: "#ffe07a", pipHighlight: "#5cd8ff", borderColor: "#e6b84c", accentColor: "#f5db84", motif: "egypt", unlockText: "Égypte 10/10" },
           ambient: { color: "#f5d77a", count: 16, mode: "drift" }
         },
         {
           id: "france", name: "France", icon: "⚜", sub: "Joyau de Lumière", boss: "Le Grand Mousquetaire", iaLvl: "relaxed", scale: 1.05,
-          felt: { id: "felt_france", name: "Tapis France", mid: "#132952", trim: "#f0cc69", woodA: "#632818", woodB: "#210c06", swatch: "linear-gradient(135deg,#1d417d,#0c1a36)" },
+          felt: { id: "felt_france", emblem: "felt_france", motifLbl: "Tour Eiffel", name: "Tapis France", mid: "#132952", trim: "#f0cc69", woodA: "#632818", woodB: "#210c06", swatch: "linear-gradient(135deg,#1d417d,#0c1a36)" },
           worldDice: { id: "wd_france", name: "Ivoire Nacré", category: "world", material: "ivory", faceTop: "#fffdf8", faceMid: "#ede4d5", faceBottom: "#c7b8a0", sideColor: "#9c2838", bevelLight: "#ffffff", bevelDark: "#6e1723", pipColor: "#122c61", pipHighlight: "#b8233a", borderColor: "#d4af37", accentColor: "#b8233a", motif: null },
           exclusiveDice: { id: "ex_france", name: "Fleur de Lys", category: "exclusive", worldId: "france", material: "ivory", faceTop: "#3366d6", faceMid: "#193c94", faceBottom: "#0d2057", sideColor: "#081438", bevelLight: "#80aaff", bevelDark: "#b38a24", pipColor: "#fff4cc", pipHighlight: "#f5db84", borderColor: "#f0cc69", accentColor: "#f5db84", motif: "france", unlockText: "France 10/10" },
           ambient: { color: "#f5db84", count: 12, mode: "sparkle" }
         },
         {
           id: "rome", name: "Empire Romain", icon: "🏛", sub: "Gloire de Rome", boss: "César Maximus", iaLvl: "clever", scale: 1.1,
-          felt: { id: "felt_rome", name: "Tapis Rome", mid: "#4d1424", trim: "#c9964e", woodA: "#2b2626", woodB: "#100e0e", swatch: "linear-gradient(135deg,#721f36,#300b15)" },
+          felt: { id: "felt_rome", emblem: "felt_rome", motifLbl: "Colisée", name: "Tapis Rome", mid: "#4d1424", trim: "#c9964e", woodA: "#2b2626", woodB: "#100e0e", swatch: "linear-gradient(135deg,#721f36,#300b15)" },
           worldDice: { id: "wd_rome", name: "Marbre Impérial", category: "world", material: "ivory", faceTop: "#fcfaf5", faceMid: "#e3dcd1", faceBottom: "#b5aaa0", sideColor: "#8c8177", bevelLight: "#ffffff", bevelDark: "#635a52", pipColor: "#8c5c26", pipHighlight: "#a82438", borderColor: "#c9964e", accentColor: "#a82438", motif: null },
           exclusiveDice: { id: "ex_rome", name: "Laurier Impérial", category: "exclusive", worldId: "rome", material: "metal", faceTop: "#9e2444", faceMid: "#661229", faceBottom: "#380715", sideColor: "#24030c", bevelLight: "#d95b7a", bevelDark: "#b88437", pipColor: "#ffd97d", pipHighlight: "#fff5d1", borderColor: "#e6b865", accentColor: "#ffd97d", motif: "rome", unlockText: "Rome 10/10" },
           ambient: { color: "#e8c07a", count: 12, mode: "drift" }
         },
         {
           id: "space", name: "Espace", icon: "✦", sub: "Nébuleuse Infini", boss: "Commandant Orion", iaLvl: "clever", scale: 1.15,
-          felt: { id: "felt_space", name: "Tapis Espace", mid: "#0f1538", trim: "#58e1ff", woodA: "#2e3547", woodB: "#0c0f18", swatch: "linear-gradient(135deg,#1d2b6e,#080b1f)" },
+          felt: { id: "felt_space", emblem: "felt_space", motifLbl: "Saturne", name: "Tapis Espace", mid: "#0f1538", trim: "#58e1ff", woodA: "#2e3547", woodB: "#0c0f18", swatch: "linear-gradient(135deg,#1d2b6e,#080b1f)" },
           worldDice: { id: "wd_space", name: "Titane Stellaire", category: "world", material: "metal", faceTop: "#4e7ad1", faceMid: "#223c75", faceBottom: "#101e40", sideColor: "#0a142b", bevelLight: "#8cb8ff", bevelDark: "#060b17", pipColor: "#78f2ff", pipHighlight: "#e496ff", borderColor: "#58e1ff", accentColor: "#e496ff", motif: null },
           exclusiveDice: { id: "ex_space", name: "Galaxie Stellaire", category: "exclusive", worldId: "space", material: "gem", faceTop: "#542ca8", faceMid: "#26125c", faceBottom: "#0e0629", sideColor: "#070317", bevelLight: "#80ecff", bevelDark: "#1c0b42", pipColor: "#e6fcff", pipHighlight: "#e48fff", borderColor: "#58e1ff", accentColor: "#80ecff", motif: "space", unlockText: "Espace 10/10" },
           ambient: { color: "#8eeeff", count: 22, mode: "sparkle" }
         },
         {
           id: "usa", name: "États-Unis", icon: "★", sub: "Route 66 & Vegas", boss: "Le Kid de Vegas", iaLvl: "clever", scale: 1.2,
-          felt: { id: "felt_usa", name: "Tapis Vegas", mid: "#0f4e48", trim: "#ffbe4f", woodA: "#5e221e", woodB: "#1c0807", swatch: "linear-gradient(135deg,#18786e,#082b28)" },
+          felt: { id: "felt_usa", emblem: "felt_usa", motifLbl: "Liberté", name: "Tapis Vegas", mid: "#0f4e48", trim: "#ffbe4f", woodA: "#5e221e", woodB: "#1c0807", swatch: "linear-gradient(135deg,#18786e,#082b28)" },
           worldDice: { id: "wd_usa", name: "Cerise Casino", category: "world", material: "gem", faceTop: "#f24455", faceMid: "#b81a2a", faceBottom: "#6b0a14", sideColor: "#4a050c", bevelLight: "#ff99a3", bevelDark: "#330207", pipColor: "#ffffff", pipHighlight: "#ffda78", borderColor: "#ffd059", accentColor: "#ffda78", motif: null },
           exclusiveDice: { id: "ex_usa", name: "Étoile de Vegas", category: "exclusive", worldId: "usa", material: "metal", faceTop: "#2c54b8", faceMid: "#142c6b", faceBottom: "#081436", sideColor: "#9c1926", bevelLight: "#789fff", bevelDark: "#6e0f18", pipColor: "#fff7dc", pipHighlight: "#ffd059", borderColor: "#ffd059", accentColor: "#ffd059", motif: "usa", unlockText: "USA 10/10" },
           ambient: { color: "#ffcf66", count: 14, mode: "sparkle" }
         },
         {
           id: "australia", name: "Australie", icon: "☀", sub: "Terre Rouge", boss: "Maître de l'Outback", iaLvl: "master", scale: 1.25,
-          felt: { id: "felt_australia", name: "Tapis Australie", mid: "#73311b", trim: "#48c9b8", woodA: "#402216", woodB: "#170b06", swatch: "linear-gradient(135deg,#a34828,#4a1e10)" },
+          felt: { id: "felt_australia", emblem: "felt_australia", motifLbl: "Opéra de Sydney", name: "Tapis Australie", mid: "#73311b", trim: "#48c9b8", woodA: "#402216", woodB: "#170b06", swatch: "linear-gradient(135deg,#a34828,#4a1e10)" },
           worldDice: { id: "wd_australia", name: "Bois de Santal", category: "world", material: "wood", faceTop: "#e08c4f", faceMid: "#b05c27", faceBottom: "#6b3110", sideColor: "#4a2009", bevelLight: "#f5b88c", bevelDark: "#331505", pipColor: "#fff4d9", pipHighlight: "#48c9b8", borderColor: "#48c9b8", accentColor: "#48c9b8", motif: null },
           exclusiveDice: { id: "ex_australia", name: "Croix du Sud", category: "exclusive", worldId: "australia", material: "wood", faceTop: "#b84b30", faceMid: "#752817", faceBottom: "#401209", sideColor: "#2b0a04", bevelLight: "#70e8d8", bevelDark: "#245750", pipColor: "#ffe3a8", pipHighlight: "#70e8d8", borderColor: "#48c9b8", accentColor: "#70e8d8", motif: "australia", unlockText: "Australie 10/10" },
           ambient: { color: "#ffba75", count: 14, mode: "drift" }
         },
         {
           id: "japan", name: "Japon", icon: "✿", sub: "Jardins de Kyoto", boss: "Shogun Akari", iaLvl: "master", scale: 1.3,
-          felt: { id: "felt_japan", name: "Tapis Japon", mid: "#1c2442", trim: "#e68fa2", woodA: "#7d241d", woodB: "#260907", swatch: "linear-gradient(135deg,#2e3b6b,#111629)" },
+          felt: { id: "felt_japan", emblem: "felt_japan", motifLbl: "Torii & Fuji", name: "Tapis Japon", mid: "#1c2442", trim: "#e68fa2", woodA: "#7d241d", woodB: "#260907", swatch: "linear-gradient(135deg,#2e3b6b,#111629)" },
           worldDice: { id: "wd_japan", name: "Laque Ivoire", category: "world", material: "ivory", faceTop: "#fffcfa", faceMid: "#f0e6e1", faceBottom: "#c9bab3", sideColor: "#9c2823", bevelLight: "#ffffff", bevelDark: "#6e1714", pipColor: "#c42e29", pipHighlight: "#f5a6b8", borderColor: "#d95b55", accentColor: "#f5a6b8", motif: null },
           exclusiveDice: { id: "ex_japan", name: "Sakura & Vagues", category: "exclusive", worldId: "japan", material: "wood", faceTop: "#3b4c94", faceMid: "#1e2754", faceBottom: "#0e122b", sideColor: "#080b1c", bevelLight: "#ff9cb5", bevelDark: "#8f3249", pipColor: "#ffe4ec", pipHighlight: "#ff9cb5", borderColor: "#f28ca6", accentColor: "#ff9cb5", motif: "japan", unlockText: "Japon 10/10" },
           ambient: { color: "#ffb7c8", count: 18, mode: "petal" }
         },
         {
           id: "nordic", name: "Nordique", icon: "❄", sub: "Fjords d'Argent", boss: "Jarl Skadi", iaLvl: "master", scale: 1.35,
-          felt: { id: "felt_nordic", name: "Tapis Nordique", mid: "#1b3342", trim: "#7bf0c8", woodA: "#3c4b59", woodB: "#10161c", swatch: "linear-gradient(135deg,#2a5469,#0f1e26)" },
+          felt: { id: "felt_nordic", emblem: "felt_nordic", motifLbl: "Drakkar", name: "Tapis Nordique", mid: "#1b3342", trim: "#7bf0c8", woodA: "#3c4b59", woodB: "#10161c", swatch: "linear-gradient(135deg,#2a5469,#0f1e26)" },
           worldDice: { id: "wd_nordic", name: "Pierre Givrée", category: "world", material: "gem", faceTop: "#e3f5ff", faceMid: "#a5c9de", faceBottom: "#5d859c", sideColor: "#3e5d70", bevelLight: "#ffffff", bevelDark: "#283e4d", pipColor: "#0e2b3d", pipHighlight: "#7bf0c8", borderColor: "#7bf0c8", accentColor: "#7bf0c8", motif: null },
           exclusiveDice: { id: "ex_nordic", name: "Runes Boréales", category: "exclusive", worldId: "nordic", material: "gem", faceTop: "#28618c", faceMid: "#13324f", faceBottom: "#081726", sideColor: "#040d17", bevelLight: "#7ef5c6", bevelDark: "#1d6b4f", pipColor: "#e8fbff", pipHighlight: "#7ef5c6", borderColor: "#7bf0c8", accentColor: "#7ef5c6", motif: "nordic", unlockText: "Nordique 10/10" },
           ambient: { color: "#b8f2ff", count: 20, mode: "snow" }
         },
         {
           id: "brazil", name: "Brésil", icon: "◈", sub: "Carnaval & Amazonie", boss: "Roi de Rio", iaLvl: "clever", scale: 1.38,
-          felt: { id: "felt_brazil", name: "Tapis Brésil", mid: "#134d2c", trim: "#f5d43d", woodA: "#523216", woodB: "#180d05", swatch: "linear-gradient(135deg,#1d7d47,#0b2b18)" },
+          felt: { id: "felt_brazil", emblem: "felt_brazil", motifLbl: "Corcovado", name: "Tapis Brésil", mid: "#134d2c", trim: "#f5d43d", woodA: "#523216", woodB: "#180d05", swatch: "linear-gradient(135deg,#1d7d47,#0b2b18)" },
           worldDice: { id: "wd_brazil", name: "Émeraude de Rio", category: "world", material: "gem", faceTop: "#5ef29d", faceMid: "#129c52", faceBottom: "#08522a", sideColor: "#06361c", bevelLight: "#ffe666", bevelDark: "#042413", pipColor: "#fff29e", pipHighlight: "#4da8ff", borderColor: "#f5d43d", accentColor: "#f5d43d", motif: null },
           exclusiveDice: { id: "ex_brazil", name: "Plume de Rio", category: "exclusive", worldId: "brazil", material: "gem", faceTop: "#2891ff", faceMid: "#0d4ab5", faceBottom: "#062361", sideColor: "#0a4f25", bevelLight: "#ffe96b", bevelDark: "#063016", pipColor: "#ffeb78", pipHighlight: "#6bffb3", borderColor: "#f5d43d", accentColor: "#ffdf40", motif: "brazil", unlockText: "Brésil 10/10" },
           ambient: { color: "#ffe359", count: 16, mode: "ember" }
         },
         {
           id: "mexico", name: "Mexique", icon: "✺", sub: "Cité du Soleil", boss: "El Mariachi d'Or", iaLvl: "clever", scale: 1.4,
-          felt: { id: "felt_mexico", name: "Tapis Mexique", mid: "#184237", trim: "#e8a848", woodA: "#6e2918", woodB: "#210b06", swatch: "linear-gradient(135deg,#1f6653,#0d2922)" },
+          felt: { id: "felt_mexico", emblem: "felt_mexico", motifLbl: "Temple Maya", name: "Tapis Mexique", mid: "#184237", trim: "#e8a848", woodA: "#6e2918", woodB: "#210b06", swatch: "linear-gradient(135deg,#1f6653,#0d2922)" },
           worldDice: { id: "wd_mexico", name: "Jade Maya", category: "world", material: "gem", faceTop: "#5cd1a8", faceMid: "#1e7a5d", faceBottom: "#0d4231", sideColor: "#08291f", bevelLight: "#ffcb75", bevelDark: "#051a14", pipColor: "#fff0cc", pipHighlight: "#ff5c4d", borderColor: "#e8a848", accentColor: "#e8a848", motif: null },
           exclusiveDice: { id: "ex_mexico", name: "Calendrier Aztèque", category: "exclusive", worldId: "mexico", material: "metal", faceTop: "#c47d2b", faceMid: "#7d4512", faceBottom: "#422106", sideColor: "#241103", bevelLight: "#ffd685", bevelDark: "#1a4d3c", pipColor: "#fff2cc", pipHighlight: "#5ef2c1", borderColor: "#f5be58", accentColor: "#ffd685", motif: "mexico", unlockText: "Mexique 10/10" },
           ambient: { color: "#ffb85c", count: 16, mode: "ember" }
         },
         {
           id: "greece", name: "Grèce", icon: "Ω", sub: "Mer Égée", boss: "Oracle de Delphes", iaLvl: "clever", scale: 1.42,
-          felt: { id: "felt_greece", name: "Tapis Grèce", mid: "#123e6b", trim: "#d9e8fa", woodA: "#3c424d", woodB: "#10141c", swatch: "linear-gradient(135deg,#1b61a8,#0a2442)" },
+          felt: { id: "felt_greece", emblem: "felt_greece", motifLbl: "Parthénon", name: "Tapis Grèce", mid: "#123e6b", trim: "#d9e8fa", woodA: "#3c424d", woodB: "#10141c", swatch: "linear-gradient(135deg,#1b61a8,#0a2442)" },
           worldDice: { id: "wd_greece", name: "Azur d'Athènes", category: "world", material: "ivory", faceTop: "#ffffff", faceMid: "#e3eefc", faceBottom: "#a3c0e3", sideColor: "#14539c", bevelLight: "#ffffff", bevelDark: "#0b3161", pipColor: "#0c3d78", pipHighlight: "#d4af37", borderColor: "#9cc7f7", accentColor: "#1a6ac4", motif: null },
           exclusiveDice: { id: "ex_greece", name: "Méandre d'Olympe", category: "exclusive", worldId: "greece", material: "ivory", faceTop: "#2f7ee0", faceMid: "#134e9c", faceBottom: "#0a2a5c", sideColor: "#071d40", bevelLight: "#ffffff", bevelDark: "#b5d4f7", pipColor: "#f7fbff", pipHighlight: "#ffe185", borderColor: "#dcebff", accentColor: "#f0f7ff", motif: "greece", unlockText: "Grèce 10/10" },
           ambient: { color: "#d6ecff", count: 14, mode: "drift" }
         },
         {
           id: "india", name: "Inde", icon: "❁", sub: "Palais de Jaipur", boss: "Maharaja Arjun", iaLvl: "master", scale: 1.45,
-          felt: { id: "felt_india", name: "Tapis Inde", mid: "#5c2214", trim: "#ffaa33", woodA: "#42162d", woodB: "#17060f", swatch: "linear-gradient(135deg,#99381f,#3b1109)" },
+          felt: { id: "felt_india", emblem: "felt_india", motifLbl: "Taj Mahal", name: "Tapis Inde", mid: "#5c2214", trim: "#ffaa33", woodA: "#42162d", woodB: "#17060f", swatch: "linear-gradient(135deg,#99381f,#3b1109)" },
           worldDice: { id: "wd_india", name: "Safran Royal", category: "world", material: "metal", faceTop: "#ffd178", faceMid: "#e6851c", faceBottom: "#944606", sideColor: "#632d03", bevelLight: "#fff0bf", bevelDark: "#3d1b02", pipColor: "#421024", pipHighlight: "#138808", borderColor: "#ffcb59", accentColor: "#ffffff", motif: null },
           exclusiveDice: { id: "ex_india", name: "Lotus du Taj", category: "exclusive", worldId: "india", material: "gem", faceTop: "#cf3a6c", faceMid: "#821840", faceBottom: "#420920", sideColor: "#290414", bevelLight: "#ffc466", bevelDark: "#5e2903", pipColor: "#fff0bd", pipHighlight: "#6effb0", borderColor: "#ffbe4f", accentColor: "#ffd980", motif: "india", unlockText: "Inde 10/10" },
           ambient: { color: "#ffc266", count: 16, mode: "sparkle" }
         },
         {
           id: "uk", name: "Royaume-Uni", icon: "♛", sub: "Couronne de Londres", boss: "Lord Trafalgar", iaLvl: "master", scale: 1.47,
-          felt: { id: "felt_uk", name: "Tapis Londres", mid: "#152447", trim: "#e6c870", woodA: "#471a21", woodB: "#140609", swatch: "linear-gradient(135deg,#213870,#0b1329)" },
+          felt: { id: "felt_uk", emblem: "felt_uk", motifLbl: "Big Ben", name: "Tapis Londres", mid: "#152447", trim: "#e6c870", woodA: "#471a21", woodB: "#140609", swatch: "linear-gradient(135deg,#213870,#0b1329)" },
           worldDice: { id: "wd_uk", name: "Velours de Londres", category: "world", material: "ivory", faceTop: "#f5f7fc", faceMid: "#d9dfeb", faceBottom: "#9ea9c2", sideColor: "#8f1926", bevelLight: "#ffffff", bevelDark: "#540c14", pipColor: "#0e2252", pipHighlight: "#b81d2c", borderColor: "#e6c870", accentColor: "#b81d2c", motif: null },
           exclusiveDice: { id: "ex_uk", name: "Couronne Royale", category: "exclusive", worldId: "uk", material: "metal", faceTop: "#ba273c", faceMid: "#781022", faceBottom: "#3d0510", sideColor: "#0b1e4d", bevelLight: "#ffe394", bevelDark: "#06112e", pipColor: "#fff4cf", pipHighlight: "#ffda70", borderColor: "#f0cc69", accentColor: "#ffe082", motif: "uk", unlockText: "Royaume-Uni 10/10" },
           ambient: { color: "#f5da8c", count: 12, mode: "sparkle" }
         },
         {
           id: "canada", name: "Canada", icon: "🍁", sub: "Forêts d'Érable", boss: "Trappeur du Yukon", iaLvl: "master", scale: 1.49,
-          felt: { id: "felt_canada", name: "Tapis Canada", mid: "#1a3d2e", trim: "#e85d5d", woodA: "#542a1a", woodB: "#1c0c06", swatch: "linear-gradient(135deg,#286149,#0f261c)" },
+          felt: { id: "felt_canada", emblem: "felt_canada", motifLbl: "Feuille d'érable", name: "Tapis Canada", mid: "#1a3d2e", trim: "#e85d5d", woodA: "#542a1a", woodB: "#1c0c06", swatch: "linear-gradient(135deg,#286149,#0f261c)" },
           worldDice: { id: "wd_canada", name: "Cèdre Boréal", category: "world", material: "wood", faceTop: "#d9a275", faceMid: "#9c6238", faceBottom: "#5e361b", sideColor: "#402310", bevelLight: "#f2c8a7", bevelDark: "#2b1608", pipColor: "#fff6eb", pipHighlight: "#d80621", borderColor: "#e86868", accentColor: "#ffffff", motif: null },
           exclusiveDice: { id: "ex_canada", name: "Érable d'Argent", category: "exclusive", worldId: "canada", material: "ivory", faceTop: "#ffffff", faceMid: "#f2eded", faceBottom: "#ccbfc0", sideColor: "#b80d22", bevelLight: "#ffffff", bevelDark: "#700614", pipColor: "#c90820", pipHighlight: "#1c1c1c", borderColor: "#e33447", accentColor: "#d80621", motif: "canada", unlockText: "Canada 10/10" },
           ambient: { color: "#f5a6a6", count: 16, mode: "petal" }
         },
         {
           id: "pirate", name: "Île aux Pirates", icon: "⚓", sub: "Crique du Trésor", boss: "Barbe-d'Acier", iaLvl: "master", scale: 1.52,
-          felt: { id: "felt_pirate", name: "Tapis Pirates", mid: "#133b42", trim: "#d9a441", woodA: "#422714", woodB: "#140a04", swatch: "linear-gradient(135deg,#1d5e69,#0a2226)" },
+          felt: { id: "felt_pirate", emblem: "felt_pirate", motifLbl: "Tête de pirate", name: "Tapis Pirates", mid: "#133b42", trim: "#d9a441", woodA: "#422714", woodB: "#140a04", swatch: "linear-gradient(135deg,#1d5e69,#0a2226)" },
           worldDice: { id: "wd_pirate", name: "Bronze des Mers", category: "world", material: "metal", faceTop: "#d4b079", faceMid: "#8f6a37", faceBottom: "#4f3718", sideColor: "#33220d", bevelLight: "#f0d4a5", bevelDark: "#1f1406", pipColor: "#171109", pipHighlight: "#ff5c4a", borderColor: "#d9a441", accentColor: "#ffdf85", motif: null },
           exclusiveDice: { id: "ex_pirate", name: "Boussole Maudite", category: "exclusive", worldId: "pirate", material: "metal", faceTop: "#4f5663", faceMid: "#232730", faceBottom: "#0e1014", sideColor: "#080a0d", bevelLight: "#f5c453", bevelDark: "#5e410d", pipColor: "#ffe187", pipHighlight: "#6be8d8", borderColor: "#e6b44c", accentColor: "#f5c453", motif: "pirate", unlockText: "Pirates 10/10" },
           ambient: { color: "#ffd278", count: 16, mode: "ember" }
         },
         {
           id: "atlantis", name: "Atlantide", icon: "Ψ", sub: "Abysses de Corail", boss: "Poséidon Éternel", iaLvl: "master", scale: 1.55,
-          felt: { id: "felt_atlantis", name: "Tapis Atlantide", mid: "#0d3c4a", trim: "#5cf0df", woodA: "#162d47", woodB: "#050d17", swatch: "linear-gradient(135deg,#146178,#07212b)" },
+          felt: { id: "felt_atlantis", emblem: "felt_atlantis", motifLbl: "Trident", name: "Tapis Atlantide", mid: "#0d3c4a", trim: "#5cf0df", woodA: "#162d47", woodB: "#050d17", swatch: "linear-gradient(135deg,#146178,#07212b)" },
           worldDice: { id: "wd_atlantis", name: "Perle des Abysses", category: "world", material: "gem", faceTop: "#e6fffa", faceMid: "#80e0d4", faceBottom: "#2e8b8c", sideColor: "#1b5a5c", bevelLight: "#ffffff", bevelDark: "#103a3d", pipColor: "#072d38", pipHighlight: "#d4af37", borderColor: "#78ffeb", accentColor: "#ffffff", motif: null },
           exclusiveDice: { id: "ex_atlantis", name: "Trident d'Atlantide", category: "exclusive", worldId: "atlantis", material: "gem", faceTop: "#2b90c9", faceMid: "#114d7a", faceBottom: "#06213d", sideColor: "#041326", bevelLight: "#70fff0", bevelDark: "#0b4f4a", pipColor: "#d9fffb", pipHighlight: "#ffe185", borderColor: "#5cf0df", accentColor: "#80fff2", motif: "atlantis", unlockText: "Atlantide 10/10" },
           ambient: { color: "#80fff2", count: 20, mode: "bubble" }
@@ -1795,9 +1824,9 @@
       ];
 
       const FELTS_CLASSIC = [
-        { id: "emerald", name: "Vert Émeraude", mid: "#155132", trim: "#d4af37", woodA: "#723a21", woodB: "#241008", swatch: "radial-gradient(circle at 30% 30%, #248050, #0d3620)" },
-        { id: "navy", name: "Bleu Minuit", mid: "#13304f", trim: "#d4af37", woodA: "#3c281c", woodB: "#120c08", swatch: "radial-gradient(circle at 30% 30%, #255b8f, #0b1d30)" },
-        { id: "burgundy", name: "Bordeaux Casino", mid: "#521623", trim: "#f5db84", woodA: "#5c2519", woodB: "#1e0906", swatch: "radial-gradient(circle at 30% 30%, #8f293e, #330c14)" }
+        { id: "emerald", emblem: "emerald", motifLbl: "Classique", name: "Vert Émeraude", mid: "#155132", trim: "#d4af37", woodA: "#723a21", woodB: "#241008", swatch: "radial-gradient(circle at 30% 30%, #248050, #0d3620)" },
+        { id: "navy", emblem: "navy", motifLbl: "Classique", name: "Bleu Minuit", mid: "#13304f", trim: "#d4af37", woodA: "#3c281c", woodB: "#120c08", swatch: "radial-gradient(circle at 30% 30%, #255b8f, #0b1d30)" },
+        { id: "burgundy", emblem: "burgundy", motifLbl: "Classique", name: "Bordeaux Casino", mid: "#521623", trim: "#f5db84", woodA: "#5c2519", woodB: "#1e0906", swatch: "radial-gradient(circle at 30% 30%, #8f293e, #330c14)" }
       ];
 
       const ALL_FELTS = [...FELTS_CLASSIC, ...WORLDS.map((w) => ({ ...w.felt, worldId: w.id }))];
@@ -1902,7 +1931,8 @@
           useWorldDiceInStory: false,
           story: defaultStory(), lastStoryWorld: "egypt",
           faceMode: "pips", soundEnabled: true, cupEnabled: true, hapticsEnabled: true,
-          autoSort: false, iaLevel: "clever", duelRounds: 5, showProbs: false, showCombosHelp: false
+          autoSort: false, iaLevel: "clever", duelRounds: 5, showProbs: false, showCombosHelp: false,
+          shakeEnabled: true, shakeSensitivity: "medium"
         };
       }
 
@@ -2688,6 +2718,505 @@
         };
       });
 
+      let feltArtCanvas = null, feltArtKey = null;
+
+      function traceStar(c, x, y, points, outerR, innerR, rot = -Math.PI / 2) {
+        c.beginPath();
+        for (let i = 0; i < points * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = rot + (i * Math.PI) / points;
+          const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+          if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+        }
+        c.closePath();
+      }
+
+      function drawFeltEmblem(outerC, felt, w, h, opts = {}) {
+        const mini = !!opts.mini;
+        const dpr = opts.dpr || 1;
+        const cx = w * 0.5;
+        const cy = mini ? h * 0.52 : h * 0.455;
+        const u = Math.min(w, h) * (mini ? 0.44 : 0.35);
+        const col = felt.trim || "#d4af37";
+        const id = felt.emblem || felt.id;
+
+        outerC.save();
+        if (!mini) {
+          const pad = Math.max(7, Math.min(12, Math.min(w, h) * 0.032));
+          outerC.strokeStyle = col; outerC.globalAlpha = 0.24; outerC.lineWidth = 1;
+          roundRect(outerC, pad, pad, w - pad * 2, h - pad * 2, 10); outerC.stroke();
+          const off = pad + 8;
+          outerC.fillStyle = col; outerC.globalAlpha = 0.24;
+          [[off, off], [w - off, off], [off, h - off], [w - off, h - off]].forEach(([dx, dy]) => {
+            outerC.beginPath(); outerC.moveTo(dx, dy - 4); outerC.lineTo(dx + 4, dy); outerC.lineTo(dx, dy + 4); outerC.lineTo(dx - 4, dy); outerC.closePath(); outerC.fill();
+          });
+        }
+
+        // Subtle thematic table washes (full felt only)
+        if (!mini) {
+          if (id === "felt_france") {
+            const bw = Math.min(54, w * 0.085);
+            outerC.fillStyle = "#00317a"; outerC.globalAlpha = 0.24; outerC.fillRect(0, 0, bw, h);
+            outerC.fillStyle = "#e01f35"; outerC.globalAlpha = 0.22; outerC.fillRect(w - bw, 0, bw, h);
+          } else if (id === "felt_uk") {
+            outerC.save(); outerC.strokeStyle = "#c8102e"; outerC.globalAlpha = 0.14; outerC.lineWidth = u * 0.20;
+            outerC.beginPath(); outerC.moveTo(0, 0); outerC.lineTo(w, h); outerC.moveTo(w, 0); outerC.lineTo(0, h); outerC.stroke();
+            outerC.strokeStyle = "#ffffff"; outerC.globalAlpha = 0.09; outerC.lineWidth = u * 0.34;
+            outerC.beginPath(); outerC.moveTo(w / 2, 0); outerC.lineTo(w / 2, h); outerC.moveTo(0, h / 2); outerC.lineTo(w, h / 2); outerC.stroke();
+            outerC.restore();
+          } else if (id === "felt_nordic") {
+            const ag = outerC.createLinearGradient(0, 0, w, h * 0.45);
+            ag.addColorStop(0, "rgba(66,245,180,0.02)");
+            ag.addColorStop(0.35, "rgba(66,245,180,0.22)");
+            ag.addColorStop(0.7, "rgba(92,214,255,0.20)");
+            ag.addColorStop(1, "rgba(130,115,255,0.02)");
+            outerC.fillStyle = ag; outerC.globalAlpha = 0.9;
+            outerC.beginPath();
+            outerC.moveTo(0, h * 0.18);
+            outerC.bezierCurveTo(w * 0.3, h * 0.02, w * 0.65, h * 0.28, w, h * 0.10);
+            outerC.lineTo(w, h * 0.30);
+            outerC.bezierCurveTo(w * 0.65, h * 0.44, w * 0.28, h * 0.18, 0, h * 0.34);
+            outerC.closePath(); outerC.fill();
+          } else if (id === "felt_greece") {
+            outerC.strokeStyle = col; outerC.globalAlpha = 0.22; outerC.lineWidth = 1.4;
+            const step = 18;
+            [18, h - 18].forEach((gy) => {
+              outerC.beginPath();
+              for (let x = 22; x < w - 22; x += step) {
+                outerC.moveTo(x, gy); outerC.lineTo(x + step * 0.65, gy);
+                outerC.lineTo(x + step * 0.65, gy + 6); outerC.lineTo(x + step * 0.3, gy + 6);
+                outerC.lineTo(x + step * 0.3, gy + 3);
+              }
+              outerC.stroke();
+            });
+          } else if (id === "felt_brazil") {
+            outerC.fillStyle = "#f5d43d"; outerC.globalAlpha = 0.11;
+            const rx = Math.min(w * 0.40, u * 1.9), ry = Math.min(h * 0.38, u * 1.15);
+            outerC.beginPath(); outerC.moveTo(cx, cy - ry); outerC.lineTo(cx + rx, cy); outerC.lineTo(cx, cy + ry); outerC.lineTo(cx - rx, cy); outerC.closePath(); outerC.fill();
+          }
+        }
+
+        // Isolated emblem layer so transparent destination-out cutouts reveal the real felt & vignette underneath
+        const layer = document.createElement("canvas");
+        layer.width = Math.max(1, Math.round(w * dpr));
+        layer.height = Math.max(1, Math.round(h * dpr));
+        const c = layer.getContext("2d");
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.translate(cx, cy);
+        c.fillStyle = col; c.strokeStyle = col;
+        c.lineCap = "round"; c.lineJoin = "round";
+        const lw = Math.max(mini ? 0.9 : 1.3, u * 0.036);
+        c.lineWidth = lw;
+        const punch = (fn) => {
+          c.save();
+          c.globalCompositeOperation = "destination-out";
+          c.fillStyle = "#000"; c.strokeStyle = "#000"; c.globalAlpha = 1;
+          fn(c);
+          c.restore();
+        };
+
+        if (id === "felt_france") {
+          // Tour Eiffel emblématique avec arche, fenêtre ajourée, étages & croisillons
+          c.globalAlpha = 0.96;
+          c.beginPath();
+          c.moveTo(0, -u * 0.96);
+          c.lineTo(u * 0.025, -u * 0.68);
+          c.lineTo(u * 0.06, -u * 0.66);
+          c.lineTo(u * 0.06, -u * 0.54);
+          c.lineTo(u * 0.11, -u * 0.14);
+          c.quadraticCurveTo(u * 0.22, u * 0.32, u * 0.48, u * 0.72);
+          c.lineTo(u * 0.27, u * 0.72);
+          c.quadraticCurveTo(u * 0.19, u * 0.35, 0, u * 0.35);
+          c.quadraticCurveTo(-u * 0.19, u * 0.35, -u * 0.27, u * 0.72);
+          c.lineTo(-u * 0.48, u * 0.72);
+          c.quadraticCurveTo(-u * 0.22, u * 0.32, -u * 0.11, -u * 0.14);
+          c.lineTo(-u * 0.06, -u * 0.54);
+          c.lineTo(-u * 0.06, -u * 0.66);
+          c.lineTo(-u * 0.025, -u * 0.68);
+          c.closePath(); c.fill();
+
+          punch((p) => {
+            p.beginPath();
+            p.moveTo(-u * 0.055, -u * 0.14); p.lineTo(u * 0.055, -u * 0.14);
+            p.lineTo(u * 0.115, u * 0.15); p.lineTo(-u * 0.115, u * 0.15);
+            p.closePath(); p.fill();
+            if (!mini) {
+              p.beginPath();
+              p.moveTo(-u * 0.03, -u * 0.50); p.lineTo(u * 0.03, -u * 0.50);
+              p.lineTo(u * 0.06, -u * 0.23); p.lineTo(-u * 0.06, -u * 0.23);
+              p.closePath(); p.fill();
+            }
+          });
+
+          c.fillStyle = col; c.globalAlpha = 1;
+          c.fillRect(-u * 0.30, u * 0.16, u * 0.60, u * 0.075);
+          c.fillRect(-u * 0.17, -u * 0.20, u * 0.34, u * 0.062);
+          c.fillRect(-u * 0.09, -u * 0.58, u * 0.18, u * 0.045);
+
+          if (!mini) {
+            c.strokeStyle = col; c.lineWidth = Math.max(1.1, u * 0.024);
+            c.beginPath();
+            c.moveTo(0, -u * 0.99); c.lineTo(0, -u * 0.58);
+            c.moveTo(-u * 0.72, u * 0.73); c.lineTo(u * 0.72, u * 0.73);
+            c.stroke();
+            c.globalAlpha = 0.55; c.lineWidth = 1.4;
+            c.beginPath(); c.arc(0, -u * 0.08, u * 0.92, Math.PI * 0.20, Math.PI * 0.80, true); c.stroke();
+          }
+        } else if (id === "felt_pirate") {
+          // Deux sabres croisés derrière la tête de pirate
+          c.globalAlpha = 0.92;
+          [-1, 1].forEach((dir) => {
+            c.save(); c.rotate(dir * 0.78);
+            c.beginPath();
+            c.moveTo(-u * 0.055, -u * 0.80);
+            c.quadraticCurveTo(u * 0.13, -u * 0.22, u * 0.065, u * 0.42);
+            c.lineTo(-u * 0.055, u * 0.42);
+            c.quadraticCurveTo(-u * 0.02, -u * 0.22, -u * 0.055, -u * 0.80);
+            c.closePath(); c.fill();
+            c.fillRect(-u * 0.17, u * 0.42, u * 0.34, u * 0.075);
+            c.fillRect(-u * 0.05, u * 0.49, u * 0.10, u * 0.22);
+            c.beginPath(); c.arc(0, u * 0.73, u * 0.08, 0, Math.PI * 2); c.fill();
+            c.restore();
+          });
+
+          // Détache nettement le crâne des lames croisées
+          punch((p) => { p.beginPath(); p.arc(0, -u * 0.10, u * 0.51, 0, Math.PI * 2); p.fill(); });
+
+          // Crâne + mâchoire
+          c.fillStyle = col; c.globalAlpha = 1;
+          c.beginPath();
+          c.arc(0, -u * 0.10, u * 0.45, Math.PI * 0.82, Math.PI * 0.18, false);
+          c.quadraticCurveTo(u * 0.38, u * 0.26, u * 0.24, u * 0.32);
+          c.lineTo(u * 0.21, u * 0.50);
+          c.quadraticCurveTo(0, u * 0.58, -u * 0.21, u * 0.50);
+          c.lineTo(-u * 0.24, u * 0.32);
+          c.quadraticCurveTo(-u * 0.38, u * 0.26, -u * 0.38, u * 0.14);
+          c.closePath(); c.fill();
+
+          // Bandana pirate, orbites, cache-œil + sangle, nez, dents
+          punch((p) => {
+            p.lineWidth = Math.max(1.2, u * 0.05);
+            p.lineCap = "round";
+            p.beginPath(); p.moveTo(-u * 0.44, -u * 0.25); p.quadraticCurveTo(0, -u * 0.40, u * 0.44, -u * 0.25); p.stroke();
+            p.beginPath(); p.ellipse(-u * 0.17, -u * 0.03, u * 0.135, u * 0.14, -0.08, 0, Math.PI * 2); p.fill();
+            p.beginPath(); p.moveTo(-u * 0.45, -u * 0.22); p.lineTo(u * 0.41, u * 0.09); p.stroke();
+            p.beginPath(); p.ellipse(u * 0.17, -u * 0.03, u * 0.105, u * 0.115, 0.08, 0, Math.PI * 2); p.fill();
+            p.beginPath(); p.moveTo(0, u * 0.09); p.lineTo(u * 0.065, u * 0.23); p.lineTo(-u * 0.065, u * 0.23); p.closePath(); p.fill();
+            [-0.10, 0, 0.10].forEach((tx) => { p.fillRect(u * (tx - 0.018), u * 0.35, u * 0.036, u * 0.14); });
+          });
+
+          if (!mini) {
+            c.strokeStyle = col; c.globalAlpha = 0.58; c.lineWidth = 1.6;
+            c.beginPath(); c.arc(0, 0, u * 0.96, 0, Math.PI * 2); c.stroke();
+            for (let i = 0; i < 8; i++) {
+              const a = (i * Math.PI) / 4;
+              c.beginPath(); c.moveTo(Math.cos(a) * u * 0.96, Math.sin(a) * u * 0.96);
+              c.lineTo(Math.cos(a) * u * 1.12, Math.sin(a) * u * 1.12); c.stroke();
+            }
+          }
+        } else if (id === "felt_egypt") {
+          c.globalAlpha = 0.72;
+          c.beginPath(); c.arc(u * 0.24, -u * 0.36, u * 0.28, 0, Math.PI * 2); c.fill();
+          const pyr = (px, py, bw, bh) => {
+            c.fillStyle = col; c.globalAlpha = 1;
+            c.beginPath(); c.moveTo(px, py - bh); c.lineTo(px + bw * 0.5, py); c.lineTo(px - bw * 0.5, py); c.closePath(); c.fill();
+            c.fillStyle = "#000"; c.globalAlpha = 0.30;
+            c.beginPath(); c.moveTo(px, py - bh); c.lineTo(px + bw * 0.5, py); c.lineTo(px + bw * 0.06, py); c.closePath(); c.fill();
+          };
+          pyr(-u * 0.44, u * 0.54, u * 0.62, u * 0.56);
+          pyr(u * 0.46, u * 0.54, u * 0.56, u * 0.48);
+          pyr(0, u * 0.54, u * 0.96, u * 0.90);
+          c.strokeStyle = col; c.globalAlpha = 0.9; c.lineWidth = lw;
+          c.beginPath(); c.moveTo(-u * 0.86, u * 0.64);
+          for (let x = -0.86; x < 0.86; x += 0.28) {
+            c.quadraticCurveTo(u * (x + 0.07), u * 0.58, u * (x + 0.14), u * 0.64);
+            c.quadraticCurveTo(u * (x + 0.21), u * 0.70, u * (x + 0.28), u * 0.64);
+          }
+          c.stroke();
+        } else if (id === "felt_rome") {
+          c.globalAlpha = 1;
+          c.beginPath();
+          c.moveTo(-u * 0.78, u * 0.46);
+          c.lineTo(-u * 0.78, -u * 0.20);
+          c.lineTo(-u * 0.18, -u * 0.20);
+          c.lineTo(u * 0.16, -u * 0.36);
+          c.lineTo(u * 0.66, -u * 0.36);
+          c.lineTo(u * 0.78, -u * 0.04);
+          c.lineTo(u * 0.78, u * 0.46);
+          c.closePath(); c.fill();
+          punch((p) => {
+            for (let row = 0; row < 3; row++) {
+              const ry = u * (0.28 - row * 0.20);
+              const count = row === 2 ? 6 : 8;
+              for (let i = 0; i < count; i++) {
+                const rx = -u * 0.58 + i * (u * 1.16 / Math.max(1, count - 1));
+                if (row === 2 && rx < -u * 0.12) continue;
+                p.beginPath(); p.arc(rx, ry, u * 0.055, Math.PI, 0);
+                p.lineTo(rx + u * 0.055, ry + u * 0.10); p.lineTo(rx - u * 0.055, ry + u * 0.10); p.closePath(); p.fill();
+              }
+            }
+          });
+          if (!mini) {
+            c.fillStyle = col; c.globalAlpha = 0.85;
+            c.font = `700 ${Math.round(u * 0.24)}px Georgia, serif`;
+            c.textAlign = "center"; c.textBaseline = "middle";
+            c.fillText("SPQR", 0, -u * 0.58);
+          }
+        } else if (id === "felt_space") {
+          c.save(); c.rotate(-0.34);
+          c.globalAlpha = 0.72; c.lineWidth = Math.max(mini ? 1.4 : 2.6, u * 0.068);
+          c.beginPath(); c.ellipse(0, 0, u * 0.94, u * 0.24, 0, Math.PI, Math.PI * 2); c.stroke();
+          c.globalAlpha = 1;
+          c.beginPath(); c.arc(0, 0, u * 0.44, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#000"; c.globalAlpha = 0.28;
+          c.beginPath(); c.arc(u * 0.14, u * 0.06, u * 0.42, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = col; c.globalAlpha = 0.95;
+          c.beginPath(); c.ellipse(0, 0, u * 0.94, u * 0.24, 0, 0, Math.PI); c.stroke();
+          c.restore();
+          c.fillStyle = col; c.globalAlpha = 0.96;
+          [[-0.68,-0.52,0.11],[0.72,-0.48,0.09],[0.54,0.52,0.10],[-0.62,0.48,0.07]].forEach(([sx,sy,sr]) => {
+            traceStar(c, u * sx, u * sy, 4, u * sr, u * sr * 0.36, 0); c.fill();
+          });
+        } else if (id === "felt_usa") {
+          c.globalAlpha = 0.9;
+          for (let i = -3; i <= 3; i++) {
+            const ang = -Math.PI / 2 + i * 0.36;
+            c.beginPath();
+            c.moveTo(Math.cos(ang - 0.11) * u * 0.26, Math.sin(ang - 0.11) * u * 0.26 + u * 0.12);
+            c.lineTo(Math.cos(ang) * u * 0.78, Math.sin(ang) * u * 0.78 + u * 0.12);
+            c.lineTo(Math.cos(ang + 0.11) * u * 0.26, Math.sin(ang + 0.11) * u * 0.26 + u * 0.12);
+            c.closePath(); c.fill();
+          }
+          c.globalAlpha = 1;
+          c.beginPath(); c.arc(0, u * 0.14, u * 0.30, Math.PI, 0); c.closePath(); c.fill();
+          c.fillRect(-u * 0.26, u * 0.14, u * 0.52, u * 0.11);
+          c.beginPath(); c.moveTo(-u * 0.22, u * 0.26); c.lineTo(u * 0.22, u * 0.26); c.lineTo(u * 0.18, u * 0.56); c.lineTo(u * 0.34, u * 0.68); c.lineTo(-u * 0.34, u * 0.68); c.lineTo(-u * 0.18, u * 0.56); c.closePath(); c.fill();
+          c.fillRect(u * 0.44, -u * 0.18, u * 0.09, u * 0.48);
+          c.beginPath(); c.moveTo(u * 0.37, -u * 0.20); c.lineTo(u * 0.60, -u * 0.20); c.lineTo(u * 0.53, -u * 0.10); c.lineTo(u * 0.44, -u * 0.10); c.closePath(); c.fill();
+          c.beginPath(); c.moveTo(u * 0.485, -u * 0.52); c.quadraticCurveTo(u * 0.63, -u * 0.32, u * 0.485, -u * 0.22); c.quadraticCurveTo(u * 0.34, -u * 0.32, u * 0.485, -u * 0.52); c.fill();
+          [[-0.64,-0.32,0.085],[-0.72,0.22,0.065],[0.76,0.40,0.065]].forEach(([sx,sy,sr]) => {
+            traceStar(c, u * sx, u * sy, 5, u * sr, u * sr * 0.42); c.fill();
+          });
+        } else if (id === "felt_australia") {
+          c.globalAlpha = 1;
+          c.fillRect(-u * 0.88, u * 0.34, u * 1.76, u * 0.12);
+          const sail = (bx, by, tx, ty, cx1, cy1) => {
+            c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(cx1, cy1, tx, ty); c.lineTo(bx + u * 0.28, by); c.closePath(); c.fill();
+          };
+          sail(-u * 0.78, u * 0.34, -u * 0.26, -u * 0.18, -u * 0.66, -u * 0.08);
+          sail(-u * 0.46, u * 0.34, u * 0.08, -u * 0.36, -u * 0.32, -u * 0.22);
+          sail(-u * 0.06, u * 0.34, u * 0.42, -u * 0.22, u * 0.08, -u * 0.12);
+          sail(u * 0.30, u * 0.34, u * 0.74, 0.02, u * 0.44, -u * 0.02);
+          c.globalAlpha = 0.85; c.lineWidth = lw;
+          c.beginPath(); c.moveTo(-u * 0.90, u * 0.56); c.lineTo(u * 0.90, u * 0.56);
+          c.moveTo(-u * 0.66, u * 0.66); c.lineTo(u * 0.66, u * 0.66); c.stroke();
+          c.globalAlpha = 1;
+          [[0.52,-0.74,0.085],[0.36,-0.52,0.07],[0.68,-0.52,0.07],[0.52,-0.32,0.08],[0.62,-0.44,0.045]].forEach(([sx,sy,sr]) => {
+            traceStar(c, u * sx, u * sy, 5, u * sr, u * sr * 0.4); c.fill();
+          });
+        } else if (id === "felt_japan") {
+          c.globalAlpha = 0.58;
+          c.beginPath(); c.arc(0, -u * 0.16, u * 0.54, 0, Math.PI * 2); c.fill();
+          c.globalAlpha = 0.82;
+          c.beginPath();
+          c.moveTo(-u * 0.96, u * 0.58);
+          c.quadraticCurveTo(-u * 0.42, u * 0.26, -u * 0.16, -u * 0.12);
+          c.lineTo(u * 0.16, -u * 0.12);
+          c.quadraticCurveTo(u * 0.42, u * 0.26, u * 0.96, u * 0.58);
+          c.closePath(); c.fill();
+          punch((p) => { p.globalAlpha = 0.82; p.fillRect(-u * 0.58, -u * 0.38, u * 1.16, u * 0.66); });
+          c.fillStyle = col; c.globalAlpha = 1;
+          c.beginPath();
+          c.moveTo(-u * 0.74, -u * 0.38); c.quadraticCurveTo(0, -u * 0.22, u * 0.74, -u * 0.38);
+          c.lineTo(u * 0.68, -u * 0.26); c.quadraticCurveTo(0, -u * 0.12, -u * 0.68, -u * 0.26);
+          c.closePath(); c.fill();
+          c.fillRect(-u * 0.54, -u * 0.08, u * 1.08, u * 0.09);
+          c.fillRect(-u * 0.40, -u * 0.24, u * 0.11, u * 0.86);
+          c.fillRect(u * 0.29, -u * 0.24, u * 0.11, u * 0.86);
+          c.fillRect(-u * 0.055, -u * 0.24, u * 0.11, u * 0.22);
+        } else if (id === "felt_nordic") {
+          c.globalAlpha = 0.95;
+          c.fillRect(-u * 0.035, -u * 0.68, u * 0.07, u * 0.92);
+          c.beginPath();
+          c.moveTo(-u * 0.46, -u * 0.52); c.lineTo(u * 0.46, -u * 0.52);
+          c.quadraticCurveTo(u * 0.58, -u * 0.16, u * 0.38, u * 0.12);
+          c.quadraticCurveTo(0, u * 0.02, -u * 0.46, u * 0.12);
+          c.quadraticCurveTo(-u * 0.30, -u * 0.20, -u * 0.46, -u * 0.52);
+          c.closePath(); c.fill();
+          c.globalAlpha = 1;
+          c.beginPath();
+          c.moveTo(-u * 0.78, u * 0.14);
+          c.quadraticCurveTo(-u * 0.86, -u * 0.08, -u * 0.66, -u * 0.14);
+          c.quadraticCurveTo(-u * 0.58, u * 0.28, -u * 0.32, u * 0.30);
+          c.lineTo(u * 0.38, u * 0.30);
+          c.quadraticCurveTo(u * 0.66, u * 0.26, u * 0.74, -u * 0.10);
+          c.lineTo(u * 0.82, -u * 0.02);
+          c.quadraticCurveTo(u * 0.74, u * 0.52, u * 0.36, u * 0.56);
+          c.lineTo(-u * 0.36, u * 0.56);
+          c.quadraticCurveTo(-u * 0.74, u * 0.52, -u * 0.78, u * 0.14);
+          c.closePath(); c.fill();
+          punch((p) => {
+            [-0.34, -0.17, 0, 0.17, 0.34].forEach((bx) => {
+              p.beginPath(); p.arc(u * bx, u * 0.38, u * 0.075, 0, Math.PI * 2); p.fill();
+            });
+            p.lineWidth = Math.max(1.2, u * 0.055);
+            [-0.18, 0.14].forEach((sx) => {
+              p.beginPath(); p.moveTo(u * sx, -u * 0.52); p.quadraticCurveTo(u * (sx + 0.1), -u * 0.20, u * sx, u * 0.10); p.stroke();
+            });
+          });
+        } else if (id === "felt_brazil") {
+          c.globalAlpha = 0.82;
+          c.beginPath();
+          c.moveTo(-u * 0.92, u * 0.64);
+          c.quadraticCurveTo(-u * 0.36, u * 0.18, 0, u * 0.26);
+          c.quadraticCurveTo(u * 0.36, u * 0.32, u * 0.62, u * 0.14);
+          c.quadraticCurveTo(u * 0.84, u * 0.38, u * 0.94, u * 0.64);
+          c.closePath(); c.fill();
+          c.globalAlpha = 1;
+          c.fillRect(-u * 0.09, u * 0.16, u * 0.18, u * 0.16);
+          c.fillRect(-u * 0.075, -u * 0.42, u * 0.15, u * 0.58);
+          c.fillRect(-u * 0.56, -u * 0.40, u * 1.12, u * 0.10);
+          c.beginPath(); c.arc(0, -u * 0.50, u * 0.085, 0, Math.PI * 2); c.fill();
+          [[-0.58,-0.54,0.065],[0.60,-0.46,0.07],[0.42,-0.72,0.05],[-0.34,-0.70,0.05]].forEach(([sx,sy,sr]) => {
+            traceStar(c, u * sx, u * sy, 4, u * sr, u * sr * 0.35, 0); c.fill();
+          });
+        } else if (id === "felt_mexico") {
+          c.globalAlpha = 0.78;
+          for (let i = 0; i < 12; i++) {
+            const a = (i * Math.PI) / 6;
+            c.beginPath();
+            c.moveTo(Math.cos(a - 0.13) * u * 0.24, -u * 0.36 + Math.sin(a - 0.13) * u * 0.24);
+            c.lineTo(Math.cos(a) * u * 0.54, -u * 0.36 + Math.sin(a) * u * 0.54);
+            c.lineTo(Math.cos(a + 0.13) * u * 0.24, -u * 0.36 + Math.sin(a + 0.13) * u * 0.24);
+            c.closePath(); c.fill();
+          }
+          c.globalAlpha = 1;
+          [[1.68,0.44,0.16],[1.40,0.28,0.16],[1.12,0.12,0.16],[0.84,-0.04,0.16],[0.44,-0.22,0.18]].forEach(([bw, py, bh]) => {
+            c.fillRect(-u * bw * 0.5, u * py, u * bw, u * bh);
+          });
+          punch((p) => {
+            p.globalAlpha = 0.85;
+            p.beginPath(); p.moveTo(-u * 0.10, -u * 0.04); p.lineTo(u * 0.10, -u * 0.04); p.lineTo(u * 0.22, u * 0.60); p.lineTo(-u * 0.22, u * 0.60); p.closePath(); p.fill();
+          });
+        } else if (id === "felt_greece") {
+          c.globalAlpha = 1;
+          c.beginPath();
+          c.moveTo(-u * 0.80, -u * 0.22); c.lineTo(0, -u * 0.62); c.lineTo(u * 0.80, -u * 0.22); c.closePath(); c.fill();
+          c.fillRect(-u * 0.76, -u * 0.19, u * 1.52, u * 0.10);
+          for (let i = 0; i < 6; i++) {
+            const x = -u * 0.62 + i * (u * 1.24 / 5);
+            c.fillRect(x - u * 0.055, -u * 0.07, u * 0.11, u * 0.52);
+          }
+          c.fillRect(-u * 0.78, u * 0.46, u * 1.56, u * 0.08);
+          c.fillRect(-u * 0.86, u * 0.55, u * 1.72, u * 0.09);
+        } else if (id === "felt_india") {
+          c.globalAlpha = 1;
+          c.fillRect(-u * 0.88, u * 0.46, u * 1.76, u * 0.12);
+          c.fillRect(-u * 0.48, -u * 0.02, u * 0.96, u * 0.48);
+          c.beginPath();
+          c.moveTo(-u * 0.26, -u * 0.02);
+          c.bezierCurveTo(-u * 0.34, -u * 0.36, -u * 0.12, -u * 0.58, 0, -u * 0.66);
+          c.bezierCurveTo(u * 0.12, -u * 0.58, u * 0.34, -u * 0.36, u * 0.26, -u * 0.02);
+          c.closePath(); c.fill();
+          c.fillRect(-u * 0.015, -u * 0.80, u * 0.03, u * 0.18);
+          [-0.36, 0.36].forEach((dx) => {
+            c.beginPath(); c.arc(u * dx, -u * 0.06, u * 0.11, Math.PI, 0); c.closePath(); c.fill();
+          });
+          [-0.80, -0.62, 0.62, 0.80].forEach((mx) => {
+            c.fillRect(u * (mx - 0.03), -u * 0.32, u * 0.06, u * 0.78);
+            c.beginPath(); c.arc(u * mx, -u * 0.34, u * 0.045, Math.PI, 0); c.closePath(); c.fill();
+          });
+          punch((p) => {
+            p.beginPath(); p.arc(0, u * 0.22, u * 0.16, Math.PI, 0); p.lineTo(u * 0.16, u * 0.46); p.lineTo(-u * 0.16, u * 0.46); p.closePath(); p.fill();
+          });
+        } else if (id === "felt_uk") {
+          c.globalAlpha = 1;
+          c.fillRect(-u * 0.22, -u * 0.24, u * 0.44, u * 0.96);
+          c.fillRect(-u * 0.25, -u * 0.44, u * 0.50, u * 0.26);
+          c.beginPath();
+          c.moveTo(-u * 0.22, -u * 0.44); c.lineTo(-u * 0.14, -u * 0.62);
+          c.lineTo(0, -u * 0.98);
+          c.lineTo(u * 0.14, -u * 0.62); c.lineTo(u * 0.22, -u * 0.44);
+          c.closePath(); c.fill();
+          punch((p) => {
+            p.beginPath(); p.arc(0, -u * 0.31, u * 0.15, 0, Math.PI * 2); p.fill();
+            p.lineWidth = Math.max(1, u * 0.025);
+            [-0.10, 0, 0.10].forEach((gx) => { p.beginPath(); p.moveTo(u * gx, -u * 0.14); p.lineTo(u * gx, u * 0.62); p.stroke(); });
+          });
+          c.strokeStyle = col; c.globalAlpha = 1; c.lineWidth = Math.max(1.2, u * 0.032);
+          c.beginPath(); c.arc(0, -u * 0.31, u * 0.15, 0, Math.PI * 2); c.stroke();
+          c.beginPath(); c.moveTo(0, -u * 0.31); c.lineTo(-u * 0.075, -u * 0.36); c.moveTo(0, -u * 0.31); c.lineTo(u * 0.09, -u * 0.37); c.stroke();
+        } else if (id === "felt_canada") {
+          c.globalAlpha = 1;
+          c.beginPath();
+          c.moveTo(0, -u * 0.74);
+          c.lineTo(u * 0.12, -u * 0.48); c.lineTo(u * 0.26, -u * 0.56); c.lineTo(u * 0.19, -u * 0.24);
+          c.lineTo(u * 0.42, -u * 0.42); c.lineTo(u * 0.48, -u * 0.28); c.lineTo(u * 0.68, -u * 0.30);
+          c.lineTo(u * 0.58, -u * 0.10); c.lineTo(u * 0.68, u * 0.02); c.lineTo(u * 0.34, u * 0.22);
+          c.lineTo(u * 0.40, u * 0.34); c.lineTo(u * 0.06, u * 0.30); c.lineTo(u * 0.06, u * 0.68);
+          c.lineTo(-u * 0.06, u * 0.68); c.lineTo(-u * 0.06, u * 0.30); c.lineTo(-u * 0.40, u * 0.34);
+          c.lineTo(-u * 0.34, u * 0.22); c.lineTo(-u * 0.68, u * 0.02); c.lineTo(-u * 0.58, -u * 0.10);
+          c.lineTo(-u * 0.68, -u * 0.30); c.lineTo(-u * 0.48, -u * 0.28); c.lineTo(-u * 0.42, -u * 0.42);
+          c.lineTo(-u * 0.19, -u * 0.24); c.lineTo(-u * 0.26, -u * 0.56); c.lineTo(-u * 0.12, -u * 0.48);
+          c.closePath(); c.fill();
+        } else if (id === "felt_atlantis") {
+          c.globalAlpha = 0.55; c.lineWidth = Math.max(1.1, u * 0.03);
+          c.beginPath(); c.arc(0, 0, u * 0.72, 0, Math.PI * 2); c.stroke();
+          c.globalAlpha = 1;
+          c.fillRect(-u * 0.055, -u * 0.52, u * 0.11, u * 1.24);
+          c.beginPath(); c.moveTo(0, -u * 0.90); c.lineTo(u * 0.15, -u * 0.48); c.lineTo(-u * 0.15, -u * 0.48); c.closePath(); c.fill();
+          c.lineWidth = Math.max(mini ? 1.8 : 3.2, u * 0.095);
+          c.beginPath(); c.moveTo(-u * 0.42, -u * 0.44); c.lineTo(-u * 0.42, -u * 0.04); c.quadraticCurveTo(0, u * 0.24, u * 0.42, -u * 0.04); c.lineTo(u * 0.42, -u * 0.44); c.stroke();
+          [-0.42, 0.42].forEach((tx) => {
+            c.beginPath(); c.moveTo(u * tx, -u * 0.76); c.lineTo(u * (tx + 0.11), -u * 0.42); c.lineTo(u * (tx - 0.11), -u * 0.42); c.closePath(); c.fill();
+          });
+          c.lineWidth = Math.max(0.9, u * 0.025); c.globalAlpha = 0.72;
+          [[-0.64,-0.32,0.09],[0.68,0.28,0.08],[-0.56,0.44,0.06],[0.58,-0.52,0.07]].forEach(([bx,by,br]) => {
+            c.beginPath(); c.arc(u * bx, u * by, u * br, 0, Math.PI * 2); c.stroke();
+          });
+        } else {
+          // Tapis classiques : losange poker & 4 couleurs
+          c.globalAlpha = 0.72; c.lineWidth = Math.max(1.0, u * 0.032);
+          c.beginPath(); c.moveTo(0, -u * 0.66); c.lineTo(u * 0.96, 0); c.lineTo(0, u * 0.66); c.lineTo(-u * 0.96, 0); c.closePath(); c.stroke();
+          if (!mini) {
+            c.globalAlpha = 0.55; c.font = `700 ${Math.round(u * 0.28)}px Georgia, serif`;
+            c.textAlign = "center"; c.textBaseline = "middle";
+            c.fillText("♠", -u * 0.96 - 18, 0); c.fillText("♣", u * 0.96 + 18, 0);
+            c.fillText("♥", 0, -u * 0.66 - 16); c.fillText("♦", 0, u * 0.66 + 16);
+          }
+        }
+
+        // Composite the isolated emblem layer with uniform translucent casino-table watermark alpha
+        outerC.globalAlpha = mini ? 0.88 : 0.29;
+        outerC.drawImage(layer, 0, 0, w, h);
+
+        if (!mini) {
+          outerC.translate(cx, cy);
+          outerC.fillStyle = col; outerC.globalAlpha = 0.24;
+          const label = mode === "story"
+            ? getWorld(storyWorldId).name.toUpperCase()
+            : (felt.worldId ? getWorld(felt.worldId).name.toUpperCase() : (isGiantDice() ? "POKER XL" : "POKER"));
+          outerC.font = `700 ${Math.max(13, Math.min(22, w * 0.036))}px Georgia, serif`;
+          outerC.textAlign = "center"; outerC.textBaseline = "middle";
+          outerC.fillText(label, 0, u * 0.98);
+        }
+        outerC.restore();
+      }
+
+      function ensureFeltArt(felt, pw, ph) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(pw)), h = Math.max(1, Math.round(ph));
+        const key = `${felt.id}_${w}x${h}_${dpr}_${mode === "story" ? storyWorldId : "cl"}_${isGiantDice() ? "xl" : "n"}`;
+        if (feltArtCanvas && feltArtKey === key) return feltArtCanvas;
+        const off = document.createElement("canvas");
+        off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+        const o = off.getContext("2d");
+        o.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawFeltEmblem(o, felt, w, h, { mini: false, dpr });
+        feltArtCanvas = off; feltArtKey = key;
+        return off;
+      }
+
       function buildFeltPattern(felt) {
         const off = document.createElement("canvas"); off.width = 160; off.height = 160;
         const o = off.getContext("2d"); o.fillStyle = felt.mid; o.fillRect(0, 0, 160, 160);
@@ -2696,7 +3225,7 @@
           o.fillStyle = Math.random() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a * 1.4})`;
           o.fillRect(x, y, 1.5, 1.5);
         }
-        feltPattern = off; feltPatternId = felt.id;
+        feltPattern = off; feltPatternId = felt.id; feltArtKey = null;
       }
 
       function rebuildAmbient() {
@@ -2843,11 +3372,8 @@
         rad.addColorStop(0, "rgba(255,244,210,0.14)"); rad.addColorStop(1, "rgba(0,0,0,0.52)");
         ctx.fillStyle = rad; ctx.fillRect(playBounds.left, playBounds.top, pw, ph);
 
-        ctx.save(); ctx.fillStyle = felt.trim || "#d4af37"; ctx.globalAlpha = 0.10;
-        ctx.font = `700 ${Math.max(18, Math.min(28, pw*0.05))}px Georgia, serif`;
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(mode === "story" ? getWorld(storyWorldId).name.toUpperCase() : (isGiantDice() ? "POKER XL" : "POKER"), playBounds.left+pw/2, playBounds.top+ph/2);
-        ctx.restore();
+        const artCv = ensureFeltArt(felt, pw, ph);
+        ctx.drawImage(artCv, playBounds.left, playBounds.top, pw, ph);
 
         ambientDots.forEach((p) => {
           ctx.save();
@@ -3825,7 +4351,7 @@
         dieSize = computeDieSize();
         layoutDiceOnFelt(false);
         ui.resultBar.classList.remove("strong"); ui.resultHand.textContent = "Nouvelle manche";
-        ui.resultHint.textContent = "Glissez sur le tapis ou appuyez sur Lancer"; ui.resultPts.textContent = "—";
+        ui.resultHint.textContent = idleHintText(); ui.resultPts.textContent = "—";
       }
 
       function startStoryLevel(wid, lvlNum) {
@@ -4172,15 +4698,32 @@
           }
         }
 
-        document.getElementById("feltGrid").innerHTML = ALL_FELTS.map((f) => {
+        const fg = document.getElementById("feltGrid"); fg.innerHTML = "";
+        ALL_FELTS.forEach((f) => {
           const unlocked = !f.worldId || getWorldDoneCount(f.worldId) >= 1;
-          return `<button class="felt-card ${state.activeFelt === f.id ? "active" : ""} ${unlocked ? "" : "locked"}" data-felt="${f.id}" type="button" ${unlocked ? "" : "disabled"}>
-            <span class="felt-swatch" style="background:${f.swatch}"></span>
-            <span>${f.name}${unlocked ? "" : " 🔒"}</span>
-          </button>`;
-        }).join("");
-        document.querySelectorAll("[data-felt]").forEach((b) => b.onclick = () => {
-          state.activeFelt = b.dataset.felt; feltPatternId = null; persist(); renderCollection(); render();
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `felt-card ${state.activeFelt === f.id ? "active" : ""} ${unlocked ? "" : "locked"}`;
+          btn.disabled = !unlocked;
+          btn.innerHTML = `
+            <canvas class="felt-thumb" width="108" height="72"></canvas>
+            <div class="felt-card-info">
+              <span class="felt-card-name">${f.name}${unlocked ? "" : " 🔒"}</span>
+              <span class="felt-card-sub">${f.motifLbl || "Classique"}${unlocked ? "" : " · Niv. 1"}</span>
+            </div>
+          `;
+          const fc = btn.querySelector("canvas").getContext("2d");
+          fc.fillStyle = f.mid || "#155132"; fc.fillRect(0, 0, 108, 72);
+          const rg = fc.createRadialGradient(54, 28, 6, 54, 36, 66);
+          rg.addColorStop(0, "rgba(255,244,210,0.18)"); rg.addColorStop(1, "rgba(0,0,0,0.45)");
+          fc.fillStyle = rg; fc.fillRect(0, 0, 108, 72);
+          drawFeltEmblem(fc, f, 108, 72, { mini: true, dpr: 1 });
+          if (unlocked) {
+            btn.onclick = () => {
+              state.activeFelt = f.id; feltPatternId = null; feltArtKey = null; persist(); renderCollection(); render();
+            };
+          }
+          fg.appendChild(btn);
         });
       }
 
@@ -4254,7 +4797,7 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v7';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v8';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
         document.getElementById("pwaStatus").textContent = "sw.js téléchargé !";
       };
@@ -4310,6 +4853,113 @@
         if (e.code === "Space") { e.preventDefault(); if (rollsLeft > 0 && !lastRoundValidated) rollDice(); else onValidateOrNext(); }
         else if (e.key >= "1" && e.key <= "5") toggleHold(parseInt(e.key, 10) - 1);
       });
+      const SHAKE_THRESHOLDS = { high: 9.5, medium: 13.5, low: 19.0 };
+      const shakeState = {
+        supported: typeof window.DeviceMotionEvent !== "undefined",
+        needsPerm: typeof window.DeviceMotionEvent !== "undefined" && typeof window.DeviceMotionEvent.requestPermission === "function",
+        permGranted: false,
+        bound: false,
+        gravInit: false,
+        gx: 0, gy: 0, gz: 0,
+        lastPeakAt: 0, peakCount: 0, lastRollAt: 0
+      };
+      const isTouchCapable = () => ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+      const idleHintText = () => (state.shakeEnabled && shakeState.supported && isTouchCapable()
+        ? "Secouez, glissez ou appuyez sur Lancer"
+        : "Glissez sur le tapis ou appuyez sur Lancer");
+
+      function onDeviceMotion(e) {
+        if (!state.shakeEnabled || document.visibilityState !== "visible") return;
+        let ax = 0, ay = 0, az = 0;
+        if (e.acceleration && e.acceleration.x != null && (e.acceleration.x !== 0 || e.acceleration.y !== 0 || e.acceleration.z !== 0)) {
+          ax = e.acceleration.x; ay = e.acceleration.y; az = e.acceleration.z;
+        } else if (e.accelerationIncludingGravity && e.accelerationIncludingGravity.x != null) {
+          const rx = e.accelerationIncludingGravity.x || 0;
+          const ry = e.accelerationIncludingGravity.y || 0;
+          const rz = e.accelerationIncludingGravity.z || 0;
+          if (!shakeState.gravInit) {
+            shakeState.gx = rx; shakeState.gy = ry; shakeState.gz = rz;
+            shakeState.gravInit = true;
+            return;
+          }
+          shakeState.gx = 0.8 * shakeState.gx + 0.2 * rx;
+          shakeState.gy = 0.8 * shakeState.gy + 0.2 * ry;
+          shakeState.gz = 0.8 * shakeState.gz + 0.2 * rz;
+          ax = rx - shakeState.gx; ay = ry - shakeState.gy; az = rz - shakeState.gz;
+        } else {
+          return;
+        }
+
+        const mag = Math.hypot(ax, ay, az);
+        const thresh = SHAKE_THRESHOLDS[state.shakeSensitivity] || SHAKE_THRESHOLDS.medium;
+        const now = performance.now();
+
+        if (now - shakeState.lastRollAt < 1150) return;
+        if (mag < thresh) {
+          if (now - shakeState.lastPeakAt > 520) shakeState.peakCount = 0;
+          return;
+        }
+        if (now - shakeState.lastPeakAt < 85) return;
+
+        if (now - shakeState.lastPeakAt <= 520) shakeState.peakCount += 1;
+        else shakeState.peakCount = 1;
+        shakeState.lastPeakAt = now;
+
+        const strongSingle = mag >= thresh * 1.75;
+        if (shakeState.peakCount < 2 && !strongSingle) return;
+
+        shakeState.peakCount = 0;
+        if (document.querySelector(".modal-backdrop.open")) return;
+        if (isRolling || cupAnim.active || iaBusy || lastRoundValidated || rollsLeft <= 0) return;
+        if (dice.every((d) => d.held)) return;
+
+        shakeState.lastRollAt = now;
+        const ix = Math.max(-880, Math.min(880, ax * 48));
+        const iy = Math.max(-880, Math.min(880, -ay * 48));
+        audio.vib(24);
+        rollDice(ix, iy);
+      }
+
+      function bindMotionListener() {
+        if (!shakeState.supported || shakeState.bound) return;
+        window.addEventListener("devicemotion", onDeviceMotion, { passive: true });
+        shakeState.bound = true;
+      }
+
+      async function requestMotionPermission(fromUserGesture = false) {
+        const stEl = document.getElementById("shakeStatus");
+        if (!shakeState.supported) {
+          if (stEl) stEl.textContent = "Capteur non détecté sur cet appareil.";
+          return false;
+        }
+        if (!shakeState.needsPerm) {
+          shakeState.permGranted = true;
+          bindMotionListener();
+          if (stEl && fromUserGesture) stEl.textContent = state.shakeEnabled ? "Secousse active (HTTPS requis sur mobile)." : "Secousse désactivée.";
+          return true;
+        }
+        if (!fromUserGesture) return false;
+        try {
+          const res = await window.DeviceMotionEvent.requestPermission();
+          if (res === "granted") {
+            shakeState.permGranted = true;
+            bindMotionListener();
+            if (stEl) stEl.textContent = "Capteur de secousse autorisé ✓";
+            return true;
+          }
+          if (stEl) stEl.textContent = "Autorisation mouvement refusée dans le navigateur.";
+          return false;
+        } catch {
+          if (stEl) stEl.textContent = "Impossible d'activer le capteur (HTTPS requis).";
+          return false;
+        }
+      }
+
+      if (shakeState.supported && !shakeState.needsPerm) {
+        bindMotionListener();
+        shakeState.permGranted = true;
+      }
+
       window.addEventListener("deviceorientation", (e) => {
         if (e.gamma == null || e.beta == null) return;
         lightDir.x = Math.max(-0.9, Math.min(0.9, e.gamma / 45)); lightDir.y = Math.max(-0.9, Math.min(0.9, (e.beta - 35) / 45));
@@ -4402,7 +5052,7 @@
       document.getElementById("unlockEquipBtn").onclick = () => { if (window._unlockDie) selectDiceInstant(window._unlockDie.id); closeModal("unlockModal"); };
       document.getElementById("unlockColBtn").onclick = () => { closeModal("unlockModal"); openDiceLibrary("exclusive"); };
 
-      ui.rollBtn.onclick = () => rollDice();
+      ui.rollBtn.onclick = () => { if (state.shakeEnabled && shakeState.needsPerm && !shakeState.permGranted) requestMotionPermission(true); rollDice(); };
       ui.validateBtn.onclick = () => onValidateOrNext();
       ui.combosBtn.onclick = () => { closePopovers(); state.showCombosHelp = !state.showCombosHelp; persist(); syncSettings(); updateUI(); };
       document.getElementById("combosCloseBtn").onclick = () => { state.showCombosHelp = false; persist(); syncSettings(); updateUI(); };
@@ -4455,7 +5105,12 @@
         tgTile("setFacesBtn", state.faceMode === "cards", state.faceMode === "cards" ? "Faces : Cartes" : "Faces : Points");
         const gb = document.getElementById("setGiantBtn");
         gb.disabled = mode === "giant";
-        tgTile("setGiantBtn", isGiantDice(), mode === "giant" ? "Mode Gros Dés actif (XL)" : (state.giantDiceEnabled ? "Mode Gros Dés (XL) : ON" : "Mode Gros Dés (XL) : OFF"));
+        tgTile("setGiantBtn", isGiantDice(), mode === "giant" ? "Gros Dés (XL)" : (state.giantDiceEnabled ? "Gros Dés : ON" : "Gros Dés : OFF"));
+        tgTile("setShakeBtn", !!state.shakeEnabled, state.shakeEnabled ? "Secouer : ON" : "Secouer : OFF");
+        document.querySelectorAll("[data-shake]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.shake === (state.shakeSensitivity || "medium"));
+          b.disabled = !state.shakeEnabled;
+        });
         document.querySelectorAll("[data-ia]").forEach((b) => b.classList.toggle("active", b.dataset.ia === state.iaLevel));
       }
       document.getElementById("setCupBtn").onclick = () => { state.cupEnabled=!state.cupEnabled; persist(); syncSettings(); updateUI(); };
@@ -4465,6 +5120,18 @@
       document.getElementById("setProbsBtn").onclick = () => { state.showProbs=!state.showProbs; persist(); syncSettings(); updateUI(); };
       document.getElementById("setFacesBtn").onclick = () => { state.faceMode=state.faceMode==="pips"?"cards":"pips"; persist(); syncSettings(); updateUI(); render(); };
       document.getElementById("setGiantBtn").onclick = () => { if (mode === "giant") return; state.giantDiceEnabled=!state.giantDiceEnabled; persist(); refreshDiceScale(); syncSettings(); updateUI(); render(); };
+      document.getElementById("setShakeBtn").onclick = async () => {
+        state.shakeEnabled = !state.shakeEnabled;
+        if (state.shakeEnabled) await requestMotionPermission(true);
+        else { const stEl = document.getElementById("shakeStatus"); if (stEl) stEl.textContent = "Secousse désactivée."; }
+        persist(); syncSettings(); updateUI();
+        if (!hasRolled) ui.resultHint.textContent = idleHintText();
+      };
+      document.querySelectorAll("[data-shake]").forEach((b) => b.onclick = () => {
+        state.shakeSensitivity = b.dataset.shake; persist(); syncSettings();
+        const stEl = document.getElementById("shakeStatus");
+        if (stEl) stEl.textContent = `Sensibilité réglée sur : ${b.textContent}.`;
+      });
       document.querySelectorAll("[data-ia]").forEach((b) => b.onclick = () => { state.iaLevel=b.dataset.ia; persist(); syncSettings(); });
 
       document.getElementById("exportBtn").onclick = () => {
@@ -4485,7 +5152,7 @@
       rCan.onclick = () => { resetArmed=false; rWarn.style.display="none"; rCan.style.display="none"; rBtn.textContent="Réinitialiser"; };
 
       window.addEventListener("resize", resizeCanvas);
-      window.addEventListener("load", () => { resizeCanvas(); syncSettings(); updateUI(); requestAnimationFrame(loop); });
+      window.addEventListener("load", () => { resizeCanvas(); syncSettings(); updateUI(); if (!hasRolled) ui.resultHint.textContent = idleHintText(); requestAnimationFrame(loop); });
     })();
   </script>
   <script>
