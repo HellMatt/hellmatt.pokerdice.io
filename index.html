@@ -571,6 +571,164 @@
       .mini-die { width: 13px; height: 13px; font-size: 0.54rem; }
       .stats-inline { gap: 10px; }
     }
+
+    /* Bandeau Tournoi compact */
+    .tourney-bar {
+      display: none; flex-direction: column; gap: 3px; flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(64, 42, 14, 0.85), rgba(26, 15, 9, 0.92));
+      border-left: 3px solid #f4d87c; border-radius: 10px; padding: 5px 9px;
+      border-top: 1px solid rgba(244, 216, 124, 0.2); border-right: 1px solid rgba(244, 216, 124, 0.16);
+      border-bottom: 1px solid rgba(244, 216, 124, 0.16);
+    }
+    .tourney-bar.open { display: flex; }
+    .tourney-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .tourney-title { font-family: var(--font-serif); font-size: 0.82rem; font-weight: 700; color: var(--brass-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tourney-scores { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.72rem; }
+    .tourney-vs { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+    .tourney-vs strong { color: var(--ivory); }
+    .tourney-vs .opp { color: #9ec5ff; font-weight: 700; }
+    .tourney-phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .t-phase-pip {
+      font-size: 0.56rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      text-align: center; padding: 1px 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: var(--muted);
+    }
+    .t-phase-pip.done { background: rgba(123, 224, 162, 0.28); color: var(--ok); }
+    .t-phase-pip.cur { background: linear-gradient(180deg, #f4d87c, #bd8d21); color: #1c1008; }
+
+    /* Modal Tournoi : Inscriptions & Tableau (Bracket) */
+    .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px; }
+    .tier-card {
+      display: flex; flex-direction: column; gap: 7px; padding: 12px; border-radius: 14px;
+      border: 1px solid var(--line); background: rgba(0, 0, 0, 0.34);
+    }
+    .tier-card.silver { border-color: rgba(190, 214, 240, 0.45); background: linear-gradient(180deg, rgba(44, 58, 76, 0.32), rgba(14, 10, 8, 0.72)); }
+    .tier-card.gold { border-color: rgba(244, 216, 124, 0.62); background: linear-gradient(180deg, rgba(102, 72, 18, 0.34), rgba(18, 11, 7, 0.8)); }
+    .tier-hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+    .tier-name { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 700; color: var(--brass-bright); }
+    .tier-fee { font-size: 0.76rem; font-weight: 800; color: var(--ivory); padding: 2px 8px; border-radius: 999px; background: rgba(255, 244, 224, 0.1); white-space: nowrap; }
+    .tier-prizes { display: flex; flex-direction: column; gap: 3px; font-size: 0.7rem; color: var(--muted); }
+    .tier-prize-row { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+    .tier-prize-row strong { color: var(--ivory); }
+    .tier-prize-row.top strong { color: var(--brass-bright); }
+
+    .bracket-wrap { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .bracket-col { display: flex; flex-direction: column; gap: 8px; justify-content: space-around; }
+    .bracket-col-title { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brass-bright); text-align: center; padding-bottom: 2px; border-bottom: 1px solid var(--line-soft); }
+    .b-match {
+      border: 1px solid var(--line-soft); border-radius: 10px; background: rgba(0, 0, 0, 0.36);
+      padding: 5px 7px; display: flex; flex-direction: column; gap: 3px; font-size: 0.69rem;
+    }
+    .b-match.active { border-color: var(--brass-bright); box-shadow: 0 0 12px rgba(244, 216, 124, 0.25); background: rgba(74, 52, 16, 0.32); }
+    .b-match.done { border-color: rgba(123, 224, 162, 0.32); }
+    .b-slot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 4px; border-radius: 5px; color: var(--muted); }
+    .b-slot.me { color: var(--brass-bright); font-weight: 800; }
+    .b-slot.win { background: rgba(123, 224, 162, 0.14); color: var(--ivory); font-weight: 700; }
+    .b-slot.me.win { color: #baffd4; }
+    .b-slot.lose { opacity: 0.52; }
+    .b-score { font-variant-numeric: tabular-nums; font-size: 0.66rem; }
+    .t-payout-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: 0.68rem; color: var(--muted); }
+    .t-payout-pill { padding: 3px 9px; border-radius: 999px; background: rgba(255, 244, 224, 0.06); border: 1px solid var(--line-soft); font-variant-numeric: tabular-nums; }
+    .t-payout-pill.hi { border-color: rgba(244, 216, 124, 0.45); color: var(--brass-bright); }
+
+    /* Mode Gros Dés pill */
+    .utility-left { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .chip-btn.xl.active { background: rgba(255, 164, 82, 0.2); color: #ffd49e; border-color: rgba(255, 186, 110, 0.55); }
+    .chip-btn.xl.active .toggle-dot { background: #ffbe6b; box-shadow: 0 0 6px rgba(255, 190, 107, 0.78); }
+    .q-tile:disabled { opacity: 0.68; cursor: not-allowed; }
+
+    /* Scroll compact dans popover dés pour 25 dés débloqués */
+    .dp-swatches { max-height: 146px; overflow-y: auto; padding: 2px; }
+    .dp-zoom-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line); background: rgba(255, 244, 224, 0.07); color: var(--brass-bright);
+      width: 24px; height: 24px; border-radius: 50%; cursor: pointer; flex-shrink: 0; padding: 0;
+    }
+    .dp-zoom-btn svg { width: 13px; height: 13px; }
+
+    /* Carrousel scrollable des 16 mondes du Mode Histoire */
+    .world-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .world-count-lbl { font-size: 0.72rem; font-weight: 700; color: var(--brass-bright); font-variant-numeric: tabular-nums; }
+    .world-carousel-wrap { position: relative; display: flex; align-items: center; gap: 6px; }
+    .carousel-arrow {
+      flex-shrink: 0; width: 30px; height: 64px; border-radius: 10px;
+      border: 1px solid var(--line); background: rgba(0, 0, 0, 0.42);
+      color: var(--brass-bright); font-size: 1.25rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0;
+    }
+    .carousel-arrow:active { background: rgba(212, 175, 55, 0.22); }
+    .carousel-arrow:disabled { opacity: 0.28; cursor: default; }
+    .world-strip.carousel {
+      flex: 1 1 auto; display: flex; flex-wrap: nowrap; gap: 8px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 4px 2px;
+    }
+    .world-strip.carousel::-webkit-scrollbar { display: none; }
+    .world-strip.carousel .world-card { flex: 0 0 148px; scroll-snap-align: center; }
+    .world-strip.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 8px; max-height: 224px; overflow-y: auto; padding: 2px; }
+    .carousel-dots { display: flex; justify-content: center; align-items: center; gap: 5px; flex-wrap: wrap; padding-top: 2px; }
+    .c-dot {
+      width: 6px; height: 6px; border-radius: 999px; border: 0; padding: 0; cursor: pointer;
+      background: rgba(255, 255, 255, 0.2); transition: all 0.16s ease;
+    }
+    .c-dot.done { background: rgba(123, 224, 162, 0.65); }
+    .c-dot.active { width: 16px; background: var(--brass-bright); }
+
+    /* Indices cliquables d'aperçu 3D en grand */
+    .world-preview-wrap { cursor: pointer; position: relative; transition: border-color 0.15s ease, transform 0.14s ease; }
+    .world-preview-wrap:hover, .world-preview-wrap:active { border-color: var(--brass-bright); transform: scale(1.015); }
+    .zoom-chip {
+      position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(0, 0, 0, 0.68); border: 1px solid rgba(244, 216, 124, 0.55);
+      color: var(--brass-bright); display: flex; align-items: center; justify-content: center; pointer-events: none;
+    }
+    .zoom-chip svg { width: 10px; height: 10px; }
+    .dice-thumb-wrap { position: relative; flex-shrink: 0; cursor: pointer; border-radius: 10px; transition: transform 0.14s ease; }
+    .dice-thumb-wrap:active { transform: scale(0.95); }
+    .dice-thumb-wrap .zoom-chip { top: -2px; right: -2px; width: 16px; height: 16px; }
+    .wd-world-dice-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mini-inspect-btn {
+      border: 1px solid var(--line); background: rgba(14, 8, 5, 0.72); color: var(--ivory);
+      border-radius: 999px; padding: 3px 9px; font-size: 0.64rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .mini-inspect-btn:active { border-color: var(--brass-bright); color: var(--brass-bright); }
+
+    /* Modal Inspecteur 3D en grand */
+    .inspector-stage {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      width: 100%; padding: 8px 0;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, rgba(12, 7, 4, 0.65) 68%, rgba(0, 0, 0, 0.2) 100%);
+      border-radius: 16px; border: 1px solid var(--line-soft);
+    }
+    #previewDieCanvas { width: min(260px, 72vw); height: min(260px, 72vw); touch-action: none; cursor: grab; display: block; }
+    #previewDieCanvas:active { cursor: grabbing; }
+    .insp-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px;
+      border-radius: 50%; border: 1px solid var(--line); background: rgba(18, 10, 6, 0.78);
+      color: var(--brass-bright); font-size: 1.25rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; padding: 0;
+    }
+    .insp-nav.prev { left: 8px; }
+    .insp-nav.next { right: 8px; }
+    .insp-faces { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .insp-face-btn {
+      min-width: 34px; height: 30px; border-radius: 8px; border: 1px solid var(--line-soft);
+      background: rgba(255, 244, 224, 0.06); color: var(--ivory); font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    .insp-face-btn.active { border-color: var(--brass-bright); background: rgba(212, 175, 55, 0.24); color: var(--brass-bright); }
+    .insp-meta { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .insp-chip { font-size: 0.66rem; font-weight: 700; color: var(--muted); padding: 3px 9px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line-soft); }
+    .insp-chip.ok { color: var(--ok); border-color: rgba(123, 224, 162, 0.38); }
+    .insp-chip.gold { color: var(--brass-bright); border-color: rgba(244, 216, 124, 0.42); }
+    .insp-hint { font-size: 0.64rem; color: var(--muted); text-align: center; }
+    .insp-tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 480px) {
+      .world-strip.carousel .world-card { flex: 0 0 132px; }
+      .carousel-arrow { width: 26px; height: 58px; }
+      .bracket-wrap { grid-template-columns: repeat(3, 138px); gap: 7px; }
+    }
   </style>
 </head>
 <body>
@@ -597,6 +755,8 @@
       <nav class="mode-tabs" role="tablist" aria-label="Modes de jeu">
         <button class="mode-btn active" data-mode="10" type="button">10 Manches</button>
         <button class="mode-btn" data-mode="free" type="button">Libre</button>
+        <button class="mode-btn" data-mode="giant" type="button">Gros Dés</button>
+        <button class="mode-btn" data-mode="tournament" type="button">Tournoi</button>
         <button class="mode-btn" data-mode="duel" type="button">Duel IA</button>
         <button class="mode-btn" data-mode="quest" type="button">Défis</button>
         <button class="mode-btn" data-mode="story" type="button">Histoire</button>
@@ -629,7 +789,7 @@
     <div class="story-bar" id="storyBar">
       <div class="story-bar-bg" id="storyBarBg"></div>
       <div class="story-bar-top">
-        <div class="story-world-lbl"><span id="storyWorldIcon">🌍</span><span id="storyWorldTitle">Égypte · Niv. 1/10</span></div>
+        <div class="story-world-lbl" id="storyWorldInspectTrigger" role="button" tabindex="0" title="Voir les dés de ce monde en grand" style="cursor:pointer;"><span id="storyWorldIcon">🌍</span><span id="storyWorldTitle">Égypte · Niv. 1/10</span></div>
         <div class="story-actions-mini">
           <span class="ia-mini" id="storyBossMini" style="display:none;"></span>
           <button class="swatch-trigger" id="storyDicePopoverBtn" type="button" title="Changer de dés" style="width:24px;height:24px;">
@@ -640,6 +800,27 @@
       </div>
       <div class="story-obj" id="storyObjText">Objectif : ...</div>
       <div class="story-dots" id="storyDots"></div>
+    </div>
+
+    <!-- Barre Mode Tournoi (3 phases : Quart, Demi, Finale) -->
+    <div class="tourney-bar" id="tournamentBar">
+      <div class="tourney-top">
+        <div class="tourney-title" id="tourneyTitle">Tournoi Bronze · Quart de finale</div>
+        <button class="story-map-btn" id="openBracketBtn" type="button">Tableau</button>
+      </div>
+      <div class="tourney-scores">
+        <div class="tourney-vs">
+          <span>Vous : <strong id="tPlayerScore">0</strong></span>
+          <span style="color:var(--muted);">vs</span>
+          <span class="opp"><span id="tOppName">IA</span> : <span id="tOppScore">0</span></span>
+        </div>
+        <span style="color:var(--brass-bright);font-weight:700;white-space:nowrap;" id="tRoundLbl">1/3</span>
+      </div>
+      <div class="tourney-phases" id="tPhasePips">
+        <span class="t-phase-pip cur">Quart</span>
+        <span class="t-phase-pip">Demi</span>
+        <span class="t-phase-pip">Finale</span>
+      </div>
     </div>
 
     <!-- Plateau 3D -->
@@ -660,7 +841,12 @@
       <div class="dice-popover" id="dicePopover" aria-label="Couleur des dés">
         <div class="dp-hdr">
           <span class="dp-name" id="activeDiceLbl">Ivoire Royal</span>
-          <button class="dp-close" id="dicePopoverClose" type="button" aria-label="Fermer">×</button>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <button class="dp-zoom-btn" id="dpZoomBtn" type="button" title="Aperçu 3D en grand" aria-label="Aperçu 3D en grand">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            </button>
+            <button class="dp-close" id="dicePopoverClose" type="button" aria-label="Fermer">×</button>
+          </div>
         </div>
         <div class="dp-swatches" id="quickSwatches"></div>
         <div class="dp-footer">
@@ -713,7 +899,10 @@
         <button class="bet-opt" data-bet="250" type="button">250</button>
       </div>
       <div class="utility-strip">
-        <button class="chip-btn" id="betTriggerBtn" type="button" aria-expanded="false" aria-controls="betPopover">Mise · 0</button>
+        <div class="utility-left">
+          <button class="chip-btn" id="betTriggerBtn" type="button" aria-expanded="false" aria-controls="betPopover">Mise · 0</button>
+          <button class="chip-btn xl" id="giantToggleBtn" type="button" title="Activer les dés géants"><span class="toggle-dot"></span>Dés XL</button>
+        </div>
         <div class="rail-tools">
           <button class="chip-btn" id="sortRailBtn" type="button">Trier</button>
           <button class="chip-btn" id="autoSortToggle" type="button"><span class="toggle-dot"></span>Tri auto</button>
@@ -733,18 +922,31 @@
 
   <div class="modal-backdrop" id="mapModal">
     <div class="modal-card">
-      <div class="modal-header"><h2 class="modal-title">Tour du Monde — Mode Histoire</h2><button class="modal-close" data-close="mapModal" type="button">×</button></div>
+      <div class="modal-header"><h2 class="modal-title">Tour du Monde — 16 Mondes</h2><button class="modal-close" data-close="mapModal" type="button">×</button></div>
       <div class="modal-body">
-        <div class="world-strip" id="worldStrip"></div>
+        <div class="world-nav-bar">
+          <span class="world-count-lbl" id="worldCountLbl">Monde 1 / 16 · 0/160 niveaux</span>
+          <button class="chip-btn" id="mapViewToggleBtn" type="button">Vue grille</button>
+        </div>
+        <div class="world-carousel-wrap" id="worldCarouselWrap">
+          <button class="carousel-arrow" id="worldPrevBtn" type="button" aria-label="Monde précédent">‹</button>
+          <div class="world-strip carousel" id="worldStrip"></div>
+          <button class="carousel-arrow" id="worldNextBtn" type="button" aria-label="Monde suivant">›</button>
+        </div>
+        <div class="carousel-dots" id="worldCarouselDots"></div>
         <div class="world-detail" id="worldDetailBox">
           <div class="wd-flag-banner" id="wdFlagBanner"></div>
           <div class="world-detail-hdr">
-            <div style="flex:1;min-width:180px;">
+            <div style="flex:1;min-width:170px;">
               <h3 id="wdName" style="font-family:var(--font-serif);color:var(--brass-bright);margin:0 0 2px;font-size:1.15rem;text-shadow:0 2px 6px rgba(0,0,0,0.9);">Égypte</h3>
-              <div id="wdSub" style="font-size:0.74rem;color:#f3e8d2;text-shadow:0 1px 4px rgba(0,0,0,0.95);">Sables du Nil</div>
+              <div id="wdSub" style="font-size:0.74rem;color:#f3e8d2;text-shadow:0 1px 4px rgba(0,0,0,0.95);margin-bottom:5px;">Sables du Nil</div>
+              <div class="wd-world-dice-row">
+                <button class="mini-inspect-btn" id="wdInspectWorldBtn" type="button">Voir dé du monde</button>
+              </div>
             </div>
-            <div class="world-preview-wrap">
-              <canvas id="wdDieCanvas" width="112" height="112" style="width:52px;height:52px;"></canvas>
+            <div class="world-preview-wrap" id="wdPreviewWrap" role="button" tabindex="0" title="Cliquer pour voir le dé en grand">
+              <span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span>
+              <canvas id="wdDieCanvas" width="112" height="112" style="width:54px;height:54px;"></canvas>
               <div>
                 <div id="wdDieName" style="font-size:0.76rem;font-weight:700;color:var(--brass-bright);">Scarabée d'Or</div>
                 <div id="wdDieState" style="font-size:0.62rem;color:var(--muted);">🔒 10/10 requis</div>
@@ -783,8 +985,8 @@
       <div class="modal-body">
         <div class="subtabs">
           <button class="subtab active" data-coltab="classic" type="button">Dés (9)</button>
-          <button class="subtab" data-coltab="exclusive" type="button">Exclusifs Histoire (8)</button>
-          <button class="subtab" data-coltab="felts" type="button">Tapis (11)</button>
+          <button class="subtab" data-coltab="exclusive" type="button">Exclusifs Histoire (16)</button>
+          <button class="subtab" data-coltab="felts" type="button">Tapis (19)</button>
         </div>
         <div id="colClassicPane"><div class="dice-grid" id="diceGridClassic"></div></div>
         <div id="colExclusivePane" style="display:none;"><div class="dice-grid" id="diceGridExclusive"></div></div>
@@ -833,6 +1035,10 @@
             <button class="q-tile" id="setFacesBtn" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.2" fill="currentColor"></circle><circle cx="15" cy="15" r="1.2" fill="currentColor"></circle></svg>
               <span>Points</span>
+            </button>
+            <button class="q-tile" id="setGiantBtn" type="button" style="grid-column: span 3; flex-direction: row; padding: 9px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="8" cy="8" r="1.6" fill="currentColor"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor"></circle><circle cx="16" cy="16" r="1.6" fill="currentColor"></circle></svg>
+              <span>Mode Gros Dés (XL) : OFF</span>
             </button>
           </div>
         </div>
@@ -929,6 +1135,39 @@
     </div>
   </div>
 
+  <!-- Modale Tournoi (3 phases : Quart, Demi, Finale) -->
+  <div class="modal-backdrop" id="tournamentModal">
+    <div class="modal-card">
+      <div class="modal-header"><h2 class="modal-title" id="tourneyModalTitle">Tournois — 3 Phases</h2><button class="modal-close" data-close="tournamentModal" type="button">×</button></div>
+      <div class="modal-body" id="tourneyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modale Inspecteur 3D en grand -->
+  <div class="modal-backdrop" id="dicePreviewModal">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="inspTitle">Aperçu 3D</h2>
+        <button class="modal-close" data-close="dicePreviewModal" type="button">×</button>
+      </div>
+      <div class="modal-body" style="gap:10px;">
+        <div class="insp-tabs" id="inspTabs" style="display:none;"></div>
+        <div class="inspector-stage">
+          <button class="insp-nav prev" id="inspPrevBtn" type="button" aria-label="Dé précédent">‹</button>
+          <canvas id="previewDieCanvas" width="520" height="520"></canvas>
+          <button class="insp-nav next" id="inspNextBtn" type="button" aria-label="Dé suivant">›</button>
+        </div>
+        <div class="insp-hint">Glissez sur le dé pour le faire tourner en 3D · Touchez une face ci-dessous</div>
+        <div class="insp-faces" id="inspFaces"></div>
+        <div class="insp-meta" id="inspMeta"></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn-secondary" id="inspSpinBtn" type="button" style="flex:0.75;min-height:42px;font-size:0.8rem;">Pause</button>
+          <button class="btn-primary" id="inspActionBtn" type="button" style="flex:1.4;min-height:42px;font-size:0.88rem;">Équiper</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       "use strict";
@@ -1014,6 +1253,77 @@
               `<path d="M0 58 Q60 34 114 54 T180 42 L180 68 Q128 84 68 62 T0 76 Z" fill="#78e8ff" opacity="0.34"/>` +
               `<path d="M62 0 V100 M0 50 H180" stroke="#e4fbff" stroke-width="10" opacity="0.28"/>` +
               `<path d="M62 0 V100 M0 50 H180" stroke="#7bf0c8" stroke-width="4" opacity="0.5"/>`
+            );
+          case "brazil":
+            return wrap(
+              `<rect width="180" height="100" fill="#009c3b"/>` +
+              `<polygon points="90,10 166,50 90,90 14,50" fill="#ffdf00"/>` +
+              `<circle cx="90" cy="50" r="22" fill="#002776"/>` +
+              `<path d="M68 46 Q90 36 112 52" fill="none" stroke="#ffffff" stroke-width="5"/>` +
+              `<g fill="#ffffff"><circle cx="82" cy="56" r="1.4"/><circle cx="92" cy="60" r="1.6"/><circle cx="99" cy="54" r="1.3"/><circle cx="88" cy="40" r="1.2"/></g>`
+            );
+          case "mexico":
+            return wrap(
+              `<rect width="60" height="100" fill="#006847"/>` +
+              `<rect x="60" width="60" height="100" fill="#ffffff"/>` +
+              `<rect x="120" width="60" height="100" fill="#ce1126"/>` +
+              `<circle cx="90" cy="50" r="14" fill="none" stroke="#8a5a18" stroke-width="3"/>` +
+              `<path d="M78 52 Q90 36 102 52 Z" fill="#c98e22"/><circle cx="90" cy="48" r="4" fill="#6b3e12"/>`
+            );
+          case "greece": {
+            let gStr = "";
+            for (let i = 0; i < 9; i++) {
+              gStr += `<rect y="${(i * 100 / 9).toFixed(2)}" width="180" height="${(100 / 9 + 0.3).toFixed(2)}" fill="${i % 2 === 0 ? "#0d5eaf" : "#f5f9ff"}"/>`;
+            }
+            return wrap(
+              `${gStr}<rect width="62" height="55.6" fill="#0d5eaf"/>` +
+              `<rect x="25" width="12" height="55.6" fill="#f5f9ff"/>` +
+              `<rect y="21.8" width="62" height="12" fill="#f5f9ff"/>`
+            );
+          }
+          case "india": {
+            let spokes = "";
+            for (let i = 0; i < 12; i++) {
+              const a = (i * Math.PI) / 6;
+              spokes += `<line x1="90" y1="50" x2="${(90 + Math.cos(a)*12).toFixed(1)}" y2="${(50 + Math.sin(a)*12).toFixed(1)}" stroke="#000080" stroke-width="1.3"/>`;
+            }
+            return wrap(
+              `<rect width="180" height="34" fill="#ff9933"/>` +
+              `<rect y="33" width="180" height="34" fill="#ffffff"/>` +
+              `<rect y="66" width="180" height="34" fill="#138808"/>` +
+              `<circle cx="90" cy="50" r="12.5" fill="none" stroke="#000080" stroke-width="2.4"/>${spokes}`
+            );
+          }
+          case "uk":
+            return wrap(
+              `<rect width="180" height="100" fill="#012169"/>` +
+              `<path d="M0 0 L180 100 M180 0 L0 100" stroke="#ffffff" stroke-width="20"/>` +
+              `<path d="M0 0 L180 100 M180 0 L0 100" stroke="#c8102e" stroke-width="9"/>` +
+              `<path d="M90 0 V100 M0 50 H180" stroke="#ffffff" stroke-width="28"/>` +
+              `<path d="M90 0 V100 M0 50 H180" stroke="#c8102e" stroke-width="16"/>`
+            );
+          case "canada":
+            return wrap(
+              `<rect width="45" height="100" fill="#d80621"/>` +
+              `<rect x="45" width="90" height="100" fill="#ffffff"/>` +
+              `<rect x="135" width="45" height="100" fill="#d80621"/>` +
+              `<polygon points="90,18 96,35 108,32 103,46 116,49 102,60 105,67 92,65 92,82 88,82 88,65 75,67 78,60 64,49 77,46 72,32 84,35" fill="#d80621"/>`
+            );
+          case "pirate":
+            return wrap(
+              `<defs><linearGradient id="prg_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14191f"/><stop offset="60%" stop-color="#3a1618"/><stop offset="100%" stop-color="#12282d"/></linearGradient></defs>` +
+              `<rect width="180" height="100" fill="url(#prg_${uid})"/>` +
+              `<circle cx="90" cy="50" r="28" fill="none" stroke="#e6b84c" stroke-width="3" opacity="0.68"/>` +
+              `<polygon points="90,18 95,45 122,50 95,55 90,82 85,55 58,50 85,45" fill="#f0c85c" opacity="0.82"/>` +
+              `<path d="M72 32 L108 68 M108 32 L72 68" stroke="#f5efe0" stroke-width="2.4" opacity="0.55"/>`
+            );
+          case "atlantis":
+            return wrap(
+              `<defs><linearGradient id="atg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#074b63"/><stop offset="55%" stop-color="#0c2a4a"/><stop offset="100%" stop-color="#051329"/></linearGradient></defs>` +
+              `<rect width="180" height="100" fill="url(#atg_${uid})"/>` +
+              `<circle cx="90" cy="52" r="32" fill="none" stroke="#5cf0df" stroke-width="2.5" opacity="0.55"/>` +
+              `<path d="M90 18 V82 M72 32 V46 Q72 56 90 56 Q108 56 108 46 V32" fill="none" stroke="#9bfae8" stroke-width="4.2" stroke-linecap="round"/>` +
+              `<g fill="#c9fff8" opacity="0.7"><circle cx="34" cy="30" r="3"/><circle cx="46" cy="68" r="2.2"/><circle cx="144" cy="28" r="2.6"/><circle cx="136" cy="70" r="3.4"/></g>`
             );
           default:
             return "";
@@ -1142,6 +1452,62 @@
           worldDice: { id: "wd_nordic", name: "Pierre Givrée", category: "world", material: "gem", faceTop: "#e3f5ff", faceMid: "#a5c9de", faceBottom: "#5d859c", sideColor: "#3e5d70", bevelLight: "#ffffff", bevelDark: "#283e4d", pipColor: "#0e2b3d", pipHighlight: "#7bf0c8", borderColor: "#7bf0c8", accentColor: "#7bf0c8", motif: null },
           exclusiveDice: { id: "ex_nordic", name: "Runes Boréales", category: "exclusive", worldId: "nordic", material: "gem", faceTop: "#28618c", faceMid: "#13324f", faceBottom: "#081726", sideColor: "#040d17", bevelLight: "#7ef5c6", bevelDark: "#1d6b4f", pipColor: "#e8fbff", pipHighlight: "#7ef5c6", borderColor: "#7bf0c8", accentColor: "#7ef5c6", motif: "nordic", unlockText: "Nordique 10/10" },
           ambient: { color: "#b8f2ff", count: 20, mode: "snow" }
+        },
+        {
+          id: "brazil", name: "Brésil", icon: "◈", sub: "Carnaval & Amazonie", boss: "Roi de Rio", iaLvl: "clever", scale: 1.38,
+          felt: { id: "felt_brazil", name: "Tapis Brésil", mid: "#134d2c", trim: "#f5d43d", woodA: "#523216", woodB: "#180d05", swatch: "linear-gradient(135deg,#1d7d47,#0b2b18)" },
+          worldDice: { id: "wd_brazil", name: "Émeraude de Rio", category: "world", material: "gem", faceTop: "#5ef29d", faceMid: "#129c52", faceBottom: "#08522a", sideColor: "#06361c", bevelLight: "#ffe666", bevelDark: "#042413", pipColor: "#fff29e", pipHighlight: "#4da8ff", borderColor: "#f5d43d", accentColor: "#f5d43d", motif: null },
+          exclusiveDice: { id: "ex_brazil", name: "Plume de Rio", category: "exclusive", worldId: "brazil", material: "gem", faceTop: "#2891ff", faceMid: "#0d4ab5", faceBottom: "#062361", sideColor: "#0a4f25", bevelLight: "#ffe96b", bevelDark: "#063016", pipColor: "#ffeb78", pipHighlight: "#6bffb3", borderColor: "#f5d43d", accentColor: "#ffdf40", motif: "brazil", unlockText: "Brésil 10/10" },
+          ambient: { color: "#ffe359", count: 16, mode: "ember" }
+        },
+        {
+          id: "mexico", name: "Mexique", icon: "✺", sub: "Cité du Soleil", boss: "El Mariachi d'Or", iaLvl: "clever", scale: 1.4,
+          felt: { id: "felt_mexico", name: "Tapis Mexique", mid: "#184237", trim: "#e8a848", woodA: "#6e2918", woodB: "#210b06", swatch: "linear-gradient(135deg,#1f6653,#0d2922)" },
+          worldDice: { id: "wd_mexico", name: "Jade Maya", category: "world", material: "gem", faceTop: "#5cd1a8", faceMid: "#1e7a5d", faceBottom: "#0d4231", sideColor: "#08291f", bevelLight: "#ffcb75", bevelDark: "#051a14", pipColor: "#fff0cc", pipHighlight: "#ff5c4d", borderColor: "#e8a848", accentColor: "#e8a848", motif: null },
+          exclusiveDice: { id: "ex_mexico", name: "Calendrier Aztèque", category: "exclusive", worldId: "mexico", material: "metal", faceTop: "#c47d2b", faceMid: "#7d4512", faceBottom: "#422106", sideColor: "#241103", bevelLight: "#ffd685", bevelDark: "#1a4d3c", pipColor: "#fff2cc", pipHighlight: "#5ef2c1", borderColor: "#f5be58", accentColor: "#ffd685", motif: "mexico", unlockText: "Mexique 10/10" },
+          ambient: { color: "#ffb85c", count: 16, mode: "ember" }
+        },
+        {
+          id: "greece", name: "Grèce", icon: "Ω", sub: "Mer Égée", boss: "Oracle de Delphes", iaLvl: "clever", scale: 1.42,
+          felt: { id: "felt_greece", name: "Tapis Grèce", mid: "#123e6b", trim: "#d9e8fa", woodA: "#3c424d", woodB: "#10141c", swatch: "linear-gradient(135deg,#1b61a8,#0a2442)" },
+          worldDice: { id: "wd_greece", name: "Azur d'Athènes", category: "world", material: "ivory", faceTop: "#ffffff", faceMid: "#e3eefc", faceBottom: "#a3c0e3", sideColor: "#14539c", bevelLight: "#ffffff", bevelDark: "#0b3161", pipColor: "#0c3d78", pipHighlight: "#d4af37", borderColor: "#9cc7f7", accentColor: "#1a6ac4", motif: null },
+          exclusiveDice: { id: "ex_greece", name: "Méandre d'Olympe", category: "exclusive", worldId: "greece", material: "ivory", faceTop: "#2f7ee0", faceMid: "#134e9c", faceBottom: "#0a2a5c", sideColor: "#071d40", bevelLight: "#ffffff", bevelDark: "#b5d4f7", pipColor: "#f7fbff", pipHighlight: "#ffe185", borderColor: "#dcebff", accentColor: "#f0f7ff", motif: "greece", unlockText: "Grèce 10/10" },
+          ambient: { color: "#d6ecff", count: 14, mode: "drift" }
+        },
+        {
+          id: "india", name: "Inde", icon: "❁", sub: "Palais de Jaipur", boss: "Maharaja Arjun", iaLvl: "master", scale: 1.45,
+          felt: { id: "felt_india", name: "Tapis Inde", mid: "#5c2214", trim: "#ffaa33", woodA: "#42162d", woodB: "#17060f", swatch: "linear-gradient(135deg,#99381f,#3b1109)" },
+          worldDice: { id: "wd_india", name: "Safran Royal", category: "world", material: "metal", faceTop: "#ffd178", faceMid: "#e6851c", faceBottom: "#944606", sideColor: "#632d03", bevelLight: "#fff0bf", bevelDark: "#3d1b02", pipColor: "#421024", pipHighlight: "#138808", borderColor: "#ffcb59", accentColor: "#ffffff", motif: null },
+          exclusiveDice: { id: "ex_india", name: "Lotus du Taj", category: "exclusive", worldId: "india", material: "gem", faceTop: "#cf3a6c", faceMid: "#821840", faceBottom: "#420920", sideColor: "#290414", bevelLight: "#ffc466", bevelDark: "#5e2903", pipColor: "#fff0bd", pipHighlight: "#6effb0", borderColor: "#ffbe4f", accentColor: "#ffd980", motif: "india", unlockText: "Inde 10/10" },
+          ambient: { color: "#ffc266", count: 16, mode: "sparkle" }
+        },
+        {
+          id: "uk", name: "Royaume-Uni", icon: "♛", sub: "Couronne de Londres", boss: "Lord Trafalgar", iaLvl: "master", scale: 1.47,
+          felt: { id: "felt_uk", name: "Tapis Londres", mid: "#152447", trim: "#e6c870", woodA: "#471a21", woodB: "#140609", swatch: "linear-gradient(135deg,#213870,#0b1329)" },
+          worldDice: { id: "wd_uk", name: "Velours de Londres", category: "world", material: "ivory", faceTop: "#f5f7fc", faceMid: "#d9dfeb", faceBottom: "#9ea9c2", sideColor: "#8f1926", bevelLight: "#ffffff", bevelDark: "#540c14", pipColor: "#0e2252", pipHighlight: "#b81d2c", borderColor: "#e6c870", accentColor: "#b81d2c", motif: null },
+          exclusiveDice: { id: "ex_uk", name: "Couronne Royale", category: "exclusive", worldId: "uk", material: "metal", faceTop: "#ba273c", faceMid: "#781022", faceBottom: "#3d0510", sideColor: "#0b1e4d", bevelLight: "#ffe394", bevelDark: "#06112e", pipColor: "#fff4cf", pipHighlight: "#ffda70", borderColor: "#f0cc69", accentColor: "#ffe082", motif: "uk", unlockText: "Royaume-Uni 10/10" },
+          ambient: { color: "#f5da8c", count: 12, mode: "sparkle" }
+        },
+        {
+          id: "canada", name: "Canada", icon: "🍁", sub: "Forêts d'Érable", boss: "Trappeur du Yukon", iaLvl: "master", scale: 1.49,
+          felt: { id: "felt_canada", name: "Tapis Canada", mid: "#1a3d2e", trim: "#e85d5d", woodA: "#542a1a", woodB: "#1c0c06", swatch: "linear-gradient(135deg,#286149,#0f261c)" },
+          worldDice: { id: "wd_canada", name: "Cèdre Boréal", category: "world", material: "wood", faceTop: "#d9a275", faceMid: "#9c6238", faceBottom: "#5e361b", sideColor: "#402310", bevelLight: "#f2c8a7", bevelDark: "#2b1608", pipColor: "#fff6eb", pipHighlight: "#d80621", borderColor: "#e86868", accentColor: "#ffffff", motif: null },
+          exclusiveDice: { id: "ex_canada", name: "Érable d'Argent", category: "exclusive", worldId: "canada", material: "ivory", faceTop: "#ffffff", faceMid: "#f2eded", faceBottom: "#ccbfc0", sideColor: "#b80d22", bevelLight: "#ffffff", bevelDark: "#700614", pipColor: "#c90820", pipHighlight: "#1c1c1c", borderColor: "#e33447", accentColor: "#d80621", motif: "canada", unlockText: "Canada 10/10" },
+          ambient: { color: "#f5a6a6", count: 16, mode: "petal" }
+        },
+        {
+          id: "pirate", name: "Île aux Pirates", icon: "⚓", sub: "Crique du Trésor", boss: "Barbe-d'Acier", iaLvl: "master", scale: 1.52,
+          felt: { id: "felt_pirate", name: "Tapis Pirates", mid: "#133b42", trim: "#d9a441", woodA: "#422714", woodB: "#140a04", swatch: "linear-gradient(135deg,#1d5e69,#0a2226)" },
+          worldDice: { id: "wd_pirate", name: "Bronze des Mers", category: "world", material: "metal", faceTop: "#d4b079", faceMid: "#8f6a37", faceBottom: "#4f3718", sideColor: "#33220d", bevelLight: "#f0d4a5", bevelDark: "#1f1406", pipColor: "#171109", pipHighlight: "#ff5c4a", borderColor: "#d9a441", accentColor: "#ffdf85", motif: null },
+          exclusiveDice: { id: "ex_pirate", name: "Boussole Maudite", category: "exclusive", worldId: "pirate", material: "metal", faceTop: "#4f5663", faceMid: "#232730", faceBottom: "#0e1014", sideColor: "#080a0d", bevelLight: "#f5c453", bevelDark: "#5e410d", pipColor: "#ffe187", pipHighlight: "#6be8d8", borderColor: "#e6b44c", accentColor: "#f5c453", motif: "pirate", unlockText: "Pirates 10/10" },
+          ambient: { color: "#ffd278", count: 16, mode: "ember" }
+        },
+        {
+          id: "atlantis", name: "Atlantide", icon: "Ψ", sub: "Abysses de Corail", boss: "Poséidon Éternel", iaLvl: "master", scale: 1.55,
+          felt: { id: "felt_atlantis", name: "Tapis Atlantide", mid: "#0d3c4a", trim: "#5cf0df", woodA: "#162d47", woodB: "#050d17", swatch: "linear-gradient(135deg,#146178,#07212b)" },
+          worldDice: { id: "wd_atlantis", name: "Perle des Abysses", category: "world", material: "gem", faceTop: "#e6fffa", faceMid: "#80e0d4", faceBottom: "#2e8b8c", sideColor: "#1b5a5c", bevelLight: "#ffffff", bevelDark: "#103a3d", pipColor: "#072d38", pipHighlight: "#d4af37", borderColor: "#78ffeb", accentColor: "#ffffff", motif: null },
+          exclusiveDice: { id: "ex_atlantis", name: "Trident d'Atlantide", category: "exclusive", worldId: "atlantis", material: "gem", faceTop: "#2b90c9", faceMid: "#114d7a", faceBottom: "#06213d", sideColor: "#041326", bevelLight: "#70fff0", bevelDark: "#0b4f4a", pipColor: "#d9fffb", pipHighlight: "#ffe185", borderColor: "#5cf0df", accentColor: "#80fff2", motif: "atlantis", unlockText: "Atlantide 10/10" },
+          ambient: { color: "#80fff2", count: 20, mode: "bubble" }
         }
       ];
 
@@ -1222,6 +1588,15 @@
         { id: "q12", title: "Équilibre Impair", desc: "5 dés impairs (1, 3, 5)", rounds: 2, maxRolls: 3, type: "hand_set", set: ["all_odd"], reward: 260 }
       ];
 
+      const TOURNEY_TIERS = [
+        { id: "bronze", name: "Bronze", buyIn: 200, rounds: 3, iaLevels: ["relaxed", "clever", "clever"], semiPrize: 260, finalPrize: 480, winPrize: 950 },
+        { id: "silver", name: "Argent", buyIn: 500, rounds: 3, iaLevels: ["clever", "clever", "master"], semiPrize: 700, finalPrize: 1350, winPrize: 2600 },
+        { id: "gold", name: "Or Royal", buyIn: 1000, rounds: 3, iaLevels: ["clever", "master", "master"], semiPrize: 1500, finalPrize: 3000, winPrize: 6000 }
+      ];
+      const TOURNEY_NAMES = ["Lucie", "Marco", "Sofia", "Victor", "Chloé", "Enzo", "Nadia", "Théo", "Amine", "Camille", "Bastien", "Inès", "Kévin", "Laura"];
+      const PHASE_LABELS = ["Quart de finale", "Demi-finale", "Finale"];
+      const getTier = (id) => TOURNEY_TIERS.find((t) => t.id === id) || TOURNEY_TIERS[0];
+
       function defaultStory() {
         const s = {};
         WORLDS.forEach((w) => { s[w.id] = { stars: Array(10).fill(0), rewardClaimed: false }; });
@@ -1232,6 +1607,8 @@
         return {
           totalScore: 0, totalRolls: 0, gamesPlayed: 0, bestScore10: 0, bestScoreFree: 0,
           duelWins: 0, duelLosses: 0, chips: 1000,
+          bestScoreGiant: 0, giantDiceEnabled: false,
+          tourneyWins: 0, tourneyFinals: 0, tourneySemis: 0, activeTournament: null,
           handCounts: {
             high_card: 0, pair: 0, two_pair: 0, three_kind: 0,
             all_odd: 0, all_even: 0,
@@ -1268,7 +1645,8 @@
             ...b, ...p, story: mergedStory,
             handCounts: { ...b.handCounts, ...(p.handCounts || {}) },
             unlockedDiceIds: [...new Set([...baseUnlocked, ...(Array.isArray(p.unlockedDiceIds) ? p.unlockedDiceIds : [])])],
-            completedQuests: Array.isArray(p.completedQuests) ? p.completedQuests : []
+            completedQuests: Array.isArray(p.completedQuests) ? p.completedQuests : [],
+            activeTournament: (p.activeTournament && p.activeTournament.bracket && p.activeTournament.tierId) ? p.activeTournament : null
           };
         } catch { return b; }
       }
@@ -1279,6 +1657,8 @@
       let mode = "10";
       let storyWorldId = state.lastStoryWorld || "egypt";
       let storyLevelNum = 1, storySelectedWorld = storyWorldId, storySelectedLvl = 1;
+      let storyMapViewMode = "carousel";
+      let tourneyMatchMaxRounds = 3, tourneySuddenDeath = false;
 
       const getWorldDoneCount = (wid) => (state.story[wid]?.stars || []).filter((s) => s > 0).length;
       const getWorldStars = (wid) => (state.story[wid]?.stars || []).reduce((a, b) => a + b, 0);
@@ -1341,25 +1721,27 @@
         impact(intensity = 0.6, kind = "dice") {
           const c = this.ensure(); if (!c) return;
           const mat = getActiveDiceStyle().material;
-          const now = c.currentTime, vol = Math.min(0.15, Math.max(0.02, intensity * 0.12));
+          const giant = isGiantDice();
+          const pm = giant ? 0.64 : 1.0;
+          const now = c.currentTime, vol = Math.min(0.18, Math.max(0.02, intensity * (giant ? 0.16 : 0.12)));
           if (mat === "gem" && kind === "dice") {
             const o = c.createOscillator(), g = c.createGain(); o.type = "sine";
-            o.frequency.setValueAtTime(1600 + Math.random() * 480, now);
-            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol * 0.85, now + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
-            o.connect(g).connect(c.destination); o.start(now); o.stop(now + 0.095);
+            o.frequency.setValueAtTime((1600 + Math.random() * 480) * pm, now);
+            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol * 0.85, now + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, now + (giant ? 0.12 : 0.09));
+            o.connect(g).connect(c.destination); o.start(now); o.stop(now + 0.13);
           } else if (mat === "metal" && kind === "dice") {
             const o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
-            o.type = "square"; o.frequency.setValueAtTime(920 + Math.random() * 280, now); f.type = "bandpass"; f.frequency.value = 1850;
-            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol * 0.65, now + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
-            o.connect(f).connect(g).connect(c.destination); o.start(now); o.stop(now + 0.055);
+            o.type = "square"; o.frequency.setValueAtTime((920 + Math.random() * 280) * pm, now); f.type = "bandpass"; f.frequency.value = 1850 * pm;
+            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol * 0.65, now + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, now + (giant ? 0.08 : 0.05));
+            o.connect(f).connect(g).connect(c.destination); o.start(now); o.stop(now + 0.09);
           } else {
-            const base = kind === "wood" ? 160 : 390;
+            const base = (kind === "wood" ? 160 : 390) * pm;
             const o = c.createOscillator(), g = c.createGain(); o.type = "triangle";
-            o.frequency.setValueAtTime(base + Math.random() * 75, now); o.frequency.exponentialRampToValueAtTime(base * 0.5, now + 0.042);
-            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol, now + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
-            o.connect(g).connect(c.destination); o.start(now); o.stop(now + 0.055);
+            o.frequency.setValueAtTime(base + Math.random() * 65 * pm, now); o.frequency.exponentialRampToValueAtTime(base * 0.48, now + (giant ? 0.068 : 0.042));
+            g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol, now + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, now + (giant ? 0.08 : 0.05));
+            o.connect(g).connect(c.destination); o.start(now); o.stop(now + 0.09);
           }
-          if (intensity > 0.68 && kind === "wood") this.vib(12);
+          if (intensity > 0.62 && kind === "wood") this.vib(giant ? 20 : 12);
         },
         rail(held) {
           const c = this.ensure(); if (!c) return;
@@ -1483,6 +1865,26 @@
         } else if (motif === "nordic") {
           c.beginPath(); c.arc(0,0,0.68,0,Math.PI*2); c.stroke();
           c.beginPath(); c.moveTo(0,-0.78); c.lineTo(0,0.78); c.moveTo(-0.78,0); c.lineTo(0.78,0); c.stroke();
+        } else if (motif === "brazil") {
+          c.beginPath(); c.moveTo(0,-0.76); c.lineTo(0.76,0); c.lineTo(0,0.76); c.lineTo(-0.76,0); c.closePath(); c.stroke();
+          c.beginPath(); c.arc(0,0,0.34,0,Math.PI*2); c.stroke();
+        } else if (motif === "mexico") {
+          c.beginPath(); c.arc(0,0,0.66,0,Math.PI*2); c.stroke();
+          for (let i=0;i<8;i++) { const a=i*Math.PI/4; c.beginPath(); c.moveTo(Math.cos(a)*0.34,Math.sin(a)*0.34); c.lineTo(Math.cos(a)*0.78,Math.sin(a)*0.78); c.stroke(); }
+        } else if (motif === "greece") {
+          c.beginPath(); c.arc(0,-0.06,0.46,Math.PI*0.78,Math.PI*0.22); c.stroke();
+          c.beginPath(); c.moveTo(-0.66,0.48); c.lineTo(-0.24,0.48); c.moveTo(0.24,0.48); c.lineTo(0.66,0.48); c.stroke();
+        } else if (motif === "india") {
+          for (let i=0;i<8;i++) { const a=i*Math.PI/4; c.save(); c.rotate(a); c.beginPath(); c.ellipse(0,-0.46,0.12,0.28,0,0,Math.PI*2); c.stroke(); c.restore(); }
+        } else if (motif === "uk") {
+          c.beginPath(); c.moveTo(-0.62,0.46); c.lineTo(-0.68,-0.24); c.lineTo(-0.28,0.12); c.lineTo(0,-0.48); c.lineTo(0.28,0.12); c.lineTo(0.68,-0.24); c.lineTo(0.62,0.46); c.closePath(); c.stroke();
+        } else if (motif === "canada") {
+          c.beginPath(); c.moveTo(0,-0.74); c.lineTo(0.18,-0.28); c.lineTo(0.56,-0.34); c.lineTo(0.36,0.06); c.lineTo(0.66,0.2); c.lineTo(0.18,0.46); c.lineTo(0.06,0.46); c.lineTo(0.06,0.76); c.lineTo(-0.06,0.76); c.lineTo(-0.06,0.46); c.lineTo(-0.18,0.46); c.lineTo(-0.66,0.2); c.lineTo(-0.36,0.06); c.lineTo(-0.56,-0.34); c.lineTo(-0.18,-0.28); c.closePath(); c.fill();
+        } else if (motif === "pirate") {
+          c.beginPath(); c.arc(0,0,0.46,0,Math.PI*2); c.stroke();
+          c.beginPath(); c.moveTo(0,-0.76); c.lineTo(0.14,-0.14); c.lineTo(0.76,0); c.lineTo(0.14,0.14); c.lineTo(0,0.76); c.lineTo(-0.14,0.14); c.lineTo(-0.76,0); c.lineTo(-0.14,-0.14); c.closePath(); c.fill();
+        } else if (motif === "atlantis") {
+          c.beginPath(); c.moveTo(0,-0.74); c.lineTo(0,0.74); c.moveTo(-0.46,-0.46); c.lineTo(-0.46,0.02); c.quadraticCurveTo(0,0.28,0.46,0.02); c.lineTo(0.46,-0.46); c.stroke();
         }
         c.restore();
       }
@@ -1737,7 +2139,8 @@
 
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
-      let viewW = 600, viewH = 400, framePad = 14, railH = 70, dieSize = 52;
+      let viewW = 600, viewH = 400, framePad = 14, railH = 70, dieSize = 52, normalDieSize = 52;
+      const isGiantDice = () => mode === "giant" || !!state.giantDiceEnabled;
       let playBounds = { left: 14, top: 14, right: 586, bottom: 300 };
       let railRect = { left: 14, top: 308, right: 586, bottom: 386 };
       let feltPattern = null, feltPatternId = null;
@@ -1774,7 +2177,8 @@
         const cfg = mode === "story" ? getWorld(storyWorldId).ambient : null;
         if (!cfg) return;
         for (let i = 0; i < cfg.count; i++) {
-          ambientDots.push({ x: Math.random(), y: Math.random(), vx: (Math.random()-0.5)*0.03, vy: (cfg.mode==="petal"||cfg.mode==="snow") ? 0.035+Math.random()*0.03 : (Math.random()-0.5)*0.02, r: 1.5+Math.random()*2.6, ph: Math.random()*6.28, color: cfg.color, mode: cfg.mode });
+          const vy = (cfg.mode==="petal"||cfg.mode==="snow") ? 0.035+Math.random()*0.03 : (cfg.mode==="bubble"||cfg.mode==="ember") ? -(0.032+Math.random()*0.032) : (Math.random()-0.5)*0.02;
+          ambientDots.push({ x: Math.random(), y: Math.random(), vx: (Math.random()-0.5)*0.028, vy, r: 1.5+Math.random()*2.6, ph: Math.random()*6.28, color: cfg.color, mode: cfg.mode });
         }
       }
 
@@ -1786,10 +2190,75 @@
       }
       function getRailSlotPos(slotIdx) {
         const gap = 8, innerW = railRect.right - railRect.left - 20;
-        const s = Math.min(dieSize * 0.92, (innerW - gap * 4) / 5);
+        const s = Math.min(normalDieSize * 0.94, (innerW - gap * 4) / 5);
         const totalW = s * 5 + gap * 4;
         const startX = railRect.left + (railRect.right - railRect.left - totalW) / 2 + s / 2;
         return { x: startX + slotIdx * (s + gap), y: railRect.top + (railRect.bottom - railRect.top) / 2, size: s };
+      }
+
+      function computeDieSize() {
+        const pw = Math.max(200, playBounds.right - playBounds.left);
+        const ph = Math.max(140, playBounds.bottom - playBounds.top);
+        if (isGiantDice()) {
+          return Math.round(Math.min(106, Math.min(pw * 0.285, ph * 0.34, normalDieSize * 1.72)));
+        }
+        return normalDieSize;
+      }
+
+      function layoutDiceOnFelt(onlyFree = false) {
+        const cx = (playBounds.left + playBounds.right) / 2;
+        const cy = (playBounds.top + playBounds.bottom) / 2;
+        const pw = playBounds.right - playBounds.left;
+        const ph = playBounds.bottom - playBounds.top;
+        const targets = onlyFree ? dice.filter((d) => !d.held) : dice;
+        if (!targets.length) return;
+        if (isGiantDice() && targets.length >= 4) {
+          const topRow = targets.slice(0, Math.ceil(targets.length / 2));
+          const botRow = targets.slice(Math.ceil(targets.length / 2));
+          const rowGap = Math.min(dieSize * 1.05, ph * 0.26);
+          const placeRow = (arr, ry) => {
+            const sp = Math.min(dieSize * 1.18, (pw - dieSize * 1.1) / Math.max(1, arr.length - 1));
+            arr.forEach((d, idx) => { d.x = cx + (idx - (arr.length - 1) / 2) * sp; d.y = ry; });
+          };
+          placeRow(topRow, cy - rowGap * 0.56);
+          placeRow(botRow, cy + rowGap * 0.56);
+        } else {
+          const spread = Math.min(dieSize * 1.24, (pw - dieSize * 1.1) / Math.max(1, targets.length));
+          targets.forEach((d, i) => { d.x = cx + (i - (targets.length - 1) / 2) * spread; d.y = cy; });
+        }
+        const h = dieSize * (isGiantDice() ? 0.55 : 0.6);
+        targets.forEach((d) => {
+          d.x = Math.min(playBounds.right - h, Math.max(playBounds.left + h, d.x));
+          d.y = Math.min(playBounds.bottom - h, Math.max(playBounds.top + h, d.y));
+        });
+      }
+
+      function refreshDiceScale() {
+        dieSize = computeDieSize();
+        const free = dice.filter((d) => !d.held);
+        const h = dieSize * (isGiantDice() ? 0.55 : 0.6);
+        free.forEach((d) => {
+          d.x = Math.min(playBounds.right - h, Math.max(playBounds.left + h, d.x));
+          d.y = Math.min(playBounds.bottom - h, Math.max(playBounds.top + h, d.y));
+        });
+        const minDist = dieSize * (isGiantDice() ? 1.10 : 1.16);
+        for (let pass = 0; pass < 4; pass++) {
+          for (let i = 0; i < free.length; i++) {
+            for (let j = i + 1; j < free.length; j++) {
+              const a = free[i], b = free[j];
+              const dx = (b.x - a.x) || 1, dy = (b.y - a.y) || 0.5;
+              const dist = Math.hypot(dx, dy) || 0.001;
+              if (dist < minDist) {
+                const nx = dx / dist, ny = dy / dist, ov = (minDist - dist) / 2;
+                a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+              }
+            }
+          }
+          free.forEach((d) => {
+            d.x = Math.min(playBounds.right - h, Math.max(playBounds.left + h, d.x));
+            d.y = Math.min(playBounds.bottom - h, Math.max(playBounds.top + h, d.y));
+          });
+        }
       }
 
       function resizeCanvas() {
@@ -1799,17 +2268,13 @@
         canvas.width = Math.round(viewW * dpr); canvas.height = Math.round(viewH * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         framePad = Math.max(8, Math.min(14, viewW * 0.02));
-        dieSize = Math.max(40, Math.min(62, Math.min(viewW / 7.4, viewH / 5.0)));
-        railH = Math.max(52, dieSize + 14);
+        normalDieSize = Math.max(40, Math.min(62, Math.min(viewW / 7.4, viewH / 5.0)));
+        railH = Math.max(52, normalDieSize + 14);
         playBounds = { left: framePad, top: framePad, right: viewW - framePad, bottom: viewH - framePad - railH - 8 };
         railRect = { left: framePad, top: playBounds.bottom + 8, right: viewW - framePad, bottom: viewH - framePad };
-        dice.forEach((d, i) => {
-          if (d.x === 0 && d.y === 0) {
-            const cx = (playBounds.left + playBounds.right) / 2, cy = (playBounds.top + playBounds.bottom) / 2;
-            const spread = Math.min(dieSize * 1.25, (playBounds.right - playBounds.left - dieSize) / 5);
-            d.x = cx + (i - 2) * spread; d.y = cy;
-          }
-        });
+        dieSize = computeDieSize();
+        if (dice.every((d) => d.x === 0 && d.y === 0)) layoutDiceOnFelt(false);
+        else refreshDiceScale();
       }
 
       function roundRect(c, x, y, w, h, r) {
@@ -1854,12 +2319,20 @@
         ctx.save(); ctx.fillStyle = felt.trim || "#d4af37"; ctx.globalAlpha = 0.10;
         ctx.font = `700 ${Math.max(18, Math.min(28, pw*0.05))}px Georgia, serif`;
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(mode === "story" ? getWorld(storyWorldId).name.toUpperCase() : "POKER", playBounds.left+pw/2, playBounds.top+ph/2);
+        ctx.fillText(mode === "story" ? getWorld(storyWorldId).name.toUpperCase() : (isGiantDice() ? "POKER XL" : "POKER"), playBounds.left+pw/2, playBounds.top+ph/2);
         ctx.restore();
 
         ambientDots.forEach((p) => {
-          ctx.save(); ctx.fillStyle = p.color; ctx.globalAlpha = p.mode === "sparkle" ? (0.2 + Math.sin(p.ph)*0.2) : 0.28;
-          ctx.beginPath(); ctx.arc(playBounds.left+p.x*pw, playBounds.top+p.y*ph, p.r, 0, Math.PI*2); ctx.fill(); ctx.restore();
+          ctx.save();
+          const px = playBounds.left+p.x*pw, py = playBounds.top+p.y*ph;
+          if (p.mode === "bubble") {
+            ctx.strokeStyle = p.color; ctx.lineWidth = 1.2; ctx.globalAlpha = 0.32;
+            ctx.beginPath(); ctx.arc(px, py, p.r * 1.35, 0, Math.PI*2); ctx.stroke();
+          } else {
+            ctx.fillStyle = p.color; ctx.globalAlpha = p.mode === "sparkle" ? (0.2 + Math.sin(p.ph)*0.2) : 0.30;
+            ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI*2); ctx.fill();
+          }
+          ctx.restore();
         });
         ctx.restore();
 
@@ -1940,31 +2413,61 @@
           }
         });
 
-        const free = dice.filter((d) => !d.held), h = dieSize * 0.62;
+        const giant = isGiantDice();
+        const free = dice.filter((d) => !d.held), h = dieSize * (giant ? 0.55 : 0.62);
+        const wallRest = giant ? 0.62 : 0.68;
+        const grav = giant ? 1120 : 920;
+        const friction = giant ? 0.946 : 0.955;
         if (isRolling) rollElapsed += dt;
 
         free.forEach((d) => {
-          d.x += d.vx*dt; d.y += d.vy*dt; d.vz -= 920*dt; d.z += d.vz*dt;
-          if (d.z <= 0) { d.z = 0; if (Math.abs(d.vz) > 95) { d.vz = -d.vz*0.42; audio.impact(Math.min(1, Math.abs(d.vz)/360), "wood"); } else d.vz = 0; }
+          d.x += d.vx*dt; d.y += d.vy*dt; d.vz -= grav*dt; d.z += d.vz*dt;
+          if (d.z <= 0) {
+            d.z = 0;
+            if (Math.abs(d.vz) > 95) {
+              d.vz = -d.vz*(giant ? 0.36 : 0.42);
+              const imp = Math.min(1, Math.abs(d.vz)/360);
+              audio.impact(imp, "wood");
+              if (giant && imp > 0.45) screenShake = Math.max(screenShake, imp * 4.5);
+            } else d.vz = 0;
+          }
           if (isRolling && rollElapsed < 1.15) { d.q = qIntegrate(d.q, d.wx, d.wy, d.wz, dt); d.wx*=0.985; d.wy*=0.985; d.wz*=0.985; }
           else if (isRolling) d.q = qSlerp(d.q, d.targetQ, Math.min(1, dt * 11));
-          d.vx *= 0.955; d.vy *= 0.955;
-          if (d.x-h < playBounds.left) { d.x = playBounds.left+h; d.vx = Math.abs(d.vx)*0.68; audio.impact(0.45,"wood"); }
-          else if (d.x+h > playBounds.right) { d.x = playBounds.right-h; d.vx = -Math.abs(d.vx)*0.68; audio.impact(0.45,"wood"); }
-          if (d.y-h < playBounds.top) { d.y = playBounds.top+h; d.vy = Math.abs(d.vy)*0.68; audio.impact(0.45,"wood"); }
-          else if (d.y+h > playBounds.bottom) { d.y = playBounds.bottom-h; d.vy = -Math.abs(d.vy)*0.68; audio.impact(0.45,"wood"); }
+          d.vx *= friction; d.vy *= friction;
+          if (d.x-h < playBounds.left) { d.x = playBounds.left+h; d.vx = Math.abs(d.vx)*wallRest; audio.impact(giant ? 0.72 : 0.45,"wood"); if (giant && Math.abs(d.vx) > 120) screenShake = Math.max(screenShake, 3.2); }
+          else if (d.x+h > playBounds.right) { d.x = playBounds.right-h; d.vx = -Math.abs(d.vx)*wallRest; audio.impact(giant ? 0.72 : 0.45,"wood"); if (giant && Math.abs(d.vx) > 120) screenShake = Math.max(screenShake, 3.2); }
+          if (d.y-h < playBounds.top) { d.y = playBounds.top+h; d.vy = Math.abs(d.vy)*wallRest; audio.impact(giant ? 0.72 : 0.45,"wood"); if (giant && Math.abs(d.vy) > 120) screenShake = Math.max(screenShake, 3.2); }
+          else if (d.y+h > playBounds.bottom) { d.y = playBounds.bottom-h; d.vy = -Math.abs(d.vy)*wallRest; audio.impact(giant ? 0.72 : 0.45,"wood"); if (giant && Math.abs(d.vy) > 120) screenShake = Math.max(screenShake, 3.2); }
         });
 
-        const minDist = dieSize * 1.18;
-        for (let i = 0; i < free.length; i++) {
-          for (let j = i+1; j < free.length; j++) {
-            const a=free[i], b=free[j], dx=b.x-a.x, dy=b.y-a.y, dist=Math.hypot(dx,dy)||0.001;
-            if (dist < minDist) {
-              const nx=dx/dist, ny=dy/dist, ov=(minDist-dist)/2;
-              a.x-=nx*ov; a.y-=ny*ov; b.x+=nx*ov; b.y+=ny*ov;
-              const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
-              if (rv < 0) { const imp=-rv*0.78; a.vx-=imp*nx; a.vy-=imp*ny; b.vx+=imp*nx; b.vy+=imp*ny; if (Math.abs(rv)>65) audio.impact(Math.min(1,Math.abs(rv)/400),"dice"); }
+        const minDist = dieSize * (giant ? 1.10 : 1.18);
+        const passes = giant ? 2 : 1;
+        for (let pass = 0; pass < passes; pass++) {
+          for (let i = 0; i < free.length; i++) {
+            for (let j = i+1; j < free.length; j++) {
+              const a=free[i], b=free[j], dx=(b.x-a.x)||0.5, dy=(b.y-a.y)||0.5, dist=Math.hypot(dx,dy)||0.001;
+              if (dist < minDist) {
+                const nx=dx/dist, ny=dy/dist, ov=(minDist-dist)/2;
+                a.x-=nx*ov; a.y-=ny*ov; b.x+=nx*ov; b.y+=ny*ov;
+                if (pass === 0) {
+                  const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+                  if (rv < 0) {
+                    const imp=-rv*(giant ? 0.82 : 0.78);
+                    a.vx-=imp*nx; a.vy-=imp*ny; b.vx+=imp*nx; b.vy+=imp*ny;
+                    if (Math.abs(rv)>65) {
+                      audio.impact(Math.min(1,Math.abs(rv)/380),"dice");
+                      if (giant && Math.abs(rv) > 160) screenShake = Math.max(screenShake, 2.8);
+                    }
+                  }
+                }
+              }
             }
+          }
+          if (giant) {
+            free.forEach((d) => {
+              d.x = Math.min(playBounds.right-h, Math.max(playBounds.left+h, d.x));
+              d.y = Math.min(playBounds.bottom-h, Math.max(playBounds.top+h, d.y));
+            });
           }
         }
         if (isRolling && rollElapsed >= 1.55) finishRollNow();
@@ -1972,12 +2475,15 @@
         if (document.getElementById("mapModal").classList.contains("open")) {
           const cv = document.getElementById("wdDieCanvas"), c = cv.getContext("2d");
           c.clearRect(0,0,112,112);
-          drawDie3D(c, 56, 56, 52, qMul(qFromAxisAngle(0,1,0,previewAngle), qFromAxisAngle(1,0,0,0.5)), 0, getWorld(storySelectedWorld).exclusiveDice, {});
+          drawDie3D(c, 56, 56, 54, qMul(qFromAxisAngle(0,1,0,previewAngle), qFromAxisAngle(1,0,0,0.5)), 0, getWorld(storySelectedWorld).exclusiveDice, {});
         }
         if (document.getElementById("unlockModal").classList.contains("open") && window._unlockDie) {
           const cv = document.getElementById("unlockDieCanvas"), c = cv.getContext("2d");
           c.clearRect(0,0,220,220);
           drawDie3D(c, 110, 110, 102, qMul(qFromAxisAngle(0,1,0,previewAngle*1.2), qFromAxisAngle(1,0,0,0.48)), 0, window._unlockDie, {});
+        }
+        if (document.getElementById("dicePreviewModal").classList.contains("open") && typeof window._renderInspectorFrame === "function") {
+          window._renderInspectorFrame(dt);
         }
       }
 
@@ -1995,6 +2501,14 @@
         storyDiceModeBtn: document.getElementById("storyDiceModeBtn"),
         storyObjText: document.getElementById("storyObjText"),
         storyDots: document.getElementById("storyDots"),
+        tournamentBar: document.getElementById("tournamentBar"),
+        tourneyTitle: document.getElementById("tourneyTitle"),
+        tPlayerScore: document.getElementById("tPlayerScore"),
+        tOppName: document.getElementById("tOppName"),
+        tOppScore: document.getElementById("tOppScore"),
+        tRoundLbl: document.getElementById("tRoundLbl"),
+        tPhasePips: document.getElementById("tPhasePips"),
+        giantToggleBtn: document.getElementById("giantToggleBtn"),
         ctxRound: document.getElementById("ctxRound"),
         ctxScore: document.getElementById("ctxScore"),
         ctxBestWrap: document.getElementById("ctxBestWrap"),
@@ -2179,11 +2693,26 @@
         ui.streakPill.textContent = `×${mult}`;
 
         const isStory = mode === "story";
-        ui.contextBar.style.display = isStory ? "none" : "flex";
+        const isTourney = mode === "tournament" && !!state.activeTournament;
+        ui.contextBar.style.display = (isStory || isTourney) ? "none" : "flex";
         ui.storyBar.classList.toggle("open", isStory);
-        ui.betTriggerBtn.style.visibility = isStory ? "hidden" : "visible";
+        ui.tournamentBar.classList.toggle("open", isTourney);
+        ui.betTriggerBtn.style.visibility = (isStory || isTourney) ? "hidden" : "visible";
+        ui.betTriggerBtn.style.display = (isStory || isTourney) ? "none" : "inline-flex";
 
-        if (isStory) {
+        if (isTourney) {
+          const t = state.activeTournament;
+          const tier = getTier(t.tierId);
+          const opp = getCurrentTourneyOpponent(t);
+          ui.tourneyTitle.textContent = `Tournoi ${tier.name} · ${PHASE_LABELS[t.phase]}${tourneySuddenDeath ? " · Mort Subite" : ""}`;
+          ui.tPlayerScore.textContent = String(gameScore);
+          ui.tOppName.textContent = opp ? opp.name : "Adversaire";
+          ui.tOppScore.textContent = String(iaScore);
+          ui.tRoundLbl.textContent = tourneySuddenDeath ? "Décisive" : `${Math.min(round, tourneyMatchMaxRounds)}/${tourneyMatchMaxRounds}`;
+          ui.tPhasePips.innerHTML = ["Quart", "Demi", "Finale"].map((lbl, idx) =>
+            `<span class="t-phase-pip ${idx < t.phase ? "done" : ""} ${idx === t.phase ? "cur" : ""}">${lbl}</span>`
+          ).join("");
+        } else if (isStory) {
           const w = getWorld(storyWorldId), lvl = getWorldLevels(w)[storyLevelNum - 1];
           ui.storyBar.style.borderLeftColor = w.felt.trim;
           ui.storyBarBg.innerHTML = worldFlagSVG(w.id, "bar");
@@ -2196,8 +2725,8 @@
           ui.storyDots.innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="s-dot ${stars[i] > 0 ? "done" : ""} ${i + 1 === storyLevelNum ? "cur" : ""}"></span>`).join("");
         } else {
           ui.ctxScore.textContent = String(gameScore);
-          ui.ctxBest.textContent = String(mode === "free" ? state.bestScoreFree : state.bestScore10);
-          if (mode === "10") ui.ctxRound.textContent = `${Math.min(round, 10)}/10`;
+          ui.ctxBest.textContent = String(mode === "free" ? state.bestScoreFree : (mode === "giant" ? state.bestScoreGiant : state.bestScore10));
+          if (mode === "10" || mode === "giant") ui.ctxRound.textContent = `${Math.min(round, 10)}/10`;
           else if (mode === "free") ui.ctxRound.textContent = `#${round}`;
           else if (mode === "duel") ui.ctxRound.textContent = `${Math.min(round, state.duelRounds)}/${state.duelRounds}`;
           else if (mode === "quest" && activeQuest) ui.ctxRound.textContent = `${Math.min(round, activeQuest.rounds)}/${activeQuest.rounds}`;
@@ -2207,6 +2736,9 @@
           ui.questBadge.style.display = mode === "quest" && activeQuest ? "block" : "none";
           if (activeQuest) ui.questBadge.textContent = `Objectif : ${activeQuest.desc}`;
         }
+
+        ui.giantToggleBtn.classList.toggle("active", isGiantDice());
+        ui.giantToggleBtn.disabled = mode === "giant";
 
         ui.probToggleBtn.classList.toggle("active", state.showProbs);
         ui.autoSortToggle.classList.toggle("active", state.autoSort);
@@ -2221,11 +2753,11 @@
         ui.validateBtn.textContent = lastRoundValidated ? "Manche suivante" : "Valider la main";
         ui.validateBtn.disabled = busy || (!hasRolled && !lastRoundValidated);
         ui.validateBtn.classList.toggle("highlight", !busy && (lastRoundValidated || (hasRolled && (rollsLeft === 0 || allHeld))));
-        ui.dqOpenBtn.style.display = !isStory && lastRoundValidated && dqPending && dqPending.tries > 0 ? "inline-block" : "none";
+        ui.dqOpenBtn.style.display = !isStory && !isTourney && lastRoundValidated && dqPending && dqPending.tries > 0 ? "inline-block" : "none";
 
         ui.betTriggerBtn.textContent = `Mise · ${currentBet}`;
         ui.betTriggerBtn.classList.toggle("active", currentBet > 0);
-        ui.betTriggerBtn.disabled = hasRolled || isStory;
+        ui.betTriggerBtn.disabled = hasRolled || isStory || isTourney;
         document.querySelectorAll("[data-bet]").forEach((b) => {
           const val = parseInt(b.dataset.bet, 10);
           b.classList.toggle("active", currentBet === val); b.disabled = hasRolled || val > state.chips;
@@ -2241,8 +2773,8 @@
         dice.forEach((d) => {
           if (d.held) return; d.highlight = false;
           if (Math.hypot(ix, iy) > 120) { d.vx = ix*(0.75+Math.random()*0.4)+(Math.random()-0.5)*160; d.vy = iy*(0.75+Math.random()*0.4)+(Math.random()-0.5)*160; }
-          else { const ang = Math.atan2(cy-d.y, cx-d.x)+(Math.random()-0.5)*2.2, spd = 410+Math.random()*240; d.vx = Math.cos(ang)*spd; d.vy = Math.sin(ang)*spd; }
-          d.vz = 280+Math.random()*140; d.z = 12+Math.random()*10;
+          else { const gMul = isGiantDice() ? 1.18 : 1; const ang = Math.atan2(cy-d.y, cx-d.x)+(Math.random()-0.5)*2.2, spd = (410+Math.random()*240)*gMul; d.vx = Math.cos(ang)*spd; d.vy = Math.sin(ang)*spd; }
+          d.vz = (isGiantDice() ? 245 : 280)+Math.random()*130; d.z = 12+Math.random()*10;
           d.wx = (Math.random()>0.5?1:-1)*(10+Math.random()*10); d.wy = (Math.random()>0.5?1:-1)*(10+Math.random()*10); d.wz = (Math.random()-0.5)*12;
         });
       }
@@ -2277,22 +2809,49 @@
         audio.rail(d.held); updateUI();
       }
 
-      async function playIATurn(label = "IA") {
+      function chooseIAHolds(vals, level = "clever") {
+        const ev = evaluateValues(vals);
+        if (ev.rank >= HAND_RANK.all_odd) return [true, true, true, true, true];
+        const c = [0,0,0,0,0,0,0]; vals.forEach((v) => c[v]++);
+        if (level === "relaxed") return vals.map((v) => c[v] >= 2);
+        const uniq = [...new Set(vals)].sort((a, b) => a - b);
+        if (ev.rank <= HAND_RANK.pair && uniq.length >= 4) {
+          for (const tgt of [[2,3,4,5,6], [1,2,3,4,5]]) {
+            const matched = tgt.filter((x) => uniq.includes(x));
+            if (matched.length === 4) {
+              const seen = new Set();
+              return vals.map((v) => { if (matched.includes(v) && !seen.has(v)) { seen.add(v); return true; } return false; });
+            }
+          }
+        }
+        if (level === "master" && ev.rank <= HAND_RANK.pair) {
+          const evens = vals.filter((v) => v % 2 === 0).length;
+          if (evens === 4) return vals.map((v) => v % 2 === 0);
+          if (evens === 1) return vals.map((v) => v % 2 === 1);
+        }
+        const baseHolds = vals.map((v) => c[v] >= 2);
+        if (level === "master" && ev.rank === HAND_RANK.pair) {
+          const idx6 = vals.indexOf(6);
+          if (idx6 >= 0 && !baseHolds[idx6]) baseHolds[idx6] = true;
+        }
+        return baseHolds;
+      }
+
+      async function playIATurn(label = "IA", level = state.iaLevel) {
         iaBusy = true; ui.iaTurnBanner.classList.add("open");
         let vals = Array.from({ length: 5 }, randomDieValue), holds = [false,false,false,false,false];
         for (let r = 1; r <= 3; r++) {
           vals = vals.map((v, i) => (holds[i] ? v : randomDieValue()));
-          const c = [0,0,0,0,0,0,0]; vals.forEach((v) => c[v]++);
-          holds = vals.map((v) => c[v] >= 2);
+          holds = r < 3 ? chooseIAHolds(vals, level) : [true,true,true,true,true];
           ui.iaTurnText.textContent = `${label} joue (${r}/3)...`;
           ui.iaDiceStrip.innerHTML = vals.map((v, i) => `<span class="ia-die-chip ${holds[i]?"held":""}">${formatVal(v)}</span>`).join("");
-          await new Promise((res) => setTimeout(res, 560));
+          await new Promise((res) => setTimeout(res, 500));
           if (holds.every(Boolean)) break;
         }
         const ev = evaluateValues(vals); iaScore += ev.score;
         ui.iaTurnText.textContent = `${label} : ${ev.name} (+${ev.score})`;
         updateUI();
-        await new Promise((res) => setTimeout(res, 780));
+        await new Promise((res) => setTimeout(res, 720));
         ui.iaTurnBanner.classList.remove("open"); iaBusy = false;
       }
 
@@ -2333,15 +2892,308 @@
         openModal("endModal");
       }
 
+      function pickOpponents(n = 7) {
+        const pool = TOURNEY_NAMES.slice();
+        const outNames = [];
+        while (outNames.length < n && pool.length) {
+          const idx = Math.floor(Math.random() * pool.length);
+          outNames.push(pool.splice(idx, 1)[0]);
+        }
+        return outNames;
+      }
+
+      function simAiMatchScore(level, rounds) {
+        let total = 0;
+        for (let m = 0; m < rounds; m++) {
+          let vals = Array.from({ length: 5 }, randomDieValue);
+          let holds = [false, false, false, false, false];
+          for (let r = 1; r <= 3; r++) {
+            vals = vals.map((v, i) => (holds[i] ? v : randomDieValue()));
+            holds = chooseIAHolds(vals, level);
+            if (holds.every(Boolean)) break;
+          }
+          total += evaluateValues(vals).score;
+        }
+        return total;
+      }
+
+      function getCurrentTourneyOpponent(t) {
+        if (!t) return null;
+        if (t.phase === 0) return t.bracket.qf[0].b;
+        if (t.phase === 1) return t.bracket.sf[0].b;
+        return t.bracket.f.b;
+      }
+
+      function createTournament(tierId) {
+        const tier = getTier(tierId);
+        if (state.chips < tier.buyIn) return false;
+        state.chips -= tier.buyIn;
+        const opps = pickOpponents(7).map((name) => ({ name, isMe: false }));
+        const me = { name: "Vous", isMe: true };
+        const qf = [
+          { a: me, b: opps[0], sa: null, sb: null, winner: null },
+          { a: opps[1], b: opps[2], sa: null, sb: null, winner: null },
+          { a: opps[3], b: opps[4], sa: null, sb: null, winner: null },
+          { a: opps[5], b: opps[6], sa: null, sb: null, winner: null }
+        ];
+        state.activeTournament = {
+          tierId: tier.id, phase: 0,
+          bracket: {
+            qf,
+            sf: [
+              { a: null, b: null, sa: null, sb: null, winner: null },
+              { a: null, b: null, sa: null, sb: null, winner: null }
+            ],
+            f: { a: null, b: null, sa: null, sb: null, winner: null }
+          },
+          champion: null
+        };
+        persist();
+        startTournamentMatch();
+        return true;
+      }
+
+      function startTournamentMatch() {
+        const t = state.activeTournament;
+        if (!t) return;
+        const tier = getTier(t.tierId);
+        mode = "tournament";
+        feltPatternId = null; rebuildAmbient(); closePopovers();
+        document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === "tournament"));
+        round = 1; gameScore = 0; iaScore = 0; streakCount = 0; dqPending = null;
+        tourneyMatchMaxRounds = tier.rounds; tourneySuddenDeath = false;
+        dieSize = computeDieSize();
+        resetRound(); updateUI();
+      }
+
+      function resolveSimMatch(match, level, rounds) {
+        let sa = simAiMatchScore(level, rounds), sb = simAiMatchScore(level, rounds);
+        while (sa === sb) { sa += simAiMatchScore(level, 1); sb += simAiMatchScore(level, 1); }
+        match.sa = sa; match.sb = sb;
+        match.winner = sa > sb ? match.a : match.b;
+        return match.winner;
+      }
+
+      function finishTournamentMatch(won) {
+        const t = state.activeTournament;
+        if (!t) return;
+        const tier = getTier(t.tierId);
+        const endStars = document.getElementById("endStars");
+        const endMapBtn = document.getElementById("endMapBtn");
+        const endBtn = document.getElementById("endReplayBtn");
+        endMapBtn.style.display = "inline-flex";
+        endMapBtn.textContent = "Tableau";
+        endMapBtn.onclick = () => { closeModal("endModal"); renderTournamentModal(); openModal("tournamentModal"); };
+
+        if (t.phase === 0) {
+          const m0 = t.bracket.qf[0];
+          m0.sa = gameScore; m0.sb = iaScore; m0.winner = won ? m0.a : m0.b;
+          const w1 = resolveSimMatch(t.bracket.qf[1], tier.iaLevels[0], tier.rounds);
+          const w2 = resolveSimMatch(t.bracket.qf[2], tier.iaLevels[0], tier.rounds);
+          const w3 = resolveSimMatch(t.bracket.qf[3], tier.iaLevels[0], tier.rounds);
+          t.bracket.sf[0].a = m0.winner; t.bracket.sf[0].b = w1;
+          t.bracket.sf[1].a = w2; t.bracket.sf[1].b = w3;
+        } else if (t.phase === 1) {
+          const s0 = t.bracket.sf[0];
+          s0.sa = gameScore; s0.sb = iaScore; s0.winner = won ? s0.a : s0.b;
+          const sw1 = resolveSimMatch(t.bracket.sf[1], tier.iaLevels[1], tier.rounds);
+          t.bracket.f.a = s0.winner; t.bracket.f.b = sw1;
+        } else {
+          const fm = t.bracket.f;
+          fm.sa = gameScore; fm.sb = iaScore; fm.winner = won ? fm.a : fm.b;
+          t.champion = fm.winner;
+        }
+
+        if (won && t.phase < 2) {
+          t.phase += 1;
+          persist();
+          audio.fanfare("great"); spawnFX("great");
+          endStars.style.display = "block"; endStars.textContent = t.phase === 1 ? "★ ★ ☆" : "★ ★ ★";
+          const nextName = PHASE_LABELS[t.phase];
+          const minGuarantee = t.phase === 1 ? tier.semiPrize : tier.finalPrize;
+          document.getElementById("endTitle").textContent = t.phase === 1 ? "Qualifié en Demi-finale !" : "Qualifié en Finale !";
+          document.getElementById("endScore").textContent = `${gameScore} vs ${iaScore}`;
+          document.getElementById("endDetails").textContent = `Tournoi ${tier.name} · Gain minimum assuré : ${minGuarantee} 🪙`;
+          endBtn.textContent = `Jouer la ${nextName}`;
+          endBtn.onclick = () => { closeModal("endModal"); startTournamentMatch(); };
+          openModal("endModal");
+          return;
+        }
+
+        let prize = 0, title = "", placeLbl = "";
+        if (won && t.phase === 2) {
+          prize = tier.winPrize; title = "Champion du Tournoi !"; placeLbl = "1re place — Vainqueur";
+          state.tourneyWins = (state.tourneyWins || 0) + 1;
+          state.tourneyFinals = (state.tourneyFinals || 0) + 1;
+          state.tourneySemis = (state.tourneySemis || 0) + 1;
+          audio.fanfare("great"); spawnFX("great");
+          endStars.style.display = "block"; endStars.textContent = "👑 🏆 👑";
+        } else if (t.phase === 2) {
+          prize = tier.finalPrize; title = "Finaliste (2e place)"; placeLbl = "Éliminé en Finale";
+          state.tourneyFinals = (state.tourneyFinals || 0) + 1;
+          state.tourneySemis = (state.tourneySemis || 0) + 1;
+          audio.fanfare("good");
+          endStars.style.display = "block"; endStars.textContent = "🥈";
+        } else if (t.phase === 1) {
+          prize = tier.semiPrize; title = "Demi-finaliste (3e/4e)"; placeLbl = "Éliminé en Demi-finale";
+          state.tourneySemis = (state.tourneySemis || 0) + 1;
+          audio.fanfare("mid");
+          endStars.style.display = "block"; endStars.textContent = "🥉";
+        } else {
+          prize = 0; title = "Éliminé en Quart"; placeLbl = "Quart de finale";
+          audio.fanfare("low");
+          endStars.style.display = "none";
+        }
+
+        state.chips += prize;
+        const snapshot = JSON.parse(JSON.stringify(t));
+        state.activeTournament = null;
+        persist();
+
+        window._lastTournamentSnapshot = snapshot;
+        document.getElementById("endTitle").textContent = title;
+        document.getElementById("endScore").textContent = prize > 0 ? `+${prize} 🪙` : `${gameScore} vs ${iaScore}`;
+        const net = prize - tier.buyIn;
+        document.getElementById("endDetails").textContent = `Tournoi ${tier.name} · ${placeLbl} · Bilan : ${net >= 0 ? "+" : ""}${net} 🪙 (score ${gameScore} vs ${iaScore})`;
+        endMapBtn.onclick = () => { closeModal("endModal"); renderTournamentModal(snapshot); openModal("tournamentModal"); };
+        endBtn.textContent = "Nouveau tournoi";
+        endBtn.onclick = () => { closeModal("endModal"); window._lastTournamentSnapshot = null; renderTournamentModal(); openModal("tournamentModal"); };
+        openModal("endModal");
+      }
+
+      function renderBracketSlot(p, s, winner) {
+        if (!p) return `<div class="b-slot"><span>—</span><span class="b-score"></span></div>`;
+        const cls = ["b-slot"];
+        if (p.isMe) cls.push("me");
+        if (winner) cls.push(winner.name === p.name ? "win" : "lose");
+        return `<div class="${cls.join(" ")}"><span>${p.name}</span><span class="b-score">${s != null ? s : ""}</span></div>`;
+      }
+
+      function renderTournamentModal(forcedSnapshot = null) {
+        const body = document.getElementById("tourneyModalBody");
+        const titleEl = document.getElementById("tourneyModalTitle");
+        const t = forcedSnapshot || state.activeTournament;
+
+        if (!t) {
+          titleEl.textContent = "Tournois — 3 Phases";
+          const bonusBtn = state.chips < 200
+            ? `<div style="text-align:center;"><button class="buy-btn" id="tFreeBonusBtn" type="button">Recharge offerte (+500 🪙)</button></div>`
+            : "";
+          body.innerHTML = `
+            <div style="font-size:0.78rem;color:var(--muted);line-height:1.45;">
+              Affronte 7 joueurs en <strong>Quart → Demi-finale → Finale</strong> (3 manches par duel, mort subite en cas d'égalité). Plus tu avances loin, plus le gain est élevé !
+            </div>
+            ${bonusBtn}
+            <div class="tier-grid">
+              ${TOURNEY_TIERS.map((tr) => `
+                <div class="tier-card ${tr.id}">
+                  <div class="tier-hdr">
+                    <span class="tier-name">${tr.name}</span>
+                    <span class="tier-fee">-${tr.buyIn} 🪙</span>
+                  </div>
+                  <div class="tier-prizes">
+                    <div class="tier-prize-row"><span>Quart (éliminé)</span><strong>0 🪙</strong></div>
+                    <div class="tier-prize-row"><span>Demi-finale</span><strong>${tr.semiPrize} 🪙</strong></div>
+                    <div class="tier-prize-row"><span>Finale (2e)</span><strong>${tr.finalPrize} 🪙</strong></div>
+                    <div class="tier-prize-row top"><span>Champion (1er)</span><strong>${tr.winPrize} 🪙</strong></div>
+                  </div>
+                  <button class="btn-primary" data-tier="${tr.id}" type="button" style="min-height:38px;font-size:0.82rem;margin-top:4px;" ${state.chips < tr.buyIn ? "disabled" : ""}>
+                    S'inscrire (${tr.buyIn} 🪙)
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+            <div class="t-payout-strip">
+              <span class="t-payout-pill">🏆 Victoires : ${state.tourneyWins || 0}</span>
+              <span class="t-payout-pill">🥈 Finales : ${state.tourneyFinals || 0}</span>
+              <span class="t-payout-pill">🥉 Demis : ${state.tourneySemis || 0}</span>
+            </div>
+          `;
+          body.querySelectorAll("[data-tier]").forEach((btn) => {
+            btn.onclick = () => { if (createTournament(btn.dataset.tier)) closeModal("tournamentModal"); };
+          });
+          const fb = document.getElementById("tFreeBonusBtn");
+          if (fb) fb.onclick = () => { state.chips += 500; persist(); updateUI(); renderTournamentModal(); };
+          return;
+        }
+
+        const tier = getTier(t.tierId);
+        const isFinished = !!forcedSnapshot;
+        titleEl.textContent = `Tableau — Tournoi ${tier.name}`;
+        const br = t.bracket;
+        const mCard = (m, active) => `<div class="b-match ${active ? "active" : ""} ${m.winner ? "done" : ""}">${renderBracketSlot(m.a, m.sa, m.winner)}${renderBracketSlot(m.b, m.sb, m.winner)}</div>`;
+
+        body.innerHTML = `
+          <div class="t-payout-strip">
+            <span class="t-payout-pill">Demi : ${tier.semiPrize} 🪙</span>
+            <span class="t-payout-pill">Finale : ${tier.finalPrize} 🪙</span>
+            <span class="t-payout-pill hi">Champion : ${tier.winPrize} 🪙</span>
+          </div>
+          <div class="bracket-wrap">
+            <div class="bracket-col">
+              <div class="bracket-col-title">Quarts</div>
+              ${br.qf.map((m, i) => mCard(m, !isFinished && t.phase === 0 && i === 0)).join("")}
+            </div>
+            <div class="bracket-col">
+              <div class="bracket-col-title">Demi-finales</div>
+              ${br.sf.map((m, i) => mCard(m, !isFinished && t.phase === 1 && i === 0)).join("")}
+            </div>
+            <div class="bracket-col">
+              <div class="bracket-col-title">Finale</div>
+              ${mCard(br.f, !isFinished && t.phase === 2)}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+            ${isFinished
+              ? `<button class="btn-primary" id="tNewBtn" type="button" style="min-height:40px;font-size:0.86rem;">Nouveau tournoi</button>`
+              : `<button class="btn-danger" id="tAbandonBtn" type="button">Abandonner</button>
+                 <button class="btn-primary" id="tResumeBtn" type="button" style="min-height:40px;font-size:0.86rem;flex:1;">${mode === "tournament" ? "Reprendre le match" : "Jouer " + PHASE_LABELS[t.phase]}</button>`}
+          </div>
+        `;
+        const ab = document.getElementById("tAbandonBtn");
+        if (ab) ab.onclick = () => {
+          state.activeTournament = null; persist();
+          renderTournamentModal();
+          if (mode === "tournament") switchMode("10");
+        };
+        const rs = document.getElementById("tResumeBtn");
+        if (rs) rs.onclick = () => {
+          closeModal("tournamentModal");
+          if (mode !== "tournament") startTournamentMatch();
+        };
+        const nw = document.getElementById("tNewBtn");
+        if (nw) nw.onclick = () => { window._lastTournamentSnapshot = null; renderTournamentModal(); };
+      }
+
       async function onValidateOrNext() {
         if (isRolling || cupAnim.active || iaBusy) return;
         closePopovers();
         if (lastRoundValidated) {
           dqPending = null; lastRoundValidated = false;
-          if (mode === "story") {
+          if (mode === "tournament" && state.activeTournament) {
+            const t = state.activeTournament;
+            const tier = getTier(t.tierId);
+            const opp = getCurrentTourneyOpponent(t);
+            const oppLvl = tier.iaLevels[t.phase] || "clever";
+            await playIATurn(opp ? opp.name : "IA", oppLvl);
+            if (round >= tourneyMatchMaxRounds) {
+              if (gameScore === iaScore) {
+                tourneySuddenDeath = true;
+                tourneyMatchMaxRounds += 1;
+                const ts = document.getElementById("toast");
+                document.getElementById("toastTitle").textContent = "Égalité !";
+                document.getElementById("toastMsg").textContent = "Manche décisive (Mort Subite) !";
+                document.getElementById("toastAction").style.display = "none";
+                ts.classList.add("show");
+                clearTimeout(window._toastTm); window._toastTm = setTimeout(() => ts.classList.remove("show"), 2600);
+              } else {
+                finishTournamentMatch(gameScore > iaScore); return;
+              }
+            }
+          } else if (mode === "story") {
             const w = getWorld(storyWorldId), lvl = getWorldLevels(w)[storyLevelNum - 1];
             if (lvl.type === "boss") {
-              await playIATurn(w.boss);
+              await playIATurn(w.boss, w.iaLvl || "clever");
               if (round >= lvl.rounds) {
                 const win = gameScore >= iaScore;
                 finishStoryLevel(win, win ? (gameScore >= iaScore+80 ? 3 : gameScore >= iaScore+35 ? 2 : 1) : 0); return;
@@ -2350,7 +3202,7 @@
               finishStoryLevel(true, gameScore >= lvl.star3 ? 3 : gameScore >= lvl.star2 ? 2 : 1); return;
             } else if (round >= lvl.rounds) { finishStoryLevel(false, 0); return; }
           } else if (mode === "duel") {
-            await playIATurn("IA");
+            await playIATurn("IA", state.iaLevel);
             if (round >= state.duelRounds) {
               const win = gameScore >= iaScore;
               if (win) { state.duelWins++; state.chips += 150; } else state.duelLosses++;
@@ -2364,14 +3216,19 @@
               document.getElementById("endReplayBtn").onclick = () => { closeModal("endModal"); switchMode(mode); };
               openModal("endModal"); return;
             }
-          } else if (mode === "10" && round >= 10) {
-            state.gamesPlayed++; if (gameScore > state.bestScore10) state.bestScore10 = gameScore;
+          } else if ((mode === "10" || mode === "giant") && round >= 10) {
+            state.gamesPlayed++;
+            const isXL = mode === "giant";
+            if (isXL) { if (gameScore > (state.bestScoreGiant || 0)) state.bestScoreGiant = gameScore; }
+            else { if (gameScore > state.bestScore10) state.bestScore10 = gameScore; }
             const bonus = Math.round(gameScore / 10); state.chips += bonus; persist();
             document.getElementById("endStars").style.display = "none";
             document.getElementById("endMapBtn").style.display = "none";
-            document.getElementById("endTitle").textContent = "Partie terminée";
+            document.getElementById("endTitle").textContent = isXL ? "Gros Dés terminé !" : "Partie terminée";
             document.getElementById("endScore").textContent = `${gameScore} pts`;
-            document.getElementById("endDetails").textContent = `Record 10 Manches : ${state.bestScore10} pts (+${bonus} jetons).`;
+            document.getElementById("endDetails").textContent = isXL
+              ? `Record Gros Dés : ${state.bestScoreGiant} pts (+${bonus} jetons).`
+              : `Record 10 Manches : ${state.bestScore10} pts (+${bonus} jetons).`;
             document.getElementById("endReplayBtn").textContent = "Rejouer";
             document.getElementById("endReplayBtn").onclick = () => { closeModal("endModal"); switchMode(mode); };
             openModal("endModal"); return;
@@ -2395,12 +3252,12 @@
         currentEval = evaluateValues(dice.map((d) => d.value));
         if (currentEval.rank >= HAND_RANK.two_pair) { streakCount = Math.min(streakCount+1, STREAK_MULTS.length-1); questStreak++; }
         else { streakCount = 0; questStreak = 0; }
-        const mult = mode === "story" ? 1 : STREAK_MULTS[streakCount];
+        const mult = (mode === "story" || mode === "tournament") ? 1 : STREAK_MULTS[streakCount];
         const pts = Math.round(currentEval.score * mult);
         gameScore += pts; state.totalScore += pts;
         state.handCounts[currentEval.key] = (state.handCounts[currentEval.key] || 0) + 1;
         if (mode === "free" && gameScore > state.bestScoreFree) state.bestScoreFree = gameScore;
-        if (mode !== "story" && currentBet > 0) {
+        if (mode !== "story" && mode !== "tournament" && currentBet > 0) {
           const delta = currentEval.rank >= HAND_RANK.all_odd ? currentBet*3 : currentEval.rank >= HAND_RANK.two_pair ? currentBet : currentEval.rank === HAND_RANK.pair ? 0 : -currentBet;
           state.chips = Math.max(0, state.chips + delta); if (state.chips < 50) state.chips += 500;
         }
@@ -2422,7 +3279,7 @@
           if (ok) { completeQuest(activeQuest); return; }
         }
 
-        dqPending = mode !== "story" && currentEval.rank >= HAND_RANK.pair ? { currentPts: pts, tries: 3 } : null;
+        dqPending = mode !== "story" && mode !== "tournament" && currentEval.rank >= HAND_RANK.pair ? { currentPts: pts, tries: 3 } : null;
         lastRoundValidated = true;
         ui.resultHand.textContent = currentEval.name;
         ui.resultPts.textContent = `+${pts} pts${mult > 1 ? ` (×${mult})` : ""}`;
@@ -2447,14 +3304,13 @@
         const w = getWorld(storyWorldId);
         rollsLeft = mode === "story" ? getWorldLevels(w)[storyLevelNum-1].maxRolls : mode === "quest" && activeQuest ? activeQuest.maxRolls : 3;
         hasRolled = false; currentEval = null; lastRoundValidated = false;
-        const cx = (playBounds.left+playBounds.right)/2, cy = (playBounds.top+playBounds.bottom)/2;
-        const spread = Math.min(dieSize*1.25, (playBounds.right-playBounds.left-dieSize)/5);
-        dice.forEach((d, i) => {
+        dice.forEach((d) => {
           const v = randomDieValue(); d.value = v; d.targetValue = v; d.held = false; d.highlight = false;
           d.vx=0; d.vy=0; d.vz=0; d.z=0; d.wx=0; d.wy=0; d.wz=0;
           d.q = targetQuatForValue(v, (Math.random()-0.5)*0.3); d.targetQ = d.q;
-          d.x = cx + (i-2)*spread; d.y = cy;
         });
+        dieSize = computeDieSize();
+        layoutDiceOnFelt(false);
         ui.resultBar.classList.remove("strong"); ui.resultHand.textContent = "Nouvelle manche";
         ui.resultHint.textContent = "Glissez sur le tapis ou appuyez sur Lancer"; ui.resultPts.textContent = "—";
       }
@@ -2464,16 +3320,24 @@
         feltPatternId = null; rebuildAmbient(); closePopovers();
         document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === "story"));
         round = 1; gameScore = 0; iaScore = 0; streakCount = 0; dqPending = null;
+        dieSize = computeDieSize();
         resetRound(); updateUI();
       }
 
       function switchMode(newMode) {
+        if (newMode === "tournament") {
+          closePopovers();
+          renderTournamentModal();
+          openModal("tournamentModal");
+          return;
+        }
         mode = newMode; feltPatternId = null; rebuildAmbient(); closePopovers();
         document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === newMode));
         if (newMode === "story") { openWorldMap(storyWorldId); return; }
         if (newMode === "quest" && !activeQuest) { renderQuests(); openModal("questModal"); activeQuest = QUESTS[0]; }
         round = 1; gameScore = 0; iaScore = 0; streakCount = 0; questStreak = 0; dqPending = null;
-        resetRound(); updateUI();
+        dieSize = computeDieSize();
+        resetRound(); syncSettings(); updateUI();
       }
 
       function openWorldMap(focusId = storyWorldId) {
@@ -2483,19 +3347,54 @@
       }
 
       function renderWorldMap() {
-        document.getElementById("worldStrip").innerHTML = WORLDS.map((w) => {
-          const d = getWorldDoneCount(w.id), st = getWorldStars(w.id);
-          const sel = storySelectedWorld === w.id;
-          return `<div class="world-card ${sel ? "selected" : ""}" data-wid="${w.id}" style="border-color:${sel ? w.felt.trim : "rgba(255,255,255,0.22)"};">
-            <div class="world-flag-bg">${worldFlagSVG(w.id, "c_" + w.id)}</div>
-            <div class="world-card-top"><span>${w.icon} ${w.name}</span><span>${d >= 10 ? "✓" : ""}</span></div>
-            <div class="world-prog-bg"><div class="world-prog-fill" style="width:${d * 10}%;background:${w.felt.trim};"></div></div>
+        const strip = document.getElementById("worldStrip");
+        const isCarousel = storyMapViewMode === "carousel";
+        strip.classList.toggle("carousel", isCarousel);
+        strip.classList.toggle("grid", !isCarousel);
+        document.getElementById("worldPrevBtn").style.display = isCarousel ? "inline-flex" : "none";
+        document.getElementById("worldNextBtn").style.display = isCarousel ? "inline-flex" : "none";
+        document.getElementById("worldCarouselDots").style.display = isCarousel ? "flex" : "none";
+        document.getElementById("mapViewToggleBtn").textContent = isCarousel ? "Vue grille" : "Carrousel";
+
+        const curIdx = Math.max(0, WORLDS.findIndex((x) => x.id === storySelectedWorld));
+        const totDone = WORLDS.reduce((s, ww) => s + getWorldDoneCount(ww.id), 0);
+        document.getElementById("worldCountLbl").textContent = `Monde ${curIdx + 1} / ${WORLDS.length} · ${totDone}/${WORLDS.length * 10} niveaux`;
+
+        strip.innerHTML = WORLDS.map((ww, idx) => {
+          const d = getWorldDoneCount(ww.id), st = getWorldStars(ww.id);
+          const sel = storySelectedWorld === ww.id;
+          return `<div class="world-card ${sel ? "selected" : ""}" data-wid="${ww.id}" style="border-color:${sel ? ww.felt.trim : "rgba(255,255,255,0.22)"};">
+            <div class="world-flag-bg">${worldFlagSVG(ww.id, "c_" + ww.id)}</div>
+            <div class="world-card-top"><span>${ww.icon} ${ww.name}</span><span>${d >= 10 ? "✓" : `#${idx + 1}`}</span></div>
+            <div class="world-prog-bg"><div class="world-prog-fill" style="width:${d * 10}%;background:${ww.felt.trim};"></div></div>
             <div class="world-meta"><span>${d}/10</span><span>★ ${st}/30</span></div>
           </div>`;
         }).join("");
-        document.querySelectorAll("[data-wid]").forEach((el) => el.onclick = () => {
-          storySelectedWorld = el.dataset.wid; storySelectedLvl = Math.min(10, getWorldDoneCount(storySelectedWorld) + 1); renderWorldMap();
+        strip.querySelectorAll("[data-wid]").forEach((el) => el.onclick = () => {
+          storySelectedWorld = el.dataset.wid;
+          storySelectedLvl = Math.min(10, getWorldDoneCount(storySelectedWorld) + 1);
+          renderWorldMap();
         });
+
+        const dotsEl = document.getElementById("worldCarouselDots");
+        dotsEl.innerHTML = WORLDS.map((ww) => {
+          const done = getWorldDoneCount(ww.id) >= 10;
+          return `<button class="c-dot ${done ? "done" : ""} ${ww.id === storySelectedWorld ? "active" : ""}" data-cdot="${ww.id}" type="button" title="${ww.name}" aria-label="${ww.name}"></button>`;
+        }).join("");
+        dotsEl.querySelectorAll("[data-cdot]").forEach((b) => b.onclick = () => {
+          storySelectedWorld = b.dataset.cdot;
+          storySelectedLvl = Math.min(10, getWorldDoneCount(storySelectedWorld) + 1);
+          renderWorldMap();
+        });
+
+        if (isCarousel) {
+          const activeCard = strip.querySelector(`[data-wid="${storySelectedWorld}"]`);
+          if (activeCard && typeof activeCard.scrollIntoView === "function") {
+            setTimeout(() => { activeCard.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); }, 10);
+          }
+        }
+        document.getElementById("worldPrevBtn").disabled = curIdx <= 0;
+        document.getElementById("worldNextBtn").disabled = curIdx >= WORLDS.length - 1;
 
         const w = getWorld(storySelectedWorld), lvls = getWorldLevels(w), stars = state.story[w.id]?.stars || [];
         document.getElementById("worldDetailBox").style.borderColor = w.felt.trim;
@@ -2505,10 +3404,18 @@
         const unlocked = state.unlockedDiceIds.includes(w.exclusiveDice.id);
         document.getElementById("wdDieName").textContent = w.exclusiveDice.name;
         document.getElementById("wdDieState").textContent = unlocked ? "✓ Débloqué" : `🔒 ${getWorldDoneCount(w.id)}/10`;
+
         const eq = document.getElementById("wdEquipBtn");
         eq.style.display = unlocked ? "inline-block" : "none";
         eq.textContent = state.selectedDiceId === w.exclusiveDice.id ? "Équipé" : "Équiper";
-        eq.onclick = () => { selectDiceInstant(w.exclusiveDice.id); renderWorldMap(); };
+        eq.onclick = (e) => { e.stopPropagation(); selectDiceInstant(w.exclusiveDice.id); renderWorldMap(); };
+
+        document.getElementById("wdPreviewWrap").onclick = () => {
+          openDiceInspector(ALL_EXCLUSIVE_DICE, ALL_EXCLUSIVE_DICE.findIndex((x) => x.id === w.exclusiveDice.id), { worldPair: w });
+        };
+        document.getElementById("wdInspectWorldBtn").onclick = () => {
+          openDiceInspector([w.worldDice, w.exclusiveDice], 0, { worldPair: w });
+        };
 
         document.getElementById("wdLevelsGrid").innerHTML = lvls.map((l) => {
           const s = stars[l.n - 1] || 0;
@@ -2525,28 +3432,160 @@
         playBtn.onclick = () => { closeModal("mapModal"); startStoryLevel(w.id, curL.n); };
       }
 
+      const insp = {
+        list: [], idx: 0, worldPair: null,
+        q: qMul(qFromAxisAngle(0, 1, 0, 0.55), qFromAxisAngle(1, 0, 0, 0.42)),
+        targetQ: null, autoSpin: true, dragging: false, lastX: 0, lastY: 0, activeFace: 5
+      };
+      const inspMatLabels = { ivory: "Ivoire", gem: "Gemme", metal: "Métal", wood: "Bois" };
+
+      function openDiceInspector(list, startIdx = 0, opts = {}) {
+        insp.list = list && list.length ? list : ALL_DICE;
+        insp.idx = Math.max(0, Math.min(insp.list.length - 1, startIdx));
+        insp.worldPair = opts.worldPair || null;
+        insp.targetQ = null;
+        insp.autoSpin = true;
+        renderInspectorUI();
+        openModal("dicePreviewModal");
+      }
+
+      function renderInspectorUI() {
+        const ds = insp.list[insp.idx];
+        if (!ds) return;
+        document.getElementById("inspTitle").textContent = ds.name;
+        const navShow = insp.list.length > 1;
+        document.getElementById("inspPrevBtn").style.visibility = navShow ? "visible" : "hidden";
+        document.getElementById("inspNextBtn").style.visibility = navShow ? "visible" : "hidden";
+
+        const tabsEl = document.getElementById("inspTabs");
+        if (insp.worldPair) {
+          const wp = insp.worldPair;
+          tabsEl.style.display = "flex";
+          tabsEl.innerHTML = `
+            <button class="subtab ${ds.id === wp.worldDice.id ? "active" : ""}" id="inspTabWorld" type="button">Dé du monde (${wp.worldDice.name})</button>
+            <button class="subtab ${ds.id === wp.exclusiveDice.id ? "active" : ""}" id="inspTabEx" type="button">Exclusif 10/10 (${wp.exclusiveDice.name})</button>
+          `;
+          document.getElementById("inspTabWorld").onclick = () => { insp.list = [wp.worldDice, wp.exclusiveDice]; insp.idx = 0; renderInspectorUI(); };
+          document.getElementById("inspTabEx").onclick = () => { insp.list = [wp.worldDice, wp.exclusiveDice]; insp.idx = 1; renderInspectorUI(); };
+        } else {
+          tabsEl.style.display = "none";
+        }
+
+        document.getElementById("inspFaces").innerHTML = [1,2,3,4,5,6].map((v) =>
+          `<button class="insp-face-btn ${insp.activeFace === v ? "active" : ""}" data-iface="${v}" type="button">${formatVal(v)}</button>`
+        ).join("");
+        document.querySelectorAll("[data-iface]").forEach((b) => {
+          b.onclick = () => {
+            const v = parseInt(b.dataset.iface, 10);
+            insp.activeFace = v; insp.autoSpin = false;
+            insp.targetQ = targetQuatForValue(v, 0);
+            document.getElementById("inspSpinBtn").textContent = "Tourner";
+            document.querySelectorAll("[data-iface]").forEach((x) => x.classList.toggle("active", x === b));
+          };
+        });
+
+        const isWorldBase = ds.category === "world";
+        const isEx = ds.category === "exclusive";
+        const unlocked = isWorldBase || state.unlockedDiceIds.includes(ds.id);
+        const equipped = isWorldBase
+          ? (mode === "story" && state.useWorldDiceInStory && storyWorldId === insp.worldPair?.id)
+          : (state.selectedDiceId === ds.id && !(mode === "story" && state.useWorldDiceInStory));
+        const catLbl = isEx ? "Exclusif Histoire" : (isWorldBase ? "Dé du thème" : "Classique");
+        const w = ds.worldId ? getWorld(ds.worldId) : insp.worldPair;
+
+        let stateChip = "";
+        if (equipped) stateChip = `<span class="insp-chip ok">✓ Équipé</span>`;
+        else if (unlocked) stateChip = `<span class="insp-chip ok">Débloqué</span>`;
+        else if (isEx && w) stateChip = `<span class="insp-chip gold">🔒 ${w.name} ${getWorldDoneCount(w.id)}/10</span>`;
+        else stateChip = `<span class="insp-chip gold">🔒 ${ds.unlockText || ds.cost + " 🪙"}</span>`;
+
+        document.getElementById("inspMeta").innerHTML = `
+          <span class="insp-chip">${catLbl}</span>
+          <span class="insp-chip">${inspMatLabels[ds.material] || ds.material}</span>
+          ${w ? `<span class="insp-chip">${w.icon} ${w.name}</span>` : ""}
+          ${stateChip}
+        `;
+        document.getElementById("inspSpinBtn").textContent = insp.autoSpin ? "Pause" : "Tourner";
+
+        const act = document.getElementById("inspActionBtn");
+        act.disabled = false;
+        if (isWorldBase && insp.worldPair) {
+          act.textContent = `Jouer ${insp.worldPair.name}`;
+          act.onclick = () => {
+            state.useWorldDiceInStory = true; persist();
+            closeModal("dicePreviewModal"); closeModal("mapModal");
+            startStoryLevel(insp.worldPair.id, Math.min(10, getWorldDoneCount(insp.worldPair.id) + 1));
+          };
+        } else if (equipped) {
+          act.textContent = "Déjà équipé ✓"; act.disabled = true; act.onclick = null;
+        } else if (unlocked) {
+          act.textContent = "Équiper ce dé";
+          act.onclick = () => {
+            selectDiceInstant(ds.id); renderInspectorUI();
+            if (document.getElementById("collectionModal").classList.contains("open")) renderCollection();
+            if (document.getElementById("mapModal").classList.contains("open")) renderWorldMap();
+          };
+        } else if (ds.cost > 0) {
+          act.textContent = `Débloquer (${ds.cost} 🪙)`;
+          act.disabled = state.chips < ds.cost;
+          act.onclick = () => {
+            if (state.chips >= ds.cost) {
+              state.chips -= ds.cost; state.unlockedDiceIds.push(ds.id);
+              selectDiceInstant(ds.id); renderInspectorUI();
+              if (document.getElementById("collectionModal").classList.contains("open")) renderCollection();
+            }
+          };
+        } else if (isEx && ds.worldId) {
+          act.textContent = `Aller à ${getWorld(ds.worldId).name}`;
+          act.onclick = () => { closeModal("dicePreviewModal"); openWorldMap(ds.worldId); };
+        } else {
+          act.textContent = "Fermer"; act.onclick = () => closeModal("dicePreviewModal");
+        }
+      }
+
+      window._renderInspectorFrame = (dt) => {
+        const ds = insp.list[insp.idx]; if (!ds) return;
+        if (insp.targetQ) {
+          insp.q = qSlerp(insp.q, insp.targetQ, Math.min(1, dt * 11));
+        } else if (insp.autoSpin && !insp.dragging) {
+          insp.q = qMul(qFromAxisAngle(0, 1, 0, dt * 0.95), insp.q);
+          insp.q = qMul(qFromAxisAngle(1, 0, 0, dt * 0.35), insp.q);
+          insp.q = qNorm(insp.q);
+        }
+        const cv = document.getElementById("previewDieCanvas"), c = cv.getContext("2d");
+        c.clearRect(0, 0, 520, 520);
+        drawDie3D(c, 260, 264, 244, insp.q, 0, ds, {});
+      };
+
       function renderCollection() {
         const cg = document.getElementById("diceGridClassic"); cg.innerHTML = "";
-        DICE_CATALOG.forEach((ds) => {
+        const zoomSvg = `<span class="zoom-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span>`;
+        DICE_CATALOG.forEach((ds, idx) => {
           const unlocked = state.unlockedDiceIds.includes(ds.id), equipped = state.selectedDiceId === ds.id && !state.useWorldDiceInStory;
           const card = document.createElement("div"); card.className = `dice-card ${unlocked?"unlocked":""} ${equipped?"equipped":""}`;
-          card.innerHTML = `<div class="dice-card-top"><canvas width="88" height="88" style="width:44px;height:44px;"></canvas><div><strong style="font-size:0.84rem;">${ds.name}</strong><div>${equipped?'<span class="eq-badge">Équipé</span>':`<span style="font-size:0.64rem;color:var(--muted);">${unlocked?"Cliquer pour équiper":ds.unlockText}</span>`}</div></div></div>${!unlocked?`<button class="buy-btn" type="button" ${state.chips<ds.cost?"disabled":""}>Débloquer (${ds.cost} 🪙)</button>`:""}`;
+          card.innerHTML = `<div class="dice-card-top"><div class="dice-thumb-wrap" title="Voir en grand"><canvas width="88" height="88" style="width:44px;height:44px;display:block;"></canvas>${zoomSvg}</div><div><strong style="font-size:0.84rem;">${ds.name}</strong><div>${equipped?'<span class="eq-badge">Équipé</span>':`<span style="font-size:0.64rem;color:var(--muted);">${unlocked?"Cliquer pour équiper":ds.unlockText}</span>`}</div></div></div>${!unlocked?`<button class="buy-btn" type="button" ${state.chips<ds.cost?"disabled":""}>Débloquer (${ds.cost} 🪙)</button>`:""}`;
           drawDie3D(card.querySelector("canvas").getContext("2d"), 44, 44, 38, targetQuatForValue(5, -0.25), 0, ds, {});
+          card.querySelector(".dice-thumb-wrap").onclick = (e) => { e.stopPropagation(); openDiceInspector(DICE_CATALOG, idx); };
           if (unlocked) card.onclick = () => { selectDiceInstant(ds.id); renderCollection(); };
-          else card.querySelector(".buy-btn").onclick = (e) => {
-            e.stopPropagation();
-            if (state.chips >= ds.cost) { state.chips -= ds.cost; state.unlockedDiceIds.push(ds.id); selectDiceInstant(ds.id); renderCollection(); }
-          };
+          else {
+            card.onclick = () => openDiceInspector(DICE_CATALOG, idx);
+            card.querySelector(".buy-btn").onclick = (e) => {
+              e.stopPropagation();
+              if (state.chips >= ds.cost) { state.chips -= ds.cost; state.unlockedDiceIds.push(ds.id); selectDiceInstant(ds.id); renderCollection(); }
+            };
+          }
           cg.appendChild(card);
         });
 
         const eg = document.getElementById("diceGridExclusive"); eg.innerHTML = "";
-        ALL_EXCLUSIVE_DICE.forEach((ds) => {
+        ALL_EXCLUSIVE_DICE.forEach((ds, idx) => {
           const w = getWorld(ds.worldId), unlocked = state.unlockedDiceIds.includes(ds.id), equipped = state.selectedDiceId === ds.id;
           const card = document.createElement("div"); card.className = `dice-card ${unlocked?"unlocked":""} ${equipped?"equipped":""}`;
-          card.innerHTML = `<div class="dice-card-top"><canvas width="88" height="88" style="width:44px;height:44px;"></canvas><div><strong style="font-size:0.84rem;">${ds.name}</strong><div>${equipped?'<span class="eq-badge">Équipé</span>':`<span style="font-size:0.64rem;color:var(--muted);">${w.icon} ${w.name} · ${unlocked?"Débloqué":`${getWorldDoneCount(w.id)}/10`}</span>`}</div></div></div>`;
+          card.innerHTML = `<div class="dice-card-top"><div class="dice-thumb-wrap" title="Voir en grand"><canvas width="88" height="88" style="width:44px;height:44px;display:block;"></canvas>${zoomSvg}</div><div><strong style="font-size:0.84rem;">${ds.name}</strong><div>${equipped?'<span class="eq-badge">Équipé</span>':`<span style="font-size:0.64rem;color:var(--muted);">${w.icon} ${w.name} · ${unlocked?"Débloqué":`${getWorldDoneCount(w.id)}/10`}</span>`}</div></div></div>`;
           drawDie3D(card.querySelector("canvas").getContext("2d"), 44, 44, 38, targetQuatForValue(5, -0.25), 0, ds, {});
+          card.querySelector(".dice-thumb-wrap").onclick = (e) => { e.stopPropagation(); openDiceInspector(ALL_EXCLUSIVE_DICE, idx, { worldPair: w }); };
           if (unlocked) card.onclick = () => { selectDiceInstant(ds.id); renderCollection(); };
+          else card.onclick = () => openDiceInspector(ALL_EXCLUSIVE_DICE, idx, { worldPair: w });
           eg.appendChild(card);
         });
 
@@ -2572,9 +3611,11 @@
       function renderStats() {
         const totDone = WORLDS.reduce((s, w) => s + getWorldDoneCount(w.id), 0);
         document.getElementById("statsGrid").innerHTML = `
-          <div class="stat-box"><div class="stat-val">${totDone}/80</div><div class="stat-lbl">Mode Histoire</div></div>
+          <div class="stat-box"><div class="stat-val">${totDone}/${WORLDS.length * 10}</div><div class="stat-lbl">Mode Histoire</div></div>
           <div class="stat-box"><div class="stat-val">${state.bestScore10}</div><div class="stat-lbl">Record 10 M.</div></div>
+          <div class="stat-box"><div class="stat-val">${state.bestScoreGiant || 0}</div><div class="stat-lbl">Record XL</div></div>
           <div class="stat-box"><div class="stat-val">${state.bestScoreFree}</div><div class="stat-lbl">Record Libre</div></div>
+          <div class="stat-box"><div class="stat-val">${state.tourneyWins || 0} / ${state.tourneyFinals || 0}</div><div class="stat-lbl">Tournois (V/F)</div></div>
           <div class="stat-box"><div class="stat-val">${state.duelWins}/${state.duelLosses}</div><div class="stat-lbl">Duel IA</div></div>
           <div class="stat-box"><div class="stat-val">${state.totalRolls}</div><div class="stat-lbl">Lancers</div></div>
           <div class="stat-box"><div class="stat-val">${state.chips}</div><div class="stat-lbl">Jetons</div></div>`;
@@ -2626,7 +3667,7 @@
         document.getElementById("pwaStatus").textContent = "manifest.json téléchargé !";
       };
       document.getElementById("dlSwBtn").onclick = () => {
-        const sw = `const CACHE_NAME = 'motionx-poker-v5';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
+        const sw = `const CACHE_NAME = 'motionx-poker-v6';\nconst ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request))); });`;
         downloadFile("sw.js", sw, "application/javascript");
         document.getElementById("pwaStatus").textContent = "sw.js téléchargé !";
       };
@@ -2701,6 +3742,73 @@
       ui.betTriggerBtn.onclick = (e) => { e.stopPropagation(); toggleBetPopover(); };
 
       document.getElementById("openMapBtn").onclick = () => openWorldMap(storyWorldId);
+      document.getElementById("storyWorldInspectTrigger").onclick = () => {
+        const w = getWorld(storyWorldId);
+        openDiceInspector([w.worldDice, w.exclusiveDice], state.unlockedDiceIds.includes(w.exclusiveDice.id) ? 1 : 0, { worldPair: w });
+      };
+      document.getElementById("openBracketBtn").onclick = () => { renderTournamentModal(); openModal("tournamentModal"); };
+      document.getElementById("worldPrevBtn").onclick = () => {
+        const i = WORLDS.findIndex((x) => x.id === storySelectedWorld);
+        if (i > 0) { storySelectedWorld = WORLDS[i - 1].id; storySelectedLvl = Math.min(10, getWorldDoneCount(storySelectedWorld) + 1); renderWorldMap(); }
+      };
+      document.getElementById("worldNextBtn").onclick = () => {
+        const i = WORLDS.findIndex((x) => x.id === storySelectedWorld);
+        if (i < WORLDS.length - 1) { storySelectedWorld = WORLDS[i + 1].id; storySelectedLvl = Math.min(10, getWorldDoneCount(storySelectedWorld) + 1); renderWorldMap(); }
+      };
+      document.getElementById("mapViewToggleBtn").onclick = () => {
+        storyMapViewMode = storyMapViewMode === "carousel" ? "grid" : "carousel";
+        renderWorldMap();
+      };
+      document.getElementById("dpZoomBtn").onclick = () => {
+        const cur = getActiveDiceStyle();
+        const wp = cur.worldId ? getWorld(cur.worldId) : (mode === "story" ? getWorld(storyWorldId) : null);
+        closePopovers();
+        openDiceInspector(ALL_DICE, Math.max(0, ALL_DICE.findIndex((x) => x.id === cur.id)), wp && cur.worldId ? { worldPair: wp } : {});
+      };
+      ui.giantToggleBtn.onclick = () => {
+        if (mode === "giant") return;
+        state.giantDiceEnabled = !state.giantDiceEnabled;
+        persist();
+        audio.rail(state.giantDiceEnabled);
+        refreshDiceScale();
+        syncSettings();
+        updateUI();
+        render();
+      };
+
+      const prevCv = document.getElementById("previewDieCanvas");
+      prevCv.addEventListener("pointerdown", (e) => {
+        insp.dragging = true; insp.autoSpin = false; insp.targetQ = null;
+        insp.lastX = e.clientX; insp.lastY = e.clientY;
+        try { prevCv.setPointerCapture(e.pointerId); } catch {}
+        document.getElementById("inspSpinBtn").textContent = "Tourner";
+      });
+      prevCv.addEventListener("pointermove", (e) => {
+        if (!insp.dragging) return;
+        const dx = e.clientX - insp.lastX, dy = e.clientY - insp.lastY;
+        insp.lastX = e.clientX; insp.lastY = e.clientY;
+        insp.q = qNorm(qMul(qFromAxisAngle(0, 1, 0, dx * 0.015), qMul(qFromAxisAngle(1, 0, 0, dy * 0.015), insp.q)));
+      });
+      const endInspDrag = () => { insp.dragging = false; };
+      prevCv.addEventListener("pointerup", endInspDrag);
+      prevCv.addEventListener("pointercancel", endInspDrag);
+      document.getElementById("inspPrevBtn").onclick = () => {
+        insp.idx = (insp.idx - 1 + insp.list.length) % insp.list.length;
+        const dNext = insp.list[insp.idx];
+        insp.worldPair = dNext.worldId ? getWorld(dNext.worldId) : (dNext.category === "world" ? insp.worldPair : null);
+        renderInspectorUI();
+      };
+      document.getElementById("inspNextBtn").onclick = () => {
+        insp.idx = (insp.idx + 1) % insp.list.length;
+        const dNext = insp.list[insp.idx];
+        insp.worldPair = dNext.worldId ? getWorld(dNext.worldId) : (dNext.category === "world" ? insp.worldPair : null);
+        renderInspectorUI();
+      };
+      document.getElementById("inspSpinBtn").onclick = () => {
+        insp.autoSpin = !insp.autoSpin;
+        if (insp.autoSpin) insp.targetQ = null;
+        document.getElementById("inspSpinBtn").textContent = insp.autoSpin ? "Pause" : "Tourner";
+      };
       document.getElementById("endMapBtn").onclick = () => { closeModal("endModal"); openWorldMap(storyWorldId); };
       ui.storyDiceModeBtn.onclick = () => { state.useWorldDiceInStory = !state.useWorldDiceInStory; persist(); updateUI(); render(); };
       document.getElementById("unlockEquipBtn").onclick = () => { if (window._unlockDie) selectDiceInstant(window._unlockDie.id); closeModal("unlockModal"); };
@@ -2758,6 +3866,9 @@
         tgTile("setCombosBtn", state.showCombosHelp, state.showCombosHelp ? "Combos : ON" : "Combos : OFF");
         tgTile("setProbsBtn", state.showProbs, state.showProbs ? "Probas : ON" : "Probas : OFF");
         tgTile("setFacesBtn", state.faceMode === "cards", state.faceMode === "cards" ? "Faces : Cartes" : "Faces : Points");
+        const gb = document.getElementById("setGiantBtn");
+        gb.disabled = mode === "giant";
+        tgTile("setGiantBtn", isGiantDice(), mode === "giant" ? "Mode Gros Dés actif (XL)" : (state.giantDiceEnabled ? "Mode Gros Dés (XL) : ON" : "Mode Gros Dés (XL) : OFF"));
         document.querySelectorAll("[data-ia]").forEach((b) => b.classList.toggle("active", b.dataset.ia === state.iaLevel));
       }
       document.getElementById("setCupBtn").onclick = () => { state.cupEnabled=!state.cupEnabled; persist(); syncSettings(); updateUI(); };
@@ -2766,6 +3877,7 @@
       document.getElementById("setCombosBtn").onclick = () => { state.showCombosHelp=!state.showCombosHelp; persist(); syncSettings(); updateUI(); };
       document.getElementById("setProbsBtn").onclick = () => { state.showProbs=!state.showProbs; persist(); syncSettings(); updateUI(); };
       document.getElementById("setFacesBtn").onclick = () => { state.faceMode=state.faceMode==="pips"?"cards":"pips"; persist(); syncSettings(); updateUI(); render(); };
+      document.getElementById("setGiantBtn").onclick = () => { if (mode === "giant") return; state.giantDiceEnabled=!state.giantDiceEnabled; persist(); refreshDiceScale(); syncSettings(); updateUI(); render(); };
       document.querySelectorAll("[data-ia]").forEach((b) => b.onclick = () => { state.iaLevel=b.dataset.ia; persist(); syncSettings(); });
 
       document.getElementById("exportBtn").onclick = () => {
@@ -2781,7 +3893,7 @@
       const rBtn=document.getElementById("resetBtn"), rCan=document.getElementById("resetCancelBtn"), rWarn=document.getElementById("resetWarn");
       rBtn.onclick = () => {
         if (!resetArmed) { resetArmed=true; rWarn.style.display="inline"; rCan.style.display="inline-block"; rBtn.textContent="Confirmer"; }
-        else { state=defaultState(); feltPatternId=null; persist(); resetArmed=false; rWarn.style.display="none"; rCan.style.display="none"; rBtn.textContent="Réinitialiser"; switchMode("10"); }
+        else { state=defaultState(); feltPatternId=null; persist(); resetArmed=false; rWarn.style.display="none"; rCan.style.display="none"; rBtn.textContent="Réinitialiser"; refreshDiceScale(); switchMode("10"); }
       };
       rCan.onclick = () => { resetArmed=false; rWarn.style.display="none"; rCan.style.display="none"; rBtn.textContent="Réinitialiser"; };
 
